@@ -32,3 +32,19 @@ simulador e atualize este registro com data e evidência.
 
 O protótipo é acadêmico e não deve ser utilizado para decisões de segurança,
 avisos públicos ou previsão meteorológica.
+
+## Requisitos da entrega no Teams
+
+A atividade “Relatório do Trabalho Final de PP” solicita um relatório em PDF
+com capa, resumo, objetivos, introdução, descrição do projeto, resultados
+obtidos, conclusão e bibliografia. Também exige links para o repositório/código
+e para o vídeo de apresentação, com acesso público ou autorizado ao professor.
+
+- O DOCX de revisão foi atualizado com as seções exigidas, os registros de
+  simulação e o link do repositório.
+- O repositório GitHub está privado; o professor ainda precisa receber acesso
+  de leitura. Nenhuma permissão foi alterada.
+- O vídeo de apresentação ainda não foi publicado nem vinculado.
+- A exportação do DOCX revisado para PDF permanece pendente.
+- As imagens do Proteus identificadas como históricas não comprovam a
+  execução da versão atual nem a comunicação UART/MQTT ponta a ponta.
