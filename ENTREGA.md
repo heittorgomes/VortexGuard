@@ -19,9 +19,10 @@ documentação técnica. Os binários e caches de build não são versionados.
 
 Em 29/11/2026, os firmwares AVR e o gateway C foram recompilados a partir das
 fontes versionadas. `flutter analyze` e `flutter test` também passaram. O
-workflow anterior do GitHub Actions aprovou AVR, gateway e app. A versão atual
-também inclui a compilação Windows e o envio do pacote como artefato; essa
-etapa aguarda a primeira execução. O CI não substitui a simulação dos circuitos.
+workflow do GitHub Actions passou na [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)
+para AVR, gateway, Flutter e build Windows; o pacote para Windows foi enviado
+como artefato, com validade de 30 dias. O CI não substitui a simulação dos
+circuitos.
 
 O esquema Proteus foi aberto e mostra quatro LEDs, LCD, dois potenciômetros e
 buzzer, sem E-STOP nem Virtual Terminal. Ainda são necessários testes

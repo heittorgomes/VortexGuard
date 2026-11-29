@@ -31,10 +31,10 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
-  passaram localmente. O [workflow do GitHub Actions passou](https://github.com/heittorgomes/VortexGuard/actions/runs/46315728233);
-  ele valida builds e testes, não executa os simuladores Proteus ou SimulIDE.
-  O build Windows do app também foi concluído localmente; o workflow agora
-  inclui essa compilação e disponibiliza o pacote completo como artefato.
+  passaram localmente. A [execução #4 do GitHub Actions](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)
+  passou nos builds AVR/gateway, análise e testes Flutter e build Windows.
+  O pacote Windows foi publicado como artefato por 30 dias. O CI não executa
+  os simuladores Proteus ou SimulIDE.
 - O projeto Proteus ainda não instancia COMPIM. O computador de validação
   mostra somente COM1, sem par serial virtual; portanto, a ligação Proteus →
   gateway → app ainda não foi comprovada.

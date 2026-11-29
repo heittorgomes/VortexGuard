@@ -11,7 +11,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Gateway C | Em 29/11/2026, `make -B -C firmware\pc_gateway` passou com GCC UCRT64 local e também no CI Ubuntu com `mosquitto.h` e `-Werror` |
 | Análise estática do app | Em Flutter 3.47.8 local e Flutter stable no CI, a análise passou; o CI não falha por avisos informativos do SDK |
 | Testes do app | `flutter test` passou localmente em Flutter 3.47.8 e no CI Ubuntu |
-| Build Windows do app | Em 29/11/2026, `flutter build windows --release` concluiu localmente e gerou `vortexguard.exe` com seus arquivos auxiliares; o build do Windows foi adicionado ao workflow e aguarda a primeira execução |
+| Build Windows do app | Em 29/11/2026, o build local e o job Windows da [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014) passaram; o artefato `VortexGuard-Windows` contém o executável e dependências e expira após 30 dias |
 | Serviço MQTT do app ↔ broker ativo | Verificado com Mosquitto local: conectou, assinou o tópico e recebeu uma telemetria de teste |
 | Compatibilidade do formato de telemetria | Os nomes de campos publicados pelo gateway são aceitos pelo parser do app; é uma verificação do código, não um teste Proteus → app |
 | Consultas meteorológicas no app | O código consulta Open-Meteo/MET Norway e avisos ativos do INMET; o funcionamento externo dessas fontes não foi testado nesta rodada |
@@ -27,7 +27,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Gateway C ↔ broker ↔ app via MQTT local | Gateway compilado; fluxo iniciado pelo gateway ainda não testado |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de COMPIM e par COM virtual |
 | App → gateway/comandos de hardware | Não implementado; o cliente MQTT atual do app assina telemetria e não publica comandos |
-| GitHub Actions | Build AVR, gateway C, análise e testes Flutter aprovados na [execução #3](https://github.com/heittorgomes/VortexGuard/actions/runs/46315728233); Proteus e SimulIDE não são executados pelo CI |
+| GitHub Actions | Build AVR, gateway C, análise/testes Flutter e pacote Windows aprovados na [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014); Proteus e SimulIDE não são executados pelo CI |
 | Sensores físicos | Não existem no circuito atual; os potenciômetros são entradas simuladas |
 | Integração com Cemaden | Não implementada |
 
