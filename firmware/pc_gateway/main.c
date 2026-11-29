@@ -18,6 +18,7 @@
 #endif
 static HANDLE serial_handle;
 #else
+#include <errno.h>
 #include <fcntl.h>
 #include <termios.h>
 #include <unistd.h>
@@ -57,7 +58,10 @@ static int serial_open(void) {
     cfsetospeed(&settings, B9600);
     settings.c_cflag = (settings.c_cflag & ~CSIZE) | CS8;
     settings.c_cflag |= CLOCAL | CREAD;
-    settings.c_cflag &= ~(PARENB | CSTOPB | CRTSCTS);
+    settings.c_cflag &= ~(PARENB | CSTOPB);
+#ifdef CRTSCTS
+    settings.c_cflag &= ~CRTSCTS;
+#endif
     tcsetattr(serial_handle, TCSANOW, &settings);
 #endif
     return 1;
@@ -90,15 +94,32 @@ static int serial_read_line(char *line, size_t capacity) {
     return 0;
 }
 
-static void serial_send(const char *text) {
+static int serial_write_all(const char *buffer, size_t length) {
+    while (length > 0) {
 #ifdef _WIN32
-    DWORD written = 0;
-    WriteFile(serial_handle, text, (DWORD)strlen(text), &written, NULL);
-    WriteFile(serial_handle, "\n", 1, &written, NULL);
+        DWORD chunk = length > MAXDWORD ? MAXDWORD : (DWORD)length;
+        DWORD written = 0;
+        if (!WriteFile(serial_handle, buffer, chunk, &written, NULL) ||
+            written == 0) {
+            return 0;
+        }
 #else
-    write(serial_handle, text, strlen(text));
-    write(serial_handle, "\n", 1);
+        ssize_t written = write(serial_handle, buffer, length);
+        if (written < 0 && errno == EINTR) {
+            continue;
+        }
+        if (written <= 0) {
+            return 0;
+        }
 #endif
+        buffer += written;
+        length -= (size_t)written;
+    }
+    return 1;
+}
+
+static int serial_send(const char *text) {
+    return serial_write_all(text, strlen(text)) && serial_write_all("\n", 1);
 }
 
 static void on_message(struct mosquitto *client, void *userdata,
@@ -108,18 +129,22 @@ static void on_message(struct mosquitto *client, void *userdata,
     if (message->payload == NULL) {
         return;
     }
+    const char *command = NULL;
     fprintf(stdout, "Comando recebido em %s: %.*s\n", message->topic,
             message->payloadlen, (char *)message->payload);
     if (strcmp(message->topic, "vortexguard/command/buzzer") == 0) {
-        serial_send(message->payloadlen == 2 &&
-                            memcmp(message->payload, "ON", 2) == 0
-                        ? "CMD,BUZZER,ON"
-                        : "CMD,BUZZER,OFF");
+        command = message->payloadlen == 2 &&
+                          memcmp(message->payload, "ON", 2) == 0
+                      ? "CMD,BUZZER,ON"
+                      : "CMD,BUZZER,OFF";
     } else if (strcmp(message->topic, "vortexguard/command/mode") == 0) {
-        serial_send(message->payloadlen == 4 &&
-                            memcmp(message->payload, "AUTO", 4) == 0
-                        ? "CMD,MODE,AUTO"
-                        : "CMD,MODE,SILENT");
+        command = message->payloadlen == 4 &&
+                          memcmp(message->payload, "AUTO", 4) == 0
+                      ? "CMD,MODE,AUTO"
+                      : "CMD,MODE,SILENT";
+    }
+    if (command != NULL && !serial_send(command)) {
+        fprintf(stderr, "Nao foi possivel enviar comando pela porta serial\n");
     }
 }
 
