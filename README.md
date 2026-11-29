@@ -2,17 +2,20 @@
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 
-Protótipo acadêmico para demonstrar a leitura simulada de vento e pressão
-atmosférica com um ATmega328P, LCD, LEDs e buzzer. O projeto contém dois
-firmwares e circuitos para SimulIDE e Proteus.
+Protótipo didático para demonstrar a leitura simulada de vento e pressão
+atmosférica com um ATmega328P, LCD, LEDs e buzzer. O repositório reúne dois
+firmwares e circuitos para SimulIDE e Proteus, além de um aplicativo
+Flutter/Dart com consultas meteorológicas e leitura de telemetria MQTT.
 
 Os firmwares AVR e o gateway do computador são escritos em C. O aplicativo é
 desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 
-> **Importante:** este protótipo não é um sistema meteorológico certificado,
-> não prevê tornados e não substitui alertas do INMET ou da Defesa Civil.
-> Os potenciômetros representam sensores; os limites do firmware são
-> experimentais e não foram calibrados para uso real.
+> **Limites:** este projeto não é um sistema meteorológico certificado nem
+> oferece previsão validada de tornados. O app consulta dados de modelos
+> meteorológicos e avisos ativos do INMET separadamente do circuito; os
+> indicadores experimentais não substituem alertas oficiais ou orientações
+> da Defesa Civil. No circuito, potenciômetros representam sensores e os
+> limites do firmware não foram calibrados para uso real.
 
 ## Situação da validação
 
@@ -28,8 +31,10 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
-  passaram localmente. O [workflow do GitHub Actions passou](https://github.com/heittorgomes/VortexGuard/actions/runs/46315543598);
+  passaram localmente. O [workflow do GitHub Actions passou](https://github.com/heittorgomes/VortexGuard/actions/runs/46315728233);
   ele valida builds e testes, não executa os simuladores Proteus ou SimulIDE.
+  O build Windows do app também foi concluído localmente; o workflow agora
+  inclui essa compilação e disponibiliza o pacote completo como artefato.
 - O projeto Proteus ainda não instancia COMPIM. O computador de validação
   mostra somente COM1, sem par serial virtual; portanto, a ligação Proteus →
   gateway → app ainda não foi comprovada.
@@ -42,12 +47,12 @@ Veja também a [arquitetura e a função de cada pasta](docs/arquitetura.md).
 - `VortexGuard_RXD_4LED_FINAL.sim1` — circuito do SimulIDE.
 - `VortexGuard_RXD_4LED.pdsprj` — projeto do Proteus.
 - `firmware/atmega328p/` — fontes C, Makefile e HEXs usados pelos simuladores.
-- `firmware/esp32/` e `firmware/pc_gateway/` — extensões experimentais.
+- `firmware/pc_gateway/` — gateway serial/MQTT em C; compilado, mas sem
+  conexão ao vivo com o Proteus ainda validada.
+- `firmware/esp32/` — exemplo experimental, não validado.
 - `app/vortex_guard_app/` — código-fonte do app Flutter; credenciais Firebase
   e Google Services não são incluídas.
 - `docs/index.html` — site estático em português, pronto para GitHub Pages.
-- `docs/roteiro-video.md` e `docs/roteiro-video.pdf` — fala sugerida para
-  apresentação em vídeo.
 - `docs/visao-vida-real.md` e `docs/visao-vida-real.pdf` — contexto real,
   tecnologias existentes e limites do protótipo.
 - `docs/arquitetura.md` — função das pastas, dos firmwares e da comunicação.
@@ -88,22 +93,35 @@ Instruções detalhadas:
 - [Validação e limitações](docs/status-validacao.md)
 - [Arquitetura e função das pastas](docs/arquitetura.md)
 
+## Aplicativo Windows
+
+O workflow do GitHub Actions compila o aplicativo para Windows e, na branch
+`main`, publica o diretório de execução como artefato baixável da execução.
+O pacote inclui `vortexguard.exe` e as DLLs/arquivos necessários; não copie
+somente o executável. O binário não é versionado no Git.
+
 ## Site e apresentação
 
 O repositório remoto é [heittorgomes/VortexGuard](https://github.com/heittorgomes/VortexGuard)
 (privado). O site pode ser publicado pelo GitHub Pages selecionando a pasta
 `/docs` como origem. Consulte [as instruções do Pages](docs/github.md).
 
-Para a fala do vídeo, consulte o [roteiro em Markdown](docs/roteiro-video.md)
-ou o [PDF](docs/roteiro-video.pdf).
-
 ## Brasil e contexto global
 
-O projeto é uma demonstração didática de monitoramento local. No Brasil,
-consulte os avisos vigentes do [INMET](https://avisos.inmet.gov.br/). No
-contexto global, a iniciativa da [Organização Meteorológica Mundial (WMO)
-Early Warnings for All](https://wmo.int/all-activities/build-resilience/early-warnings-all)
-trata da ampliação de sistemas de alerta antecipado.
+O app pode consultar condições meteorológicas de modelos públicos da
+[Open-Meteo](https://open-meteo.com/) e da [MET Norway](https://www.met.no/),
+além de buscar avisos ativos do [INMET](https://avisos.inmet.gov.br/). Esses
+recursos do app são independentes da simulação do ATmega328P: não representam
+leituras dos potenciômetros nem comprovam uma ligação ao vivo com o Proteus.
+O app também contém um cliente MQTT para receber telemetria, mas a cadeia
+Proteus → gateway → app ainda não foi validada ponta a ponta.
+
+No Brasil, o INMET publica avisos meteorológicos e o Cemaden monitora riscos
+de desastres naturais e apoia ações de prevenção. Globalmente, a iniciativa
+[Early Warnings for All da WMO](https://wmo.int/all-activities/build-resilience/early-warnings-all)
+busca ampliar a cobertura de alertas antecipados até o fim de 2027, com foco
+em conhecimento do risco, monitoramento e previsão, comunicação e preparação
+para resposta.
 
 O projeto não afirma que “não exista” no mercado um produto semelhante. A
 comparação documentada separa componentes comerciais e serviços oficiais já

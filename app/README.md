@@ -5,10 +5,15 @@ contém fontes e arquivos de projeto, não caches nem builds locais.
 
 ## MQTT local
 
-No desktop, o app assina `vortexguard/telemetry` em `127.0.0.1:1883`. O
-gateway publica nesse broker e converte as linhas `VG,...` recebidas pela
-serial. Para usar uma rede ou host diferente, configure `host` na criação de
-`HardwareTelemetryService`.
+No desktop, o app assina `vortexguard/telemetry` em `127.0.0.1:1883`. Esse
+endereço só funciona quando o broker está na mesma máquina do app. Em Android,
+`127.0.0.1` aponta para o próprio telefone; configure `host` na criação de
+`HardwareTelemetryService` para usar um broker acessível pela rede.
+
+O gateway publica nesse broker e converte as linhas `VG,...` recebidas pela
+serial. O cliente atual do app recebe telemetria, mas não publica comandos. A
+integração ao vivo Proteus → COMPIM → gateway → broker → app ainda não foi
+validada; veja o [registro de validação](../docs/status-validacao.md).
 
 O broker de desenvolvimento incluído no repositório escuta somente em
 `127.0.0.1`. Ele não está pronto para uso em rede ou produção.

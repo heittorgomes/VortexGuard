@@ -186,7 +186,7 @@
   <main id="inicio">
     <div class="wrap">
       <section class="hero" style="border-top:0">
-        <span class="badge">Protótipo acadêmico · em validação</span>
+        <span class="badge">Protótipo didático · em validação</span>
         <p class="eyebrow">Monitoramento didático</p>
         <h1>Vento e pressão, observados em um protótipo.</h1>
         <p class="lead">
@@ -195,9 +195,11 @@
           O projeto reúne versões para SimulIDE e Proteus.
         </p>
         <div class="notice">
-          <strong>Não é um sistema de alerta real.</strong> Não prevê tornados,
-          não usa sensores meteorológicos calibrados e não substitui os avisos
-          oficiais do INMET ou da Defesa Civil.
+          <strong>Não é um sistema de alerta certificado.</strong> O app pode
+          consultar dados de modelos meteorológicos e avisos ativos do INMET,
+          mas seus indicadores são experimentais. Eles não substituem alertas
+          oficiais ou orientações da Defesa Civil, e não há previsão de tornado
+          validada neste projeto.
         </div>
       </section>
 
@@ -214,6 +216,16 @@
           <div class="flow-item"><strong>ATmega328P</strong><span>ADC, conversão e regras no firmware C</span></div>
           <div class="flow-item"><strong>LCD · LEDs · buzzer</strong><span>Leitura e sinalização do estado</span></div>
         </div>
+        <article class="callout" style="margin-top:1rem">
+          <h3>App e circuito são trilhas separadas</h3>
+          <p>
+            O app pode buscar condições previstas pela Open-Meteo e pela MET
+            Norway, consultar avisos ativos do INMET e assinar um tópico MQTT
+            para telemetria. Essas fontes online não são leituras dos
+            potenciômetros. A comunicação Proteus → gateway → app ainda não
+            foi validada ao vivo.
+          </p>
+        </article>
         <table>
           <thead><tr><th>Sinal</th><th>Entrada/saída</th><th>Escala ou função</th></tr></thead>
           <tbody>
@@ -274,30 +286,39 @@
           Monitoramento meteorológico é um campo estabelecido. Sensores e
           estações profissionais medem variáveis ambientais, enquanto órgãos
           oficiais integram observação, previsão, emissão de avisos e resposta
-          pública. O VortexGuard acadêmico não substitui nem replica esse
+          pública. O VortexGuard didático não substitui nem replica esse
           serviço completo.
         </p>
         <div class="two-col">
           <article class="callout">
-            <h3>Já existe no Brasil e no mundo</h3>
+            <h3>Tecnologias e serviços já existentes</h3>
             <ul>
               <li>Anemômetros, barômetros e estações meteorológicas comerciais.</li>
-              <li>Redes de monitoramento, previsão e centros de alerta oficiais.</li>
-              <li>Avisos do INMET e monitoramento do Cemaden no Brasil.</li>
+              <li>Modelos de previsão, redes de observação e centros meteorológicos.</li>
+              <li>Avisos do INMET e monitoramento de riscos pelo Cemaden no Brasil.</li>
               <li>Iniciativas globais de alerta antecipado, como Early Warnings for All da WMO.</li>
             </ul>
           </article>
           <article class="callout">
-            <h3>Não está implementado ou validado aqui</h3>
+            <h3>O que o VortexGuard tem hoje</h3>
             <ul>
-              <li>Sensores físicos calibrados, instalados em campo e com redundância.</li>
-              <li>Modelo meteorológico ou detecção validada de tornado.</li>
-              <li>Integração com dados e canais oficiais de alerta.</li>
-              <li>Comunicação ao vivo Proteus → gateway → app verificada.</li>
-              <li>Certificação, operação 24/7 ou uso para decisões de segurança.</li>
+              <li>Firmware AVR em C e entradas simuladas nos circuitos Proteus/SimulIDE.</li>
+              <li>App que consulta previsões de modelos e avisos ativos do INMET separadamente.</li>
+              <li>Cliente MQTT para receber telemetria; o fluxo desde o Proteus ainda não foi testado ponta a ponta.</li>
+              <li>Indicadores experimentais, sem validação meteorológica ou certificação.</li>
             </ul>
           </article>
         </div>
+        <article class="callout" style="margin-top:1rem">
+          <h3>O que seria necessário para uso em campo</h3>
+          <p>
+            Sensores apropriados e calibrados, ensaios de campo, validação
+            independente das taxas de erro, comunicação segura e redundante,
+            monitoramento de falhas e coordenação com órgãos responsáveis.
+            Até isso acontecer, o projeto deve ser tratado como demonstração,
+            não como sistema operacional de alerta.
+          </p>
+        </article>
         <p class="section-intro" style="margin-top:1rem">
           Não afirmamos que “não exista” produto semelhante no mercado. A
           lista acima descreve categorias e serviços conhecidos; não é uma
@@ -316,9 +337,10 @@
           <article class="callout">
             <h3>Brasil</h3>
             <p>
-              Para avisos meteorológicos vigentes, consulte os canais oficiais.
-              O portal do INMET publica alertas e informações para o território
-              brasileiro; o Cemaden monitora riscos de desastres naturais.
+              O INMET publica previsões e avisos meteorológicos. O Cemaden
+              monitora riscos de desastres naturais e apoia ações de prevenção.
+              O app consulta avisos ativos do INMET, mas não integra o Cemaden
+              nem emite alertas oficiais.
             </p>
             <a href="https://avisos.inmet.gov.br/" rel="noopener noreferrer">Acessar avisos do INMET</a>
             <p><a href="https://www.gov.br/cemaden/pt-br" rel="noopener noreferrer">Conhecer o Cemaden</a></p>
@@ -327,16 +349,19 @@
             <h3>Mundo</h3>
             <p>
               A iniciativa Early Warnings for All, da Organização Meteorológica
-              Mundial, promove a ampliação de sistemas de alerta antecipado
-              para riscos relacionados ao clima.
+              Mundial, busca ampliar a cobertura global de alertas antecipados
+              até o fim de 2027. Seus pilares abrangem conhecimento do risco;
+              monitoramento, análise e previsão; comunicação; preparação e
+              resposta.
             </p>
             <a href="https://wmo.int/all-activities/build-resilience/early-warnings-all" rel="noopener noreferrer">Conhecer a iniciativa da WMO</a>
           </article>
         </div>
         <p class="section-intro" style="margin-top:1rem">
           Um alerta eficaz depende de observação, previsão, comunicação e
-          resposta. Este protótipo cobre apenas uma pequena demonstração de
-          leitura local e não se conecta a essa cadeia oficial.
+          resposta. A consulta do app aos avisos do INMET apenas lê informações
+          publicadas pela autoridade; este protótipo não participa da produção,
+          emissão ou distribuição desses alertas.
         </p>
       </section>
 
@@ -349,7 +374,7 @@
             <ul>
               <li>Potenciômetros não medem condições meteorológicas reais.</li>
               <li>Os limites do código são experimentais, não calibrados.</li>
-              <li>Não há validação de previsão, sensor físico ou alerta remoto.</li>
+              <li>Não há sensores físicos validados, previsão própria validada nem emissão de alertas.</li>
               <li>ESP32 e gateway MQTT são extensões não validadas.</li>
             </ul>
           </article>
@@ -358,7 +383,7 @@
             <ul>
               <li>Concluir a verificação manual no SimulIDE.</li>
               <li>Verificar os quatro LEDs e os dois canais analógicos no Proteus.</li>
-              <li>Comparar estados e requisitos com o enunciado acadêmico.</li>
+              <li>Registrar resultados reproduzíveis por estado e componente.</li>
               <li>Configurar COMPIM e par COM virtual para testar a serial ao vivo.</li>
             </ul>
           </article>
@@ -366,7 +391,7 @@
         <p style="margin-top:1rem">
           Consulte o <a href="status-validacao.md">registro de validação</a>,
           a <a href="arquitetura.md">arquitetura e pastas do projeto</a>,
-          o <a href="roteiro-video.pdf">roteiro em PDF</a> e as
+          o <a href="visao-vida-real.md">contexto de aplicação real</a> e as
           <a href="github.md">instruções do GitHub Pages</a>.
         </p>
       </section>
@@ -381,7 +406,7 @@
         <a href="https://wmo.int/all-activities/build-resilience/early-warnings-all" rel="noopener noreferrer">WMO · Early Warnings for All</a>
         <a href="github.md">Publicar no GitHub Pages</a>
       </div>
-      <p>VortexGuard · protótipo acadêmico sob licença MIT · conteúdo em português · atualizado em 29/11/2026.</p>
+      <p>VortexGuard · protótipo didático sob licença MIT · conteúdo em português · atualizado em 29/11/2026.</p>
     </div>
   </footer>
 </body>

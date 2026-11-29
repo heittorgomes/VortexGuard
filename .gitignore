@@ -10,6 +10,8 @@ firmware/pc_gateway/vortexguard-gateway*
 .env.*
 !.env.example
 conf.yaml
+Relatorio_Tecnico_VortexGuard*.docx
+Relatorio_Tecnico_VortexGuard*.pdf
 
 # Simulator backups and local workspace state
 Project Backups/

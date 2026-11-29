@@ -11,7 +11,10 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Gateway C | Em 29/11/2026, `make -B -C firmware\pc_gateway` passou com GCC UCRT64 local e também no CI Ubuntu com `mosquitto.h` e `-Werror` |
 | Análise estática do app | Em Flutter 3.47.8 local e Flutter stable no CI, a análise passou; o CI não falha por avisos informativos do SDK |
 | Testes do app | `flutter test` passou localmente em Flutter 3.47.8 e no CI Ubuntu |
+| Build Windows do app | Em 29/11/2026, `flutter build windows --release` concluiu localmente e gerou `vortexguard.exe` com seus arquivos auxiliares; o build do Windows foi adicionado ao workflow e aguarda a primeira execução |
 | Serviço MQTT do app ↔ broker ativo | Verificado com Mosquitto local: conectou, assinou o tópico e recebeu uma telemetria de teste |
+| Compatibilidade do formato de telemetria | Os nomes de campos publicados pelo gateway são aceitos pelo parser do app; é uma verificação do código, não um teste Proteus → app |
+| Consultas meteorológicas no app | O código consulta Open-Meteo/MET Norway e avisos ativos do INMET; o funcionamento externo dessas fontes não foi testado nesta rodada |
 | SimulIDE abre e inicia | A janela mostrou a simulação em execução e o log registrou o carregamento bem-sucedido de um HEX; respostas individuais ainda pendentes |
 | Potenciômetros SimulIDE | Teste interativo ainda não concluído |
 | E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
@@ -23,8 +26,10 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | COMPIM e COM virtual | Ainda não configurados; esta máquina mostrou somente COM1 |
 | Gateway C ↔ broker ↔ app via MQTT local | Gateway compilado; fluxo iniciado pelo gateway ainda não testado |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de COMPIM e par COM virtual |
-| GitHub Actions | Build AVR, gateway C, análise e testes Flutter aprovados na [execução #2](https://github.com/heittorgomes/VortexGuard/actions/runs/46315543598); Proteus e SimulIDE não são executados pelo CI |
-| Sensores físicos e alertas oficiais | Não fazem parte do protótipo validado |
+| App → gateway/comandos de hardware | Não implementado; o cliente MQTT atual do app assina telemetria e não publica comandos |
+| GitHub Actions | Build AVR, gateway C, análise e testes Flutter aprovados na [execução #3](https://github.com/heittorgomes/VortexGuard/actions/runs/46315728233); Proteus e SimulIDE não são executados pelo CI |
+| Sensores físicos | Não existem no circuito atual; os potenciômetros são entradas simuladas |
+| Integração com Cemaden | Não implementada |
 
 ## Interpretação
 
@@ -32,21 +37,5 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 Reproduza cada teste após qualquer alteração de firmware, HEX ou projeto do
 simulador e atualize este registro com data e evidência.
 
-O protótipo é acadêmico e não deve ser utilizado para decisões de segurança,
+O protótipo é didático e não deve ser utilizado para decisões de segurança,
 avisos públicos ou previsão meteorológica.
-
-## Requisitos da entrega no Teams
-
-A atividade “Relatório do Trabalho Final de PP” solicita um relatório em PDF
-com capa, resumo, objetivos, introdução, descrição do projeto, resultados
-obtidos, conclusão e bibliografia. Também exige links para o repositório/código
-e para o vídeo de apresentação, com acesso público ou autorizado ao professor.
-
-- O DOCX de revisão foi atualizado com as seções exigidas, os registros de
-  simulação e o link do repositório.
-- O repositório GitHub está privado; o professor ainda precisa receber acesso
-  de leitura. Nenhuma permissão foi alterada.
-- O vídeo de apresentação ainda não foi publicado nem vinculado.
-- A exportação do DOCX revisado para PDF permanece pendente.
-- As imagens do Proteus identificadas como históricas não comprovam a
-  execução da versão atual nem a comunicação UART/MQTT ponta a ponta.

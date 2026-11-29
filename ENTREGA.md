@@ -1,10 +1,10 @@
-# Material organizado para entrega
+# Inventário do repositório
 
-O pacote inclui os projetos Proteus e SimulIDE, firmwares AVR e HEXs,
-aplicativo Flutter sem credenciais Firebase, gateway serial/MQTT, documentação,
-site estático e PDFs.
+O repositório contém projetos Proteus e SimulIDE, firmwares AVR e HEXs,
+aplicativo Flutter sem credenciais Firebase, gateway serial/MQTT e
+documentação técnica. Os binários e caches de build não são versionados.
 
-## Arquivos para revisar
+## Componentes principais
 
 - [Firmware SimulIDE](firmware/atmega328p/main_simulide.c)
 - [Firmware Proteus](firmware/atmega328p/main_proteus.c)
@@ -12,17 +12,16 @@ site estático e PDFs.
 - [Projeto Proteus](VortexGuard_RXD_4LED.pdsprj)
 - [Fonte do aplicativo Flutter](app/vortex_guard_app/)
 - [Site do VortexGuard](docs/index.html)
-- [Roteiro do vídeo](docs/roteiro-video.pdf)
 - [PDF: contexto real, Brasil e mundo](docs/visao-vida-real.pdf)
 - [Arquitetura e pastas](docs/arquitetura.md)
 
-## O que está validado e o que falta
+## Estado de validação
 
 Em 29/11/2026, os firmwares AVR e o gateway C foram recompilados a partir das
 fontes versionadas. `flutter analyze` e `flutter test` também passaram. O
-workflow do GitHub Actions também passou para AVR, gateway e app e executa
-essas verificações em cada push e pull request; ele não substitui a simulação
-dos circuitos.
+workflow anterior do GitHub Actions aprovou AVR, gateway e app. A versão atual
+também inclui a compilação Windows e o envio do pacote como artefato; essa
+etapa aguarda a primeira execução. O CI não substitui a simulação dos circuitos.
 
 O esquema Proteus foi aberto e mostra quatro LEDs, LCD, dois potenciômetros e
 buzzer, sem E-STOP nem Virtual Terminal. Ainda são necessários testes

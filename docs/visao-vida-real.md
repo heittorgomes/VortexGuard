@@ -2,16 +2,24 @@
 
 ## Resumo
 
-VortexGuard é um protótipo acadêmico para estudar leitura de entradas,
-classificação experimental de estados e sinalização local. No circuito
-Proteus, os potenciômetros representam vento e pressão; o ATmega328P apresenta
-os estados no LCD, em quatro LEDs e no buzzer. No SimulIDE há também um
-E-STOP de software didático.
+VortexGuard é um protótipo didático que combina firmware AVR em C, circuitos
+de simulação e um aplicativo Flutter. Nos projetos Proteus e SimulIDE,
+potenciômetros representam vento e pressão; o ATmega328P processa as entradas
+e aciona LCD, LEDs e buzzer. O perfil SimulIDE também tem uma parada de
+emergência didática por software.
 
-Isto **não** é uma estação meteorológica certificada, não prevê tornados e
-não deve orientar evacuação, resposta a emergências ou qualquer decisão de
-segurança. O firmware trabalha com valores simulados e limites arbitrários,
-sem calibração ou validação científica.
+O aplicativo tem funções separadas do circuito: pode consultar dados
+meteorológicos de modelos da Open-Meteo e da MET Norway, buscar avisos ativos
+do INMET e assinar um tópico MQTT para receber telemetria. O formato de
+telemetria é tratado no código, mas a conexão ao vivo do Proteus até o app
+ainda não foi demonstrada. Os dados obtidos pela internet não são medições dos
+potenciômetros e não tornam o circuito uma estação meteorológica.
+
+O app pode apresentar indicadores experimentais de condições meteorológicas,
+mas não há modelo validado de previsão ou detecção de tornado, acesso a dados
+de radar Doppler no fluxo atual, nem certificação. Portanto, o protótipo não
+deve orientar evacuação, resposta a emergências ou qualquer decisão de
+segurança e não substitui avisos oficiais.
 
 ## O que já existe no mundo real
 
@@ -20,54 +28,77 @@ invenção do VortexGuard:
 
 - **Medição meteorológica:** anemômetros, barômetros e estações automáticas
   medem vento, pressão e outras variáveis em campo.
-- **Monitoramento e previsão:** redes de observação e centros meteorológicos
-  combinam dados, modelos e análise especializada.
+- **Monitoramento e previsão:** serviços meteorológicos usam observações,
+  modelos numéricos e análise especializada para produzir previsões e avisos.
 - **Avisos públicos no Brasil:** o INMET publica avisos meteorológicos; o
   Cemaden monitora riscos de desastres naturais e apoia ações de prevenção.
-- **Coordenação global:** a iniciativa Early Warnings for All, da WMO, busca
-  ampliar sistemas de alerta antecipado para riscos relacionados ao clima.
+- **Alertas antecipados no mundo:** a iniciativa Early Warnings for All, da
+  WMO, busca ampliar a cobertura global de alertas até o fim de 2027.
 
 Um sistema real de alerta é uma cadeia sociotécnica: observação confiável,
 interpretação e previsão, comunicação acessível e resposta preparada. Um
-microcontrolador com dois valores de entrada cobre apenas uma pequena
-demonstração de instrumentação.
+microcontrolador com duas entradas simuladas demonstra apenas uma pequena
+parte dessa cadeia.
 
-## O que o protótipo já demonstra e o que falta
+## Estado atual do VortexGuard
 
-| Área | No projeto acadêmico | Necessário antes de uma aplicação real |
+| Área | O que existe no repositório | Limite atual |
 |---|---|---|
-| Entradas | Dois potenciômetros simulam vento e pressão. | Sensores adequados, instalação, calibração, manutenção e controle de qualidade. |
-| Processamento | ATmega328P aplica regras fixas experimentais. | Algoritmos avaliados com dados, métricas de erro, limites justificados e revisão especializada. |
-| Saídas | LCD, LEDs e buzzer no esquema Proteus. | Interfaces acessíveis, redundância e testes em condições reais. |
-| Comunicação | Código experimental de UART, gateway e MQTT. | Enlace robusto, autenticação, criptografia, monitoramento e recuperação de falhas. |
-| Alertas | Sem integração com serviços oficiais. | Governança, validação, autorização e coordenação com órgãos competentes. |
-| Segurança | E-STOP por software apenas no perfil SimulIDE. | Projeto de segurança independente, análise de risco e componentes certificados. |
-| Evidência | Firmware compilado; parte dos testes interativos pendente. | Ensaios de campo, operação prolongada, auditoria e validação independente. |
+| Circuitos | Dois perfis AVR; potenciômetros simulam vento e pressão. O Proteus tem quatro LEDs, LCD e buzzer; o SimulIDE também tem E-STOP didático. | Não há sensores meteorológicos físicos ou calibração. Os testes interativos dos componentes ainda estão pendentes. |
+| Firmware | Código C para ATmega328P aplica regras fixas e sinaliza estados locais. | As regras são experimentais e não foram justificadas por dados meteorológicos ou avaliação especializada. |
+| App e dados externos | O app consulta condições previstas pela Open-Meteo e MET Norway e consulta avisos ativos do INMET. | São fontes e funções separadas do circuito. O app não emite avisos oficiais; a disponibilidade dos serviços depende de rede e das próprias fontes. |
+| Telemetria | Há parser MQTT no app e gateway serial/MQTT em C; os formatos de mensagem são compatíveis no código. | O caminho Proteus → COMPIM → gateway → broker → app não foi testado ao vivo. O app recebe telemetria; não foi validado controle remoto do circuito pelo app. |
+| Análise de risco | O app calcula indicadores experimentais com dados meteorológicos disponíveis. | Não há previsão ou detecção validada de tornado, nem integração de radar Doppler ou confirmação operacional de fenômenos severos. |
+| Segurança e disponibilidade | O E-STOP didático existe somente no perfil SimulIDE. | Não substitui circuito de segurança industrial. Redundância, operação contínua, segurança de comunicação e recuperação de falhas não foram validadas. |
 
 O esquema Proteus deve permanecer sem botão E-STOP e sem Virtual Terminal.
 Esse perfil tem quatro LEDs, mas o seu funcionamento individual precisa ser
 demonstrado com o HEX correto. A comunicação ao vivo Proteus → gateway → app
 também não foi comprovada: faltam COMPIM e par de portas seriais virtuais.
 
+## Brasil e contexto global
+
+No Brasil, o [INMET](https://portal.inmet.gov.br/) publica previsões e avisos
+meteorológicos. O [Cemaden](https://www.gov.br/cemaden/pt-br) monitora riscos
+de desastres naturais e apoia ações de prevenção. O app do VortexGuard consulta
+avisos ativos do INMET no seu próprio painel, mas não integra o Cemaden nem
+participa da emissão ou distribuição oficial de alertas.
+
+A iniciativa [Early Warnings for All da WMO](https://wmo.int/all-activities/build-resilience/early-warnings-all)
+busca que todos estejam cobertos por alertas antecipados até o fim de 2027.
+O programa organiza essa meta em quatro pilares: conhecimento do risco;
+observação, monitoramento, análise e previsão; disseminação e comunicação;
+preparação e resposta. Um protótipo local cobre apenas uma fração pequena
+desses requisitos.
+
 ## Mercado e comparação responsável
 
 Esta página não é uma pesquisa exaustiva de mercado, marcas, patentes ou
 produtos. Como anemômetros, barômetros, estações meteorológicas, plataformas
-de monitoramento e serviços de alerta já são categorias estabelecidas, não é
-correto afirmar que “não existe algo parecido” sem uma pesquisa específica.
+de monitoramento, previsões baseadas em modelos e serviços públicos de alerta
+já são categorias estabelecidas, não é correto afirmar que “não existe algo
+parecido” sem uma pesquisa específica.
 
-O diferencial didático do VortexGuard é reunir uma demonstração de firmware,
-simulação de hardware e uma interface de aplicativo em um projeto de ensino.
-Isso não demonstra novidade comercial, superioridade, previsão de fenômenos
-ou prontidão para implantação.
+O valor atual do VortexGuard é didático: reúne firmware, simulação e uma
+interface que consulta fontes meteorológicas públicas e pode receber
+telemetria MQTT. Essa combinação não demonstra novidade comercial,
+superioridade, previsão de fenômenos ou prontidão para implantação.
 
-## Brasil e mundo
+## Caminho necessário para uma aplicação de campo
 
-Para avisos vigentes no Brasil, consulte as fontes oficiais:
+Uma evolução responsável exigiria, no mínimo:
 
-- [INMET — avisos meteorológicos](https://avisos.inmet.gov.br/)
-- [Cemaden — Centro Nacional de Monitoramento e Alertas de Desastres Naturais](https://www.gov.br/cemaden/pt-br)
-- [WMO — Early Warnings for All](https://wmo.int/all-activities/build-resilience/early-warnings-all)
+- substituir potenciômetros por sensores adequados, instalados e calibrados,
+  com manutenção e registro de qualidade dos dados;
+- testar regras e indicadores contra séries históricas e observações
+  independentes, medindo falsos positivos, falsos negativos e incerteza;
+- validar a operação em campo por períodos representativos, incluindo falhas
+  de energia, rede e sensores;
+- proteger a comunicação, monitorar a saúde dos dispositivos e prever
+  redundância e modos de falha seguros;
+- avaliar acessibilidade, requisitos regulatórios e coordenação com os órgãos
+  responsáveis antes de qualquer piloto público.
 
-As fontes descrevem serviços e iniciativas públicas; não validam o firmware
-VortexGuard nem certificam o protótipo.
+Consulte os [avisos do INMET](https://avisos.inmet.gov.br/) e as informações
+do [Cemaden](https://www.gov.br/cemaden/pt-br) diretamente. Essas fontes não
+validam o firmware VortexGuard nem certificam o protótipo.
