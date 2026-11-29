@@ -1,8 +1,13 @@
 # VortexGuard
 
+[![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
+
 Protótipo acadêmico para demonstrar a leitura simulada de vento e pressão
 atmosférica com um ATmega328P, LCD, LEDs e buzzer. O projeto contém dois
 firmwares e circuitos para SimulIDE e Proteus.
+
+Os firmwares AVR e o gateway do computador são escritos em C. O aplicativo é
+desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 
 > **Importante:** este protótipo não é um sistema meteorológico certificado,
 > não prevê tornados e não substitui alertas do INMET ou da Defesa Civil.
@@ -13,14 +18,17 @@ firmwares e circuitos para SimulIDE e Proteus.
 
 - Os dois firmwares AVR foram compilados com `-Wall -Wextra -Werror`.
 - O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto.
-- O circuito do SimulIDE foi aberto e iniciado. A validação interativa dos
-  potenciômetros e do botão de emergência ainda não foi concluída.
+- O SimulIDE foi observado em execução com firmware carregado. A validação
+  interativa dos potenciômetros e do botão de emergência ainda não foi concluída.
 - O HEX Proteus atual inicia no modo SENSOR para ler os potenciômetros; a
   sequência DEMO é opcional. A execução interativa desta versão ainda não foi
   confirmada. O teste anterior de 53,9 segundos foi feito com outro firmware.
-- O esquemático Proteus não terá botão E-STOP nem Virtual Terminal. Os quatro
-  LEDs estão no desenho; o teste funcional com o HEX atual ainda precisa ser
-  registrado.
+- O esquemático Proteus foi aberto e o desenho foi visualizado com Zoom to View
+  Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
+  circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
+- A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
+  passaram localmente. O workflow do GitHub valida builds e testes, não executa
+  os simuladores Proteus ou SimulIDE.
 - O projeto Proteus ainda não instancia COMPIM. O computador de validação
   mostra somente COM1, sem par serial virtual; portanto, a ligação Proteus →
   gateway → app ainda não foi comprovada.

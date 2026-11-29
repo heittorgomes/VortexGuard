@@ -30,4 +30,6 @@ trecho broker → app e não comprova integração física ou com o Proteus.
 O mapeamento de pinos no código não substitui a validação elétrica dos fios.
 O firmware faz um teste sequencial de cada LED ao iniciar, mas a resposta de
 cada LED e dos limiares precisa ser observada na simulação antes de declarar
-o circuito aprovado.
+o circuito aprovado. O projeto foi aberto no Proteus e seu desenho foi
+visualizado com “Zoom To View Entire Sheet”; isso confirma a presença dos
+componentes, não o funcionamento do firmware ou a conexão serial.

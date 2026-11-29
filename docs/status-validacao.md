@@ -7,21 +7,23 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 
 | Item | Resultado |
 |---|---|
-| Compilação dos firmwares AVR | `make -B -C firmware\atmega328p` passou com `-Wall -Wextra -Werror`; os dois HEXs foram gerados |
-| Gateway C | `make -B -C firmware\pc_gateway` passou com GCC UCRT64, `mosquitto.h` e `-Werror` |
-| Análise estática do app | `flutter analyze` passou sem problemas |
-| Testes do app | `flutter test` passou; todos os testes existentes foram aprovados |
+| Compilação dos firmwares AVR | Em 29/11/2026, `make -B -C firmware\atmega328p` passou com `-Wall -Wextra -Werror`; os dois HEXs foram gerados da fonte versionada |
+| Gateway C | Em 29/11/2026, `make -B -C firmware\pc_gateway` passou com GCC UCRT64, `mosquitto.h` e `-Werror` |
+| Análise estática do app | Em Flutter 3.47.8, `flutter analyze` passou sem problemas |
+| Testes do app | Em Flutter 3.47.8, `flutter test` passou; os testes existentes foram aprovados |
 | Serviço MQTT do app ↔ broker ativo | Verificado com Mosquitto local: conectou, assinou o tópico e recebeu uma telemetria de teste |
-| SimulIDE abre e inicia | Observado |
+| SimulIDE abre e inicia | A janela mostrou a simulação em execução e o log registrou o carregamento bem-sucedido de um HEX; respostas individuais ainda pendentes |
 | Potenciômetros SimulIDE | Teste interativo ainda não concluído |
 | E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
-| Proteus abre com o projeto | A cópia no repositório não carregou nesta sessão; a janela ficou vazia |
-| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Componentes visíveis no esquema; teste funcional dos quatro LEDs e entradas ainda pendente |
+| Proteus abre com o projeto | O projeto local abriu; o desenho ficou visível após usar “Zoom To View Entire Sheet” |
+| Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
+| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Presença visual confirmada; teste funcional dos quatro LEDs, entradas e LCD ainda pendente |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
 | Virtual Terminal Proteus | Intencionalmente ausente do esquemático |
 | COMPIM e COM virtual | Ainda não configurados; esta máquina mostrou somente COM1 |
 | Gateway C ↔ broker ↔ app via MQTT local | Gateway compilado; fluxo iniciado pelo gateway ainda não testado |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de COMPIM e par COM virtual |
+| GitHub Actions | Workflow de builds e testes adicionado; execução remota ainda pendente |
 | Sensores físicos e alertas oficiais | Não fazem parte do protótipo validado |
 
 ## Interpretação

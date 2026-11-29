@@ -20,9 +20,10 @@ O E-STOP existe apenas no perfil SimulIDE; o perfil Proteus não o contém.
 
 ## Estado da validação
 
-O projeto foi aberto e a simulação foi iniciada. Ainda não foi confirmada a
-resposta de cada potenciômetro nem o comportamento completo do botão em uma
-rodada interativa reproduzível. Não apresente esses pontos como aprovados até
+A simulação foi observada em execução e o log do SimulIDE registrou o
+carregamento bem-sucedido do firmware. Ainda não foi confirmada a resposta de
+cada LED, potenciômetro ou o comportamento completo do botão em uma rodada
+interativa reproduzível. Não apresente esses pontos como aprovados até
 concluir os testes.
 
 Para recompilar após mudanças, consulte [build.md](build.md).

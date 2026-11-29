@@ -18,13 +18,14 @@ site estático e PDFs.
 
 ## O que está validado e o que falta
 
-Os firmwares AVR compilaram em verificações anteriores; o gateway também
-compilou após a instalação da biblioteca Mosquitto. Recompilar e validar a
-cópia final faz parte desta entrega.
+Em 29/11/2026, os firmwares AVR e o gateway C foram recompilados a partir das
+fontes versionadas. `flutter analyze` e `flutter test` também passaram. O
+workflow do GitHub executará essas verificações em cada push e pull request;
+ele não substitui a simulação dos circuitos.
 
-O circuito Proteus é automático, tem quatro LEDs, LCD, dois potenciômetros e
-buzzer, e permanece sem E-STOP e sem Virtual Terminal. Ainda são necessários
-testes interativos para confirmar cada LED, os dois canais ADC e o LCD.
+O esquema Proteus foi aberto e mostra quatro LEDs, LCD, dois potenciômetros e
+buzzer, sem E-STOP nem Virtual Terminal. Ainda são necessários testes
+interativos para confirmar cada LED, os dois canais ADC e o LCD.
 COMPIM/par COM ainda não estão configurados, então a comunicação ao vivo
 Proteus → gateway → app não deve ser apresentada como validada.
 
