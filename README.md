@@ -17,7 +17,8 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 ## Situação da validação
 
 - Os dois firmwares AVR foram compilados com `-Wall -Wextra -Werror`.
-- O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto.
+- O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto; o build Linux
+  também passou no GitHub Actions.
 - O SimulIDE foi observado em execução com firmware carregado. A validação
   interativa dos potenciômetros e do botão de emergência ainda não foi concluída.
 - O HEX Proteus atual inicia no modo SENSOR para ler os potenciômetros; a
@@ -27,8 +28,8 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
-  passaram localmente. O workflow do GitHub valida builds e testes, não executa
-  os simuladores Proteus ou SimulIDE.
+  passaram localmente. O [workflow do GitHub Actions passou](https://github.com/heittorgomes/VortexGuard/actions/runs/46315543598);
+  ele valida builds e testes, não executa os simuladores Proteus ou SimulIDE.
 - O projeto Proteus ainda não instancia COMPIM. O computador de validação
   mostra somente COM1, sem par serial virtual; portanto, a ligação Proteus →
   gateway → app ainda não foi comprovada.

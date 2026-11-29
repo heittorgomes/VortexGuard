@@ -7,10 +7,10 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 
 | Item | Resultado |
 |---|---|
-| Compilação dos firmwares AVR | Em 29/11/2026, `make -B -C firmware\atmega328p` passou com `-Wall -Wextra -Werror`; os dois HEXs foram gerados da fonte versionada |
-| Gateway C | Em 29/11/2026, `make -B -C firmware\pc_gateway` passou com GCC UCRT64, `mosquitto.h` e `-Werror` |
-| Análise estática do app | Em Flutter 3.47.8, `flutter analyze` passou sem problemas |
-| Testes do app | Em Flutter 3.47.8, `flutter test` passou; os testes existentes foram aprovados |
+| Compilação dos firmwares AVR | Em 29/11/2026, `make -B -C firmware\atmega328p` passou com `-Wall -Wextra -Werror`; os dois HEXs foram gerados da fonte versionada e o build AVR passou no CI Ubuntu |
+| Gateway C | Em 29/11/2026, `make -B -C firmware\pc_gateway` passou com GCC UCRT64 local e também no CI Ubuntu com `mosquitto.h` e `-Werror` |
+| Análise estática do app | Em Flutter 3.47.8 local e Flutter stable no CI, a análise passou; o CI não falha por avisos informativos do SDK |
+| Testes do app | `flutter test` passou localmente em Flutter 3.47.8 e no CI Ubuntu |
 | Serviço MQTT do app ↔ broker ativo | Verificado com Mosquitto local: conectou, assinou o tópico e recebeu uma telemetria de teste |
 | SimulIDE abre e inicia | A janela mostrou a simulação em execução e o log registrou o carregamento bem-sucedido de um HEX; respostas individuais ainda pendentes |
 | Potenciômetros SimulIDE | Teste interativo ainda não concluído |
@@ -23,7 +23,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | COMPIM e COM virtual | Ainda não configurados; esta máquina mostrou somente COM1 |
 | Gateway C ↔ broker ↔ app via MQTT local | Gateway compilado; fluxo iniciado pelo gateway ainda não testado |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de COMPIM e par COM virtual |
-| GitHub Actions | Workflow de builds e testes adicionado; execução remota ainda pendente |
+| GitHub Actions | Build AVR, gateway C, análise e testes Flutter aprovados na [execução #2](https://github.com/heittorgomes/VortexGuard/actions/runs/46315543598); Proteus e SimulIDE não são executados pelo CI |
 | Sensores físicos e alertas oficiais | Não fazem parte do protótipo validado |
 
 ## Interpretação

@@ -20,8 +20,9 @@ site estático e PDFs.
 
 Em 29/11/2026, os firmwares AVR e o gateway C foram recompilados a partir das
 fontes versionadas. `flutter analyze` e `flutter test` também passaram. O
-workflow do GitHub executará essas verificações em cada push e pull request;
-ele não substitui a simulação dos circuitos.
+workflow do GitHub Actions também passou para AVR, gateway e app e executa
+essas verificações em cada push e pull request; ele não substitui a simulação
+dos circuitos.
 
 O esquema Proteus foi aberto e mostra quatro LEDs, LCD, dois potenciômetros e
 buzzer, sem E-STOP nem Virtual Terminal. Ainda são necessários testes
