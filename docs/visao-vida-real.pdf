@@ -1,0 +1,117 @@
+%PDF-1.4
+%VortexGuard
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 5929 >>
+stream
+0.05 0.28 0.43 rg 48 808 499 3 re f
+0.16 0.25 0.34 rg BT /F1 8 Tf 48 817 Td (VORTEXGUARD  |  CONTEXTO E APLICACAO REAL) Tj ET
+0.05 0.28 0.43 rg BT /F2 21 Tf 48 782.0 Td (VortexGuard no contexto real) Tj ET
+0.05 0.28 0.43 rg BT /F2 14 Tf 48 743.0 Td (Resumo) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 722.0 Td (VortexGuard \351 um prot\363tipo acad\352mico para estudar leitura de entradas, classifica\347\343o) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 708.0 Td (experimental de estados e sinaliza\347\343o local. No circuito Proteus, os potenci\364metros) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 694.0 Td (representam vento e press\343o; o ATmega328P apresenta os estados no LCD, em quatro LEDs) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 680.0 Td (e no buzzer. No SimulIDE h\341 tamb\351m um E-STOP de software did\341tico.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 662.0 Td (Isto n\343o \351 uma esta\347\343o meteorol\363gica certificada, n\343o prev\352 tornados e n\343o deve) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 648.0 Td (orientar evacua\347\343o, resposta a emerg\352ncias ou qualquer decis\343o de seguran\347a. O) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 634.0 Td (firmware trabalha com valores simulados e limites arbitr\341rios, sem calibra\347\343o ou) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 620.0 Td (valida\347\343o cient\355fica.) Tj ET
+0.05 0.28 0.43 rg BT /F2 14 Tf 48 597.0 Td (O que j\341 existe no mundo real) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 576.0 Td (Estas fun\347\365es j\341 existem em sistemas e servi\347os diferentes \227 n\343o s\343o uma inven\347\343o do) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 562.0 Td (VortexGuard:) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 544.0 Td (- Medi\347\343o meteorol\363gica: anem\364metros, bar\364metros e esta\347\365es autom\341ticas) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 528.5 Td (medem vento, press\343o e outras vari\341veis em campo.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 510.5 Td (- Monitoramento e previs\343o: redes de observa\347\343o e centros meteorol\363gicos) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 495.0 Td (combinam dados, modelos e an\341lise especializada.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 477.0 Td (- Avisos p\372blicos no Brasil: o INMET publica avisos meteorol\363gicos; o) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 461.5 Td (Cemaden monitora riscos de desastres naturais e apoia a\347\365es de preven\347\343o.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 443.5 Td (- Coordena\347\343o global: a iniciativa Early Warnings for All, da WMO, busca) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 428.0 Td (ampliar sistemas de alerta antecipado para riscos relacionados ao clima.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 410.0 Td (Um sistema real de alerta \351 uma cadeia sociot\351cnica: observa\347\343o confi\341vel,) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 396.0 Td (interpreta\347\343o e previs\343o, comunica\347\343o acess\355vel e resposta preparada. Um) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 382.0 Td (microcontrolador com dois valores de entrada cobre apenas uma pequena demonstra\347\343o de) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 368.0 Td (instrumenta\347\343o.) Tj ET
+0.05 0.28 0.43 rg BT /F2 14 Tf 48 345.0 Td (O que o prot\363tipo j\341 demonstra e o que falta) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 324.0 Td (\301rea  |  No projeto acad\352mico  |  Necess\341rio antes de uma aplica\347\343o real) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 311.0 Td (Entradas  |  Dois potenci\364metros simulam vento e press\343o.  |  Sensores adequados,) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 298.0 Td (instala\347\343o, calibra\347\343o, manuten\347\343o e controle de qualidade.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 285.0 Td (Processamento  |  ATmega328P aplica regras fixas experimentais.  |  Algoritmos) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 272.0 Td (avaliados com dados, m\351tricas de erro, limites justificados e revis\343o especializada.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 259.0 Td (Sa\355das  |  LCD, LEDs e buzzer no esquema Proteus.  |  Interfaces acess\355veis,) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 246.0 Td (redund\342ncia e testes em condi\347\365es reais.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 233.0 Td (Comunica\347\343o  |  C\363digo experimental de UART, gateway e MQTT.  |  Enlace robusto,) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 220.0 Td (autentica\347\343o, criptografia, monitoramento e recupera\347\343o de falhas.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 207.0 Td (Alertas  |  Sem integra\347\343o com servi\347os oficiais.  |  Governan\347a, valida\347\343o,) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 194.0 Td (autoriza\347\343o e coordena\347\343o com \363rg\343os competentes.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 181.0 Td (Seguran\347a  |  E-STOP por software apenas no perfil SimulIDE.  |  Projeto de) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 168.0 Td (seguran\347a independente, an\341lise de risco e componentes certificados.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 155.0 Td (Evid\352ncia  |  Firmware compilado; parte dos testes interativos pendente.  |  Ensaios) Tj ET
+0.12 0.17 0.22 rg BT /F1 9 Tf 52 142.0 Td (de campo, opera\347\343o prolongada, auditoria e valida\347\343o independente.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 129.0 Td (O esquema Proteus deve permanecer sem bot\343o E-STOP e sem Virtual Terminal. Esse perfil) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 115.0 Td (tem quatro LEDs, mas o seu funcionamento individual precisa ser demonstrado com o HEX) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 101.0 Td (correto. A comunica\347\343o ao vivo Proteus ? gateway ? app tamb\351m n\343o foi comprovada:) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 87.0 Td (faltam COMPIM e par de portas seriais virtuais.) Tj ET
+0.78 0.82 0.86 RG 48 48 m 547 48 l S
+0.28 0.34 0.4 rg BT /F1 8 Tf 48 32 Td (Projeto academico  -  nao e alerta meteorologico real  -  pagina 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2401 >>
+stream
+0.05 0.28 0.43 rg 48 808 499 3 re f
+0.16 0.25 0.34 rg BT /F1 8 Tf 48 817 Td (VORTEXGUARD  |  CONTEXTO E APLICACAO REAL) Tj ET
+0.05 0.28 0.43 rg BT /F2 14 Tf 48 785.0 Td (Mercado e compara\347\343o respons\341vel) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 764.0 Td (Esta p\341gina n\343o \351 uma pesquisa exaustiva de mercado, marcas, patentes ou produtos.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 750.0 Td (Como anem\364metros, bar\364metros, esta\347\365es meteorol\363gicas, plataformas de monitoramento e) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 736.0 Td (servi\347os de alerta j\341 s\343o categorias estabelecidas, n\343o \351 correto afirmar que \223n\343o) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 722.0 Td (existe algo parecido\224 sem uma pesquisa espec\355fica.) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 704.0 Td (O diferencial did\341tico do VortexGuard \351 reunir uma demonstra\347\343o de firmware, simula\347\343o) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 690.0 Td (de hardware e uma interface de aplicativo em um projeto de ensino. Isso n\343o demonstra) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 676.0 Td (novidade comercial, superioridade, previs\343o de fen\364menos ou prontid\343o para) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 662.0 Td (implanta\347\343o.) Tj ET
+0.05 0.28 0.43 rg BT /F2 14 Tf 48 639.0 Td (Brasil e mundo) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 618.0 Td (Para avisos vigentes no Brasil, consulte as fontes oficiais:) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 600.0 Td (- INMET \227 avisos meteorol\363gicos \(https://avisos.inmet.gov.br/\)) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 584.5 Td (- Cemaden \227 Centro Nacional de Monitoramento e Alertas de Desastres Naturais) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 571.0 Td (\(https://www.gov.br/cemaden/pt-br\)) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 555.5 Td (- WMO \227 Early Warnings for All \(https://wmo.int/all-activities/build-) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 60 542.0 Td (resilience/early-warnings-all\)) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 526.5 Td (As fontes descrevem servi\347os e iniciativas p\372blicas; n\343o validam o firmware) Tj ET
+0.12 0.17 0.22 rg BT /F1 9.5 Tf 48 512.5 Td (VortexGuard nem certificam o prot\363tipo.) Tj ET
+0.78 0.82 0.86 RG 48 48 m 547 48 l S
+0.28 0.34 0.4 rg BT /F1 8 Tf 48 32 Td (Projeto academico  -  nao e alerta meteorologico real  -  pagina 2) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000022 00000 n 
+0000000071 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000469 00000 n 
+0000006449 00000 n 
+0000006585 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+9037
+%%EOF

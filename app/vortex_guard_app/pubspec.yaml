@@ -1,0 +1,33 @@
+name: vortex_guard_app
+description: "Sistema experimental de detecção e análise de tornados."
+publish_to: 'none'
+
+version: 1.0.1+2
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  mqtt_client: ^10.5.0
+  http: ^1.2.2
+  geolocator: ^13.0.2
+  flutter_map: ^8.3.2
+  latlong2: ^0.10.1
+  shared_preferences: ^2.5.6
+  file_selector: ^1.1.0
+  firebase_core: ^5.0.0
+  firebase_auth: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+dependency_overrides:
+  path_provider_foundation: 2.5.1
+
+flutter:
+  uses-material-design: true

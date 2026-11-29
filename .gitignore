@@ -1,0 +1,39 @@
+# AVR build outputs
+*.elf
+*.o
+*.map
+*.lst
+firmware/pc_gateway/vortexguard-gateway*
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+conf.yaml
+
+# Simulator backups and local workspace state
+Project Backups/
+*.bak
+*.workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Flutter/Dart generated files
+app/**/.dart_tool/
+app/**/build/
+app/**/.idea/
+app/**/.gradle/
+app/**/node_modules/
+app/**/.flutter-plugins-dependencies
+app/**/.flutter-plugins
+app/**/*.log
+app/**/*.pdb
+app/android/app/google-services.json
+app/android/key.properties
+app/**/*.jks
+app/**/*.keystore
+app/vortex_guard_app/firebase.json
+app/**/.env

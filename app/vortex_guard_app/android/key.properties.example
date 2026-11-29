@@ -1,0 +1,6 @@
+# Copie este arquivo para android/key.properties e preencha localmente.
+# Nunca versione android/key.properties ou o arquivo .jks/.keystore.
+storePassword=COLOQUE_A_SENHA_DO_KEYSTORE
+keyPassword=COLOQUE_A_SENHA_DA_CHAVE
+keyAlias=vortexguard
+storeFile=C:\\caminho\\seguro\\vortexguard-upload.jks

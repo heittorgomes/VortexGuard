@@ -1,0 +1,136 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:mqtt_client/mqtt_client.dart';
+import 'package:mqtt_client/mqtt_server_client.dart';
+
+class HardwareTelemetry {
+  const HardwareTelemetry({
+    required this.receivedAt,
+    required this.windKmh,
+    required this.pressureHpa,
+    required this.pressureDropHpa,
+    required this.alert,
+    required this.confidence,
+    required this.route,
+    required this.shield,
+    required this.reactionWindowSeconds,
+    required this.buzzerEnabled,
+    required this.source,
+  });
+
+  final DateTime receivedAt;
+  final double windKmh;
+  final double pressureHpa;
+  final double pressureDropHpa;
+  final String alert;
+  final int confidence;
+  final String route;
+  final String shield;
+  final int reactionWindowSeconds;
+  final bool buzzerEnabled;
+  final String source;
+
+  static HardwareTelemetry? fromLine(String line) {
+    if (!line.startsWith('VG,')) return null;
+    final fields = <String, String>{};
+    for (final field in line.substring(3).split(',')) {
+      final separator = field.indexOf('=');
+      if (separator <= 0) continue;
+      fields[field.substring(0, separator)] = field.substring(separator + 1);
+    }
+
+    final wind = double.tryParse(fields['vento'] ?? '');
+    final pressure = double.tryParse(fields['pressao'] ?? '');
+    final pressureDrop = double.tryParse(fields['queda'] ?? '');
+    final confidence = int.tryParse(fields['confianca'] ?? '');
+    final reactionWindow = int.tryParse(fields['janela_s'] ?? '');
+    if (wind == null ||
+        pressure == null ||
+        pressureDrop == null ||
+        confidence == null ||
+        reactionWindow == null) {
+      return null;
+    }
+    return HardwareTelemetry(
+      receivedAt: DateTime.now(),
+      windKmh: wind,
+      pressureHpa: pressure,
+      pressureDropHpa: pressureDrop,
+      alert: fields['alerta'] ?? 'DESCONHECIDO',
+      confidence: confidence,
+      route: fields['rota'] ?? 'INDEFINIDA',
+      shield: fields['escudo'] ?? 'OBSERVAR',
+      reactionWindowSeconds: reactionWindow,
+      buzzerEnabled: fields['buzzer'] == '1',
+      source: fields['fonte'] ?? 'DESCONHECIDA',
+    );
+  }
+}
+
+class HardwareTelemetryService {
+  HardwareTelemetryService({this.host = '127.0.0.1', this.port = 1883});
+
+  static const telemetryTopic = 'vortexguard/telemetry';
+
+  final String host;
+  final int port;
+  final StreamController<HardwareTelemetry> _telemetryController =
+      StreamController<HardwareTelemetry>.broadcast();
+  MqttServerClient? _client;
+
+  Stream<HardwareTelemetry> get telemetry => _telemetryController.stream;
+
+  Future<bool> connect() async {
+    if (kIsWeb) return false;
+    if (_client?.connectionStatus?.state == MqttConnectionState.connected) {
+      return true;
+    }
+    final client = MqttServerClient.withPort(
+      host,
+      'vortexguard-pro-${DateTime.now().millisecondsSinceEpoch}',
+      port,
+    );
+    client.logging(on: false);
+    client.keepAlivePeriod = 30;
+    client.connectTimeoutPeriod = 5000;
+    client.autoReconnect = true;
+    client.connectionMessage = MqttConnectMessage()
+        .withClientIdentifier(client.clientIdentifier)
+        .startClean()
+        .withWillQos(MqttQos.atLeastOnce);
+    try {
+      await client.connect();
+    } on Object catch (error) {
+      debugPrint('MQTT do VortexGuard indisponível: $error');
+      client.disconnect();
+      return false;
+    }
+    if (client.connectionStatus?.state != MqttConnectionState.connected) {
+      client.disconnect();
+      return false;
+    }
+    client.subscribe(telemetryTopic, MqttQos.atLeastOnce);
+    client.updates?.listen(_handleUpdates);
+    _client = client;
+    return true;
+  }
+
+  void _handleUpdates(List<MqttReceivedMessage<MqttMessage>> messages) {
+    for (final message in messages) {
+      final publishMessage = message.payload as MqttPublishMessage;
+      final text = MqttPublishPayload.bytesToStringAsString(
+        publishMessage.payload.message,
+      );
+      final telemetry = HardwareTelemetry.fromLine(text.trim());
+      if (telemetry != null && !_telemetryController.isClosed) {
+        _telemetryController.add(telemetry);
+      }
+    }
+  }
+
+  void dispose() {
+    _client?.disconnect();
+    _telemetryController.close();
+  }
+}
