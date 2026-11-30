@@ -34,9 +34,9 @@ oficiais. Entre as condições presentes estão vento acima de 80 km/h para
 atenção, acima de 110 km/h ou pressão abaixo de 950 hPa para perigo, e
 combinações de vento e queda de pressão para estados adicionais.
 
-O projeto Proteus não inclui botão E-STOP nem Virtual Terminal. Também não
-inclui COMPIM; por isso, a comunicação serial ao vivo com o gateway e o app
-depende de uma futura conexão COMPIM/COM virtual e ainda não foi validada.
+O projeto Proteus não inclui botão E-STOP nem Virtual Terminal. A comunicação
+serial usa o COMPIM P1 em COM5/9600 (PD1/TXD → TXD, RXD → PD0/RXD), validada
+com o gateway e o app em 30/11/2026.
 O esquemático contém LCD, dois potenciômetros, quatro LEDs com resistores e
 buzzer. A pinagem declarada no firmware deve ser confirmada por teste elétrico
 e pela simulação após cada alteração.

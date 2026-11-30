@@ -11,8 +11,8 @@ emergência didática por software.
 O aplicativo tem funções separadas do circuito: pode consultar dados
 meteorológicos de modelos da Open-Meteo e da MET Norway, buscar avisos ativos
 do INMET e assinar um tópico MQTT para receber telemetria. O formato de
-telemetria é tratado no código, mas a conexão ao vivo do Proteus até o app
-ainda não foi demonstrada. Os dados obtidos pela internet não são medições dos
+telemetria é tratado no código, e a conexão do Proteus até o app foi
+demonstrada em simulação. Os dados obtidos pela internet não são medições dos
 potenciômetros e não tornam o circuito uma estação meteorológica.
 
 O app pode apresentar indicadores experimentais de condições meteorológicas,
@@ -44,19 +44,17 @@ parte dessa cadeia.
 
 | Área | O que existe no repositório | Limite atual |
 |---|---|---|
-| Circuitos | Dois perfis AVR; potenciômetros simulam vento e pressão. O Proteus tem quatro LEDs, LCD e buzzer; o SimulIDE também tem E-STOP didático. | Não há sensores meteorológicos físicos ou calibração. Os testes interativos dos componentes ainda estão pendentes. |
+| Circuitos | Dois perfis AVR; potenciômetros simulam vento e pressão. O Proteus tem quatro LEDs, LCD e buzzer; o SimulIDE também tem E-STOP didático. | Não há sensores meteorológicos físicos ou calibração; os testes foram feitos apenas em simulação. |
 | Firmware | Código C para ATmega328P aplica regras fixas e sinaliza estados locais. | As regras são experimentais e não foram justificadas por dados meteorológicos ou avaliação especializada. |
 | App e dados externos | O app consulta condições previstas pela Open-Meteo e MET Norway e consulta avisos ativos do INMET. | São fontes e funções separadas do circuito. O app não emite avisos oficiais; a disponibilidade dos serviços depende de rede e das próprias fontes. |
-| Telemetria | Há parser MQTT no app e gateway serial/MQTT em C; os formatos de mensagem são compatíveis no código. | O caminho Proteus → COMPIM → gateway → broker → app não foi testado ao vivo. O app recebe telemetria; não foi validado controle remoto do circuito pelo app. |
+| Telemetria | Há parser MQTT no app e gateway serial/MQTT em C; os formatos de mensagem são compatíveis no código. | O caminho Proteus → COMPIM → gateway → broker → app e o comando remoto do app foram validados em simulação, com broker público sem autenticação; não há hardware real nem comunicação segura. |
 | Análise de risco | O app calcula indicadores experimentais com dados meteorológicos disponíveis. | Não há previsão ou detecção validada de tornado, nem integração de radar Doppler ou confirmação operacional de fenômenos severos. |
 | Segurança e disponibilidade | O E-STOP didático existe somente no perfil SimulIDE. | Não substitui circuito de segurança industrial. Redundância, operação contínua, segurança de comunicação e recuperação de falhas não foram validadas. |
 
 O esquema Proteus permanece sem botão E-STOP e sem Virtual Terminal, e contém
-quatro LEDs, LCD, dois potenciômetros, buzzer e COMPIM. O COMPIM está ligado
-cruzado ao UART do ATmega328P e configurado em COM5/9600. O Windows enumera
-COM5 e COM6, mas ainda não foi confirmado que sejam um par virtual. A
-simulação Proteus com o firmware correto e a comunicação ao vivo até o app
-continuam sem validação reproduzível.
+quatro LEDs, LCD, dois potenciômetros, buzzer e COMPIM em COM5/9600, ligado ao
+UART do ATmega328P. O SerialLoom forma o par COM5–COM6, e a simulação com o
+firmware atual enviou telemetria até o app em 30/11/2026.
 
 ## Brasil e contexto global
 

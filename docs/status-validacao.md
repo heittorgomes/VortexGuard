@@ -55,7 +55,7 @@ potenciômetro RV1 girado durante a execução.
 
 ## Interpretação
 
-A compilação AVR passou com `-Wall -Wextra -Werror`. A execução do Proteus e a comunicação UART/MQTT a partir do ATmega permanecem sem validação; os quadros `DIAG_COM` são diagnóstico injetado, não telemetria real do circuito.
+A compilação AVR passou com `-Wall -Wextra -Werror`. Os quadros `DIAG_COM` foram usados só no teste isolado do gateway; o ensaio de 30/11/2026 14:32 usou telemetria real (`fonte=ADC`) do ATmega executando no Proteus.
 
 “Abriu” ou “iniciou” não significa que todas as funções foram validadas.
 Reproduza cada teste após qualquer alteração de firmware, HEX ou projeto do

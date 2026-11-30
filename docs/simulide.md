@@ -18,7 +18,8 @@ potenciômetros salvas no projeto.
 Os potenciômetros simulam sensores; não são instrumentos meteorológicos.
 O firmware mantém a parada do E-STOP travada mesmo após soltar o botão; é
 necessário reiniciar o microcontrolador para voltar à operação normal. Esse
-comportamento está no código, mas ainda não foi validado interativamente.
+comportamento foi verificado no SimulIDE em 30/11/2026 (LCD SISTEMA PARADO e
+LEDs vermelho e azul).
 O E-STOP existe apenas no perfil SimulIDE; o perfil Proteus não o contém.
 
 ## Estado da validação

@@ -5,8 +5,8 @@ O SerialLoom cria a ponte serial virtual COM5–COM6 usada para conectar o COMPI
 ## Configuração do protótipo
 
 - COMPIM do Proteus: COM5, 9600 baud, 8N1.
-- UART do ATmega328P: PD1/TXD ligado ao RXD do COMPIM; TXD do COMPIM ligado a PD0/RXD. Terra comum é necessário para referência do sinal.
-- Gateway C: abre COM6 e encaminha quadros VG,... ao broker MQTT em 127.0.0.1:1883.
+- UART do ATmega328P: PD1/TXD ligado ao TXD do COMPIM e RXD do COMPIM ligado a PD0/RXD (convenção da amostra oficial TERMECHO).
+- Gateway C: `vortexguard-gateway.exe COM6 broker.hivemq.com 1883` abre COM6 e publica os quadros VG,... no broker (ou em 127.0.0.1 sem argumentos).
 - Aplicativo VortexGuard: conecta ao broker e assina vortexguard/telemetry.
 
 ## O que foi verificado

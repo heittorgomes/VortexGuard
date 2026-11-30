@@ -50,14 +50,12 @@ validar a resposta, diga: “Esta interação ainda está em validação.”
 >
 > O esquema não tem botão E-STOP nem Virtual Terminal. Ele tem um COMPIM
 > ligado ao UART do ATmega328P (PD1/TXD → TXD, RXD → PD0/RXD), em COM5 a 9600 baud. O Windows também
-> enumera COM6, que o gateway usa por padrão, mas ainda falta confirmar o par
-> virtual, iniciar o broker e demonstrar a telemetria chegando ao app. Por
-> isso, a comunicação ao vivo Proteus → app ainda não está validada.
+> O SerialLoom liga COM5 a COM6, onde o gateway lê os quadros e os publica no
+> broker em nuvem. Mostre o app recebendo os valores e use o botão Buzzer OFF
+> para desligar o buzzer do circuito.
 
-**Na gravação:** mostre a tela real e varie os potenciômetros. Se as leituras
-ou os quatro LEDs não responderem, registre que o teste ainda está pendente;
-não simule um resultado. Apresente a captura do COMPIM como configuração do
-esquema, não como prova da integração serial.
+**Na gravação:** mostre a tela real e varie os potenciômetros. Se algo não
+responder, diga isso no vídeo; não simule um resultado.
 
 ## 5. Brasil, mundo e encerramento
 

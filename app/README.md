@@ -11,9 +11,11 @@ endereço só funciona quando o broker está na mesma máquina do app. Em Androi
 `HardwareTelemetryService` para usar um broker acessível pela rede.
 
 O gateway publica nesse broker e converte as linhas `VG,...` recebidas pela
-serial. O cliente atual do app recebe telemetria, mas não publica comandos. A
-integração ao vivo Proteus → COMPIM → gateway → broker → app ainda não foi
-validada; veja o [registro de validação](../docs/status-validacao.md).
+serial. O app recebe a telemetria e publica comandos remotos (buzzer, modo e
+demonstração). Para usar o broker em nuvem, compile com
+`--dart-define=VG_MQTT_HOST=broker.hivemq.com`. A integração Proteus → COMPIM →
+gateway → broker → app foi validada em 30/11/2026; veja o
+[registro de validação](../docs/status-validacao.md).
 
 O broker de desenvolvimento incluído no repositório escuta somente em
 `127.0.0.1`. Ele não está pronto para uso em rede ou produção.

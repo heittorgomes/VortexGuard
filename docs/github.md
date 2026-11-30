@@ -2,15 +2,14 @@
 
 O repositório remoto deste projeto é
 [`heittorgomes/VortexGuard`](https://github.com/heittorgomes/VortexGuard) e é
-privado. O diretório local é uma cópia independente; o push deve ser feito a
+público. O diretório local é uma cópia independente; o push deve ser feito a
 partir da raiz `VortexGuard-GitHub`.
 
 O GitHub não abre os arquivos `.pdsprj` e `.sim1` dentro dos simuladores ao
 clicar neles na página. Baixe o ZIP pelo botão **Code → Download ZIP** ou use
 `git clone`, extraia o projeto e abra os arquivos com Proteus ou SimulIDE no
 computador. Preserve a árvore de pastas para que os caminhos relativos dos
-firmwares HEX continuem válidos. Como o repositório é privado, o leitor também
-precisa ter permissão de acesso.
+firmwares HEX continuem válidos.
 
 ## Enviar alterações
 
@@ -45,5 +44,4 @@ Depois que o código estiver enviado:
    página de configurações.
 
 O site é estático e não requer dependências ou build. Confira as opções de
-visibilidade do Pages antes de habilitá-lo, pois a configuração do site pode
-ter regras diferentes das do repositório privado.
+visibilidade do Pages antes de habilitá-lo.

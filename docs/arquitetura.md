@@ -5,8 +5,9 @@
 O VortexGuard deste repositório é um protótipo didático formado por duas
 simulações AVR, um aplicativo Flutter e uma integração experimental serial /
 MQTT. O app também pode consultar modelos meteorológicos públicos e avisos
-ativos do INMET, em uma trilha independente do circuito. A cadeia completa de
-hardware ainda não foi validada.
+ativos do INMET, em uma trilha independente do circuito. A cadeia completa
+Proteus → gateway → nuvem → app foi validada em simulação em 30/11/2026; não há
+hardware físico montado.
 
 ```text
 Potenciômetros → ATmega328P → LCD, quatro LEDs e buzzer
@@ -14,20 +15,19 @@ Potenciômetros → ATmega328P → LCD, quatro LEDs e buzzer
                                 ▼
               COMPIM (COM5) → par COM* → gateway C (COM6)
                                 ▼
-                     broker Mosquitto local
+          broker MQTT (broker.hivemq.com ou local)
                                 ▼
                        app Flutter VortexGuard
 ```
 
-* O Windows enumera COM5 e COM6, mas o pareamento entre as portas ainda não foi
-confirmado.
+* O par COM5 ⇄ COM6 é criado pelo SerialLoom (ponte VortexGuard).
 
 No Proteus, o firmware executa automaticamente a leitura dos potenciômetros.
 O app pode receber telemetria MQTT e consultar dados meteorológicos externos,
-mas essas funções não provam conexão com o simulador. O esquema Proteus inclui
-COMPIM em COM5 e o gateway usa COM6 por padrão; a comunicação serial ponta a
-ponta ainda não foi validada. O app não publica comandos MQTT para controlar o
-circuito.
+e as leituras do circuito chegam a ele pelo broker. O esquema Proteus inclui
+COMPIM em COM5 (PD1/TXD → TXD, RXD → PD0/RXD) e o gateway usa COM6 por padrão.
+O app publica comandos MQTT (buzzer, modo e demonstração) que o gateway envia
+ao ATmega pela serial.
 
 ## Pastas e arquivos principais
 
@@ -63,15 +63,15 @@ Os arquivos C versionados têm funções diferentes:
 |---|---|
 | `firmware/atmega328p/main_proteus.c` | Firmware do ATmega328P para o perfil Proteus. |
 | `firmware/atmega328p/main_simulide.c` | Firmware do ATmega328P para o perfil SimulIDE. |
-| `firmware/pc_gateway/main.c` | Gateway serial/MQTT em C; a compilação é validada, mas o fluxo serial do Proteus ainda não. |
+| `firmware/pc_gateway/main.c` | Gateway serial/MQTT em C: porta, broker e CSV por argumentos; publica telemetria e repassa comandos remotos ao ATmega. Fluxo com o Proteus validado em 30/11/2026. |
 | `firmware/esp32/main.c` | Exemplo experimental com configuração placeholder; não é uma integração validada. |
 | `app/vortex_guard_app/windows/runner/native/telemetry_native.c` | Código nativo auxiliar da plataforma Windows; o app principal é escrito em Dart/Flutter. |
 
 O cliente MQTT do app assina `vortexguard/telemetry` e interpreta campos
 `VG,...` como `vento`, `pressao`, `queda`, `confianca` e `janela_s`. O gateway
-publica telemetria nesse formato. Isso estabelece compatibilidade de formato
-no código, não prova uma conexão ao vivo do circuito. O app atual recebe
-telemetria, mas não publica comandos para o gateway.
+publica telemetria nesse formato. O app também publica comandos em
+`vortexguard/command/...`, que o gateway converte em `CMD,...` na serial. Os
+dois sentidos foram verificados com o ATmega executando no Proteus.
 
 ## Comunicação e fronteiras de validação
 

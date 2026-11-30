@@ -222,8 +222,8 @@
             O app pode buscar condições previstas pela Open-Meteo e pela MET
             Norway, consultar avisos ativos do INMET e assinar um tópico MQTT
             para telemetria. Essas fontes online não são leituras dos
-            potenciômetros. A comunicação Proteus → gateway → app ainda não
-            foi validada ao vivo.
+            potenciômetros. A telemetria do circuito Proteus chega ao app pelo
+            gateway e pelo broker MQTT, validada em 30/11/2026.
           </p>
         </article>
         <table>
@@ -233,7 +233,7 @@
             <tr><td>Pressão</td><td>ADC1</td><td>0–1023 convertido para 900–1100 hPa</td></tr>
             <tr><td>Indicadores</td><td>LEDs e buzzer</td><td>Estados definidos no firmware</td></tr>
             <tr><td>E-STOP (somente SimulIDE)</td><td>PD7</td><td>Parada didática travada até reiniciar</td></tr>
-            <tr><td>UART (Proteus)</td><td>PD0/RX, PD1/TX</td><td>9600 baud, 8N1; requer conexão serial externa para integração</td></tr>
+            <tr><td>UART (Proteus)</td><td>PD0/RX, PD1/TX</td><td>9600 baud, 8N1; COMPIM em COM5, par SerialLoom COM5–COM6</td></tr>
           </tbody>
         </table>
       </section>
@@ -250,27 +250,24 @@
               alterar RV1/PC0 (vento) e RV2/PC1 (pressão), observando as
               saídas e o E-STOP disponível somente nesta versão.
             </p>
-            <p><strong>Validação:</strong> a simulação foi observada em
-              execução em uma versão anterior. O arquivo salvo mais recente
-              ainda precisa ser reaberto. A resposta
-              interativa dos potenciômetros, LEDs e E-STOP ainda precisa ser
-              concluída.</p>
+            <p><strong>Validação:</strong> em 30/11/2026 a simulação mostrou
+              NORMAL (LED verde), ATENÇÃO a 100 km/h (LED amarelo), PERIGO a
+              125 km/h (LED vermelho) e o E-STOP travando o sistema.</p>
             <a href="simulide.md">Instruções do SimulIDE</a>
           </article>
           <article class="card">
-            <span class="status warn">Teste interativo pendente</span>
+            <span class="status">Validado com o app</span>
             <h3>Proteus</h3>
             <p>
               O esquema contém LCD, dois potenciômetros, quatro LEDs com
               resistores e buzzer. O firmware inicia no modo automático por
               potenciômetros. Não há E-STOP nem Virtual Terminal. O COMPIM está
-              ligado cruzado ao UART e configurado em COM5 a 9600 baud.
+              em COM5 a 9600 baud (PD1/TXD → TXD, RXD → PD0/RXD).
             </p>
-            <p><strong>Validação:</strong> o desenho foi aberto e visualizado
-              no Proteus; isso confirma a configuração visual, não a execução.
-              O Windows enumera COM5 e COM6, mas o par virtual e o fluxo
-              serial até o app ainda não foram comprovados. Falta testar os
-              quatro LEDs, as entradas e o LCD com o firmware atual.</p>
+            <p><strong>Validação:</strong> em 30/11/2026 a simulação rodou com o
+              HEX atual (LCD `VENTO 112 km/h / PERIGO`, LED vermelho); a
+              telemetria chegou ao app pela nuvem e o botão Buzzer OFF do app
+              desligou o buzzer do ATmega.</p>
             <a href="proteus.md">Instruções e teste do Proteus</a>
           </article>
         </div>
@@ -311,7 +308,7 @@
             <ul>
               <li>Firmware AVR em C e entradas simuladas nos circuitos Proteus/SimulIDE.</li>
               <li>App que consulta previsões de modelos e avisos ativos do INMET separadamente.</li>
-              <li>Cliente MQTT para receber telemetria; o fluxo desde o Proteus ainda não foi testado ponta a ponta.</li>
+              <li>Cliente MQTT que recebe a telemetria do Proteus e envia comandos remotos, validado em simulação.</li>
               <li>Indicadores experimentais, sem validação meteorológica ou certificação.</li>
             </ul>
           </article>

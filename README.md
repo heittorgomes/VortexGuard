@@ -134,8 +134,8 @@ O app pode consultar condições meteorológicas de modelos públicos da
 além de buscar avisos ativos do [INMET](https://avisos.inmet.gov.br/). Esses
 recursos do app são independentes da simulação do ATmega328P: não representam
 leituras dos potenciômetros nem comprovam uma ligação ao vivo com o Proteus.
-O app também contém um cliente MQTT para receber telemetria, mas a cadeia
-Proteus → gateway → app ainda não foi validada ponta a ponta.
+O app também contém um cliente MQTT que recebe a telemetria do circuito e envia
+comandos; a cadeia Proteus → gateway → app foi validada em 30/11/2026.
 
 No Brasil, o INMET publica avisos meteorológicos e o Cemaden monitora riscos
 de desastres naturais e apoia ações de prevenção. Globalmente, a iniciativa

@@ -2,7 +2,8 @@
 
 O projeto é `VortexGuard_RXD_4LED.pdsprj`. Ele usa
 `firmware/atmega328p/main_proteus.c` e carrega
-`firmware/atmega328p/VortexGuard_Proteus.hex`.
+`firmware/atmega328p/VortexGuard_Proteus.hex` por caminho relativo; mantenha a
+estrutura de pastas do repositório.
 
 ## Operação do firmware
 
@@ -11,41 +12,51 @@ O projeto é `VortexGuard_RXD_4LED.pdsprj`. Ele usa
 - Os quatro LEDs são controlados separadamente pelo firmware: verde PD4,
   amarelo PD5, vermelho PD7 e azul PD2. O buzzer usa PD6.
 - O LCD usa RS em PB0, E em PB1 e dados em PB2–PB5.
-- O firmware envia telemetria UART a 9600 baud, 8N1. A sequência DEMO é
-  opcional e pode ser iniciada por um host serial com `CMD,DEMO,ON`.
+- O firmware envia telemetria UART a 9600 baud, 8N1, e aceita comandos como
+  `CMD,BUZZER,OFF`, `CMD,STATUS` e `CMD,DEMO,ON`, respondendo com `ACK`.
 
-## Estado do esquemático e integração
+## Configuração do ATmega328P (U1)
 
-O esquemático e o firmware Proteus permanecem sem botão E-STOP e sem Virtual
-Terminal. O circuito tem quatro LEDs, LCD, dois potenciômetros, buzzer e um
-COMPIM no UART do ATmega328P. PD1/TXD do ATmega vai ao RXD do COMPIM; TXD do
-COMPIM vai ao PD0/RXD do ATmega. A instância do COMPIM está configurada em
-COM5 a 9600 baud. Não conecte saídas TX entre si. O Windows também enumera
-COM6, usada por padrão pelo gateway, mas ainda não foi confirmado que COM5 e
-COM6 sejam as duas extremidades de um par virtual funcional.
+| Propriedade | Valor |
+|---|---|
+| Program File | `firmware\atmega328p\VortexGuard_Proteus.hex` |
+| CKSEL Fuses | `(1111) Ext. Crystal 8.0- MHz` |
+| CLKDIV8 | `(1) Unprogrammed` |
+| Clock Frequency | `16MHz` |
+
+Com CKSEL em “Int. RC Osc. 8MHz” ou CLKDIV8 programado, o Proteus ignora os
+16 MHz: o firmware fica lento e a UART sai a 4800 baud (bytes inválidos na COM6).
+
+## Ligação serial (COMPIM P1)
+
+O COMPIM segue a convenção da amostra oficial da Labcenter
+(`SAMPLES\Interactive Simulation\COMPIM Demo\TERMECHO.pdsprj`): o pino TXD do
+COMPIM é a entrada de dados que vai para o PC e o pino RXD é a saída de dados
+que vem do PC. Por isso a ligação é direta:
 
 | Extremidade | Sinal ligado | Pino |
 |---|---|---:|
-| ATmega328P U1 | PD1/TXD → RXD do COMPIM P1 | 31 → 2 |
-| COMPIM P1 | TXD → PD0/RXD do ATmega328P U1 | 3 → 30 |
-| Referência serial | GND comum | P1 pino 5 |
+| ATmega328P U1 | PD1/TXD → TXD do COMPIM P1 | 31 → 3 |
+| COMPIM P1 | RXD → PD0/RXD do ATmega328P U1 | 2 → 30 |
 
-RXD e TXD do COMPIM são os sinais essenciais de dados; DCD, DSR, RTS, CTS,
-DTR e RI podem permanecer sem ligação para esta comunicação UART simples.
+COMPIM: porta física COM5, 9600 baud, 8 bits, sem paridade, 1 bit de parada;
+taxa virtual 9600. DCD, DSR, RTS, CTS, DTR e RI ficam sem ligação.
 
-O fluxo pretendido é ATmega → COMPIM → par serial virtual → gateway C →
-Mosquitto local (`127.0.0.1:1883`) → app VortexGuard. O build do gateway foi
-validado anteriormente, mas o fluxo serial Proteus → app ainda não foi
-validado: falta confirmar o pareamento COM5↔COM6 e observar as leituras no app.
-Um teste local de publicação e assinatura recebeu a mensagem de diagnóstico
-no broker em `127.0.0.1:1883`, mas isso não valida o gateway ou a comunicação
-serial. Um teste MQTT local com mensagem publicada diretamente verifica
-apenas o trecho broker → app e não comprova integração com o Proteus.
+## Fluxo validado em 30/11/2026
 
-O mapeamento de pinos no código não substitui a validação elétrica dos fios.
-O firmware faz um teste sequencial de cada LED ao iniciar, mas a resposta de
-cada LED e dos limiares precisa ser observada na simulação antes de declarar
-o circuito aprovado. A captura de 29/11 mostra o desenho completo; em uma
-tentativa posterior de reabertura, Proteus apresentou uma exceção interna em
-`ISIS.DLL`. A captura confirma os componentes e as ligações visíveis, não o
-funcionamento do firmware ou a conexão serial.
+ATmega → COMPIM (COM5) → SerialLoom (COM5 ⇄ COM6) → gateway C (COM6) →
+broker MQTT → app VortexGuard. Com a simulação em execução, quadros
+`fonte=ADC` chegaram ao app e o botão “Buzzer OFF” do app desligou o buzzer do
+ATmega. Passo a passo e evidências em [serialloom.md](serialloom.md),
+[requisitos.md](requisitos.md) e [status-validacao.md](status-validacao.md).
+
+## Se o Proteus fechar ao abrir o projeto
+
+- Se aparecer “Recover autosaved project?”, o diálogo pode ficar escondido
+  atrás da tela inicial; responda **No** para abrir o projeto salvo.
+- Edite o `.pdsprj` apenas pelo próprio Proteus. Edições externas do arquivo
+  compactado já deixaram o projeto impossível de carregar.
+
+O projeto não inclui botão E-STOP nem Virtual Terminal; o E-STOP existe apenas
+no perfil SimulIDE. O circuito é didático e não substitui validação elétrica
+em hardware real.
