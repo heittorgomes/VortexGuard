@@ -33,12 +33,12 @@ Repositório: <https://github.com/heittorgomes/VortexGuard>
    necessário aparecer no vídeo; a captura de tela com narração é aceita.
 7. O repositório já está público. Antes da entrega, conferir o link em uma
    sessão sem login.
-8. A atividade pede comunicação com PC, armazenamento em nuvem MQTT ou
-   similar, acesso/acionamento de dispositivo e comunicação remota por
-   Bluetooth ou Wi‑Fi. O protótipo atual usa broker local e entradas
-   simuladas; ainda não tem sensores físicos, conexão MQTT em nuvem ou
-   dispositivo remoto Bluetooth/Wi‑Fi validado. Descrever isso como limitação e
-   como trabalho futuro, sem afirmar que já foi implementado.
+8. Requisitos da atividade: consulte [requisitos.md](requisitos.md). Serial
+   com o PC, MQTT em nuvem (`broker.hivemq.com`) e acionamento remoto
+   (Internet/Wi‑Fi → gateway → serial → ATmega) foram testados em 30/11/2026
+   com quadros de diagnóstico. Falta repetir o ensaio com o ATmega rodando no
+   Proteus e gravar isso no vídeo. Sensores físicos e ESP32 com Wi‑Fi próprio
+   continuam como trabalho futuro.
 
 ## O que existe hoje e o que é proposta
 

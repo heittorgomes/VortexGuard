@@ -25,9 +25,10 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
 | Virtual Terminal Proteus | Intencionalmente ausente do esquemático |
 | COMPIM e COM virtual | Esquemático atualizado contém COMPIM ligado cruzado ao UART do ATmega e configurado em COM5/9600. SerialLoom fornece o par virtual COM5–COM6; mensagens `DIAG_COM` publicadas no broker não comprovam transmissão do firmware Proteus |
-| Gateway C ↔ broker ↔ app via MQTT local | O gateway compila e o broker local aceita publicação; o percurso serial iniciado pelo gateway continua sem teste |
+| Serial → gateway C → MQTT em nuvem | Em 30/11/2026 13:41, quadros escritos na COM5 passaram pelo SerialLoom, foram lidos pelo gateway em COM6 e publicados em `broker.hivemq.com`; um assinante remoto recebeu telemetria, alerta e status, e o gateway gravou o CSV. Registro: [evidence/nuvem-hivemq-2026-11-30.txt](evidence/nuvem-hivemq-2026-11-30.txt). Quadros `DIAG_COM`, não gerados pelo ATmega |
+| Comando remoto nuvem → gateway → serial | No mesmo ensaio, `mosquitto_pub` no broker em nuvem gerou `CMD,BUZZER,OFF` e `CMD,DEMO,ON` na COM5 (lado do ATmega) |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de carregar o projeto sem erro, confirmar o par COM5↔COM6, iniciar o broker e verificar os valores alterados no app |
-| App → gateway/comandos de hardware | Não implementado; o cliente MQTT atual do app assina telemetria e não publica comandos |
+| App → gateway/comandos de hardware | Implementado: botões Buzzer ON/OFF e Demo ON/OFF publicam em `vortexguard/command/...`; coberto por testes unitários. Teste com o app aberto em tela ainda pendente |
 | GitHub Actions | Build AVR, gateway C, análise/testes Flutter e pacote Windows aprovados na [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014); Proteus e SimulIDE não são executados pelo CI |
 | Sensores físicos | Não existem no circuito atual; os potenciômetros são entradas simuladas |
 | Integração com Cemaden | Não implementada |

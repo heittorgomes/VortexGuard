@@ -3075,8 +3075,63 @@ class _DashboardScreenState extends State<DashboardScreen>
             value: telemetry?.route ?? 'aguardando leitura',
             color: Colors.lightBlueAccent,
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Comandos remotos (MQTT ${_hardwareTelemetryService.host})',
+            style: TextStyle(color: Colors.grey.shade400, fontSize: 11),
+          ),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _remoteCommandButton(
+                Icons.volume_off,
+                'Buzzer OFF',
+                'buzzer',
+                'OFF',
+              ),
+              _remoteCommandButton(
+                Icons.volume_up,
+                'Buzzer ON',
+                'buzzer',
+                'ON',
+              ),
+              _remoteCommandButton(Icons.play_circle, 'Demo ON', 'demo', 'ON'),
+              _remoteCommandButton(
+                Icons.stop_circle,
+                'Demo OFF',
+                'demo',
+                'OFF',
+              ),
+            ],
+          ),
         ],
       ),
+    );
+  }
+
+  Widget _remoteCommandButton(
+    IconData icon,
+    String label,
+    String command,
+    String value,
+  ) {
+    return OutlinedButton.icon(
+      icon: Icon(icon, size: 16),
+      label: Text(label, style: const TextStyle(fontSize: 11)),
+      onPressed: () {
+        final sent = _hardwareTelemetryService.sendCommand(command, value);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              sent
+                  ? 'Comando $label enviado ao VortexGuard'
+                  : 'Sem conexão MQTT: comando não enviado',
+            ),
+          ),
+        );
+      },
     );
   }
 

@@ -45,6 +45,12 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   ATmega em execução no Proteus; a rota real Proteus → gateway → app permanece
   sem validação.
 
+- Em 30/11/2026 o gateway C foi testado com broker MQTT **em nuvem**
+  (`broker.hivemq.com`): quadros recebidos pela serial foram publicados e
+  guardados (retain + CSV), e comandos publicados na nuvem chegaram à serial
+  do ATmega (`CMD,BUZZER,OFF`, `CMD,DEMO,ON`). Veja
+  [como cada requisito da disciplina é atendido](docs/requisitos.md).
+
 Veja [o registro detalhado de validação](docs/status-validacao.md) e a
 [integração SerialLoom](docs/serialloom.md). Veja também a
 [arquitetura e a função de cada pasta](docs/arquitetura.md).
@@ -54,8 +60,9 @@ Veja [o registro detalhado de validação](docs/status-validacao.md) e a
 - `VortexGuard_RXD_4LED_FINAL.sim1` — circuito do SimulIDE.
 - `VortexGuard_RXD_4LED.pdsprj` — projeto do Proteus.
 - `firmware/atmega328p/` — fontes C, Makefile e HEXs usados pelos simuladores.
-- `firmware/pc_gateway/` — gateway serial/MQTT em C; compilado, mas sem
-  conexão ao vivo com o Proteus ainda validada.
+- `firmware/pc_gateway/` — gateway serial/MQTT em C: `vortexguard-gateway.exe
+  [COM] [broker] [porta] [csv]`; publica telemetria na nuvem, grava CSV e
+  repassa comandos remotos ao ATmega.
 - `firmware/esp32/` — exemplo experimental, não validado.
 - `app/vortex_guard_app/` — código-fonte do app Flutter; credenciais Firebase
   e Google Services não são incluídas.

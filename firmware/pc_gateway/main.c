@@ -1,41 +1,83 @@
 /*
  * VortexGuard PC gateway
  *
- * Reads the ATmega serial protocol and publishes it to a local MQTT broker.
- * This version uses the Eclipse Mosquitto MQTT C library and a serial port opened
- * by the operating system. Configure SERIAL_PORT before compiling.
+ * Ponte entre a UART do ATmega328P (porta serial do PC) e um broker MQTT,
+ * local ou em nuvem.
+ *
+ *   ATmega --UART/COM--> gateway --MQTT--> broker --Wi-Fi/Internet--> app
+ *   app/celular --MQTT--> broker --> gateway --COM--> ATmega (LEDs/buzzer)
+ *
+ * Uso:
+ *   vortexguard_gateway [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]
+ *
+ * Exemplos:
+ *   vortexguard_gateway                      (COM6, 127.0.0.1:1883)
+ *   vortexguard_gateway COM6 broker.hivemq.com 1883
+ *
+ * Cada quadro "VG,..." recebido é publicado em vortexguard/telemetry com a
+ * flag retain (o broker guarda a última leitura) e também gravado em um
+ * arquivo CSV com data e hora (armazenamento local do histórico).
  */
 
 #include <mosquitto.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #ifdef _WIN32
+#include <process.h>
 #include <windows.h>
-#ifndef SERIAL_PORT
-#define SERIAL_PORT "COM6"
-#endif
+#define DEFAULT_SERIAL_PORT "COM6"
 static HANDLE serial_handle;
 #else
 #include <errno.h>
 #include <fcntl.h>
 #include <termios.h>
 #include <unistd.h>
-#ifndef SERIAL_PORT
-#define SERIAL_PORT "/dev/ttyUSB0"
-#endif
+#define DEFAULT_SERIAL_PORT "/dev/ttyUSB0"
 static int serial_handle;
 #endif
 
-#define MQTT_HOST "127.0.0.1"
-#define MQTT_PORT 1883
+#define DEFAULT_MQTT_HOST "127.0.0.1"
+#define DEFAULT_MQTT_PORT 1883
+#define DEFAULT_LOG_FILE "vortexguard_log.csv"
+#define LINE_CAPACITY 256
 
-static int serial_open(void) {
+#define TOPIC_TELEMETRY "vortexguard/telemetry"
+#define TOPIC_ALERT "vortexguard/alert"
+#define TOPIC_STATUS "vortexguard/status"
+#define TOPIC_COMMANDS "vortexguard/command/#"
+
+typedef struct {
+    const char *serial_port;
+    const char *mqtt_host;
+    int mqtt_port;
+    const char *log_path;
+} gateway_config_t;
+
+typedef struct {
+    const char *topic;
+    const char *on_payload;
+    const char *on_command;
+    const char *off_command;
+} command_route_t;
+
+/* Tabela de comandos remotos aceitos: tópico MQTT -> comando UART. */
+static const command_route_t command_routes[] = {
+    {"vortexguard/command/buzzer", "ON", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
+    {"vortexguard/command/mode", "AUTO", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
+    {"vortexguard/command/demo", "ON", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
+};
+
+static int serial_open(const char *port) {
 #ifdef _WIN32
-    serial_handle = CreateFileA(
-        SERIAL_PORT, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, 0,
-        NULL);
+    char device[32];
+
+    /* "\\.\COMx" é necessário para COM10 ou maior. */
+    snprintf(device, sizeof(device), "\\\\.\\%s", port);
+    serial_handle = CreateFileA(device, GENERIC_READ | GENERIC_WRITE, 0, NULL,
+                                OPEN_EXISTING, 0, NULL);
     if (serial_handle == INVALID_HANDLE_VALUE) {
         return 0;
     }
@@ -47,13 +89,29 @@ static int serial_open(void) {
     settings.StopBits = ONESTOPBIT;
     settings.Parity = NOPARITY;
     SetCommState(serial_handle, &settings);
+
+    /*
+     * Leitura com tempo limite curto: sem isso o ReadFile pode bloquear o
+     * handle e atrasar a escrita de comandos remotos vindos do MQTT.
+     */
+    COMMTIMEOUTS timeouts = {0};
+    timeouts.ReadIntervalTimeout = MAXDWORD;
+    timeouts.ReadTotalTimeoutMultiplier = MAXDWORD;
+    timeouts.ReadTotalTimeoutConstant = 50;
+    timeouts.WriteTotalTimeoutConstant = 500;
+    SetCommTimeouts(serial_handle, &timeouts);
 #else
-    serial_handle = open(SERIAL_PORT, O_RDWR | O_NOCTTY);
+    serial_handle = open(port, O_RDWR | O_NOCTTY);
     if (serial_handle < 0) {
         return 0;
     }
     struct termios settings;
     tcgetattr(serial_handle, &settings);
+    /* Modo bruto: sem eco, sem processamento de linha nem de CR/LF. */
+    settings.c_iflag &= ~(IGNBRK | BRKINT | PARMRK | ISTRIP | INLCR | IGNCR |
+                          ICRNL | IXON);
+    settings.c_oflag &= ~OPOST;
+    settings.c_lflag &= ~(ECHO | ECHONL | ICANON | ISIG | IEXTEN);
     cfsetispeed(&settings, B9600);
     cfsetospeed(&settings, B9600);
     settings.c_cflag = (settings.c_cflag & ~CSIZE) | CS8;
@@ -67,9 +125,16 @@ static int serial_open(void) {
     return 1;
 }
 
+/*
+ * Lê uma linha terminada em LF. Retorna 1 com uma linha completa, 0 se a
+ * porta falhou. Linhas maiores que a capacidade são descartadas até o
+ * próximo LF, sem encerrar o gateway.
+ */
 static int serial_read_line(char *line, size_t capacity) {
     size_t length = 0;
-    while (length + 1 < capacity) {
+    int discarding = 0;
+
+    for (;;) {
         char value;
 #ifdef _WIN32
         DWORD received = 0;
@@ -77,24 +142,36 @@ static int serial_read_line(char *line, size_t capacity) {
             return 0;
         }
         if (received == 0) {
-            Sleep(10);
             continue;
         }
 #else
-        if (read(serial_handle, &value, 1) != 1) {
+        ssize_t received = read(serial_handle, &value, 1);
+        if (received < 0 && errno == EINTR) {
+            continue;
+        }
+        if (received != 1) {
             return 0;
         }
 #endif
         if (value == '\n') {
+            if (discarding) {
+                discarding = 0;
+                length = 0;
+                continue;
+            }
             line[length] = '\0';
             return 1;
         }
-        if (value != '\r') {
+        if (value == '\r' || discarding) {
+            continue;
+        }
+        if (length + 1 < capacity) {
             line[length++] = value;
+        } else {
+            fprintf(stderr, "Linha serial muito longa descartada\n");
+            discarding = 1;
         }
     }
-    line[0] = '\0';
-    return 0;
 }
 
 static int serial_write_all(const char *buffer, size_t length) {
@@ -125,6 +202,23 @@ static int serial_send(const char *text) {
     return serial_write_all(text, strlen(text)) && serial_write_all("\n", 1);
 }
 
+/* Converte tópico + payload em comando UART usando a tabela de rotas. */
+static const char *route_command(const char *topic, const void *payload,
+                                 int payload_length) {
+    const size_t count = sizeof(command_routes) / sizeof(command_routes[0]);
+
+    for (size_t index = 0; index < count; ++index) {
+        const command_route_t *route = &command_routes[index];
+        if (strcmp(topic, route->topic) == 0) {
+            const size_t on_length = strlen(route->on_payload);
+            const int is_on = payload_length == (int)on_length &&
+                              memcmp(payload, route->on_payload, on_length) == 0;
+            return is_on ? route->on_command : route->off_command;
+        }
+    }
+    return NULL;
+}
+
 static void on_message(struct mosquitto *client, void *userdata,
                        const struct mosquitto_message *message) {
     (void)client;
@@ -132,62 +226,156 @@ static void on_message(struct mosquitto *client, void *userdata,
     if (message->payload == NULL) {
         return;
     }
-    const char *command = NULL;
-    fprintf(stdout, "Comando recebido em %s: %.*s\n", message->topic,
-            message->payloadlen, (char *)message->payload);
-    if (strcmp(message->topic, "vortexguard/command/buzzer") == 0) {
-        command = message->payloadlen == 2 &&
-                          memcmp(message->payload, "ON", 2) == 0
-                      ? "CMD,BUZZER,ON"
-                      : "CMD,BUZZER,OFF";
-    } else if (strcmp(message->topic, "vortexguard/command/mode") == 0) {
-        command = message->payloadlen == 4 &&
-                          memcmp(message->payload, "AUTO", 4) == 0
-                      ? "CMD,MODE,AUTO"
-                      : "CMD,MODE,SILENT";
+    fprintf(stdout, "Comando remoto em %s: %.*s\n", message->topic,
+            message->payloadlen, (const char *)message->payload);
+    const char *command =
+        route_command(message->topic, message->payload, message->payloadlen);
+    if (command == NULL) {
+        fprintf(stderr, "Topico de comando desconhecido: %s\n", message->topic);
+        return;
     }
-    if (command != NULL && !serial_send(command)) {
+    if (!serial_send(command)) {
         fprintf(stderr, "Nao foi possivel enviar comando pela porta serial\n");
+    } else {
+        fprintf(stdout, "Enviado ao ATmega: %s\n", command);
     }
 }
 
-int main(void) {
-    char line[160];
-    struct mosquitto *client;
+static void on_connect(struct mosquitto *client, void *userdata, int result) {
+    (void)userdata;
+    if (result == 0) {
+        /* Refeito a cada reconexão automática. */
+        mosquitto_subscribe(client, NULL, TOPIC_COMMANDS, 1);
+        mosquitto_publish(client, NULL, TOPIC_STATUS, 6, "ONLINE", 1, true);
+        fprintf(stdout, "Conectado ao broker MQTT\n");
+    } else {
+        fprintf(stderr, "Broker recusou a conexao (%d)\n", result);
+    }
+}
 
-    if (!serial_open()) {
-        fprintf(stderr, "Nao foi possivel abrir %s\n", SERIAL_PORT);
-        return EXIT_FAILURE;
+/* Grava "data_hora;quadro" no CSV. Retorna 0 se não conseguiu gravar. */
+static int log_frame(FILE *log_file, const char *line) {
+    char timestamp[32];
+    const time_t now = time(NULL);
+    const struct tm *local = localtime(&now);
+
+    if (log_file == NULL || local == NULL) {
+        return 0;
     }
-    mosquitto_lib_init();
-    client = mosquitto_new("vortexguard-pc", true, NULL);
-    if (client == NULL ||
-        mosquitto_connect(client, MQTT_HOST, MQTT_PORT, 60) != MOSQ_ERR_SUCCESS) {
-        fprintf(stderr, "Nao foi possivel conectar ao broker MQTT\n");
-        return EXIT_FAILURE;
+    strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", local);
+    if (fprintf(log_file, "%s;%s\n", timestamp, line) < 0) {
+        return 0;
     }
-    mosquitto_message_callback_set(client, on_message);
-    mosquitto_subscribe(client, NULL, "vortexguard/command/#", 1);
-    mosquitto_loop_start(client);
-    while (serial_read_line(line, sizeof(line))) {
-        if (strncmp(line, "VG,", 3) == 0) {
-            mosquitto_publish(client, NULL, "vortexguard/telemetry",
-                              (int)strlen(line), line, 1, false);
-            char *alert = strstr(line, "alerta=");
-            if (alert != NULL) {
-                alert += strlen("alerta=");
-                char *end = strchr(alert, ',');
-                if (end != NULL) {
-                    *end = '\0';
-                }
-                mosquitto_publish(client, NULL, "vortexguard/alert",
-                                  (int)strlen(alert), alert, 1, false);
-            }
+    fflush(log_file);
+    return 1;
+}
+
+static void publish_alert(struct mosquitto *client, const char *line) {
+    char alert[32];
+    const char *start = strstr(line, "alerta=");
+
+    if (start == NULL) {
+        return;
+    }
+    start += strlen("alerta=");
+    size_t length = strcspn(start, ",");
+    if (length >= sizeof(alert)) {
+        length = sizeof(alert) - 1;
+    }
+    memcpy(alert, start, length);
+    alert[length] = '\0';
+    mosquitto_publish(client, NULL, TOPIC_ALERT, (int)length, alert, 1, true);
+}
+
+static gateway_config_t parse_arguments(int argc, char **argv) {
+    gateway_config_t config = {DEFAULT_SERIAL_PORT, DEFAULT_MQTT_HOST,
+                               DEFAULT_MQTT_PORT, DEFAULT_LOG_FILE};
+
+    if (argc > 1) {
+        config.serial_port = argv[1];
+    }
+    if (argc > 2) {
+        config.mqtt_host = argv[2];
+    }
+    if (argc > 3) {
+        const int port = atoi(argv[3]);
+        if (port > 0 && port <= 65535) {
+            config.mqtt_port = port;
         }
     }
+    if (argc > 4) {
+        config.log_path = argv[4];
+    }
+    return config;
+}
+
+int main(int argc, char **argv) {
+    char line[LINE_CAPACITY];
+    char client_id[48];
+    struct mosquitto *client;
+    const gateway_config_t config = parse_arguments(argc, argv);
+
+    if (argc > 1 && (strcmp(argv[1], "-h") == 0 ||
+                     strcmp(argv[1], "--help") == 0)) {
+        printf("Uso: %s [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]\n",
+               argv[0]);
+        return EXIT_SUCCESS;
+    }
+    if (!serial_open(config.serial_port)) {
+        fprintf(stderr, "Nao foi possivel abrir %s\n", config.serial_port);
+        return EXIT_FAILURE;
+    }
+
+    FILE *log_file = fopen(config.log_path, "a");
+    if (log_file == NULL) {
+        fprintf(stderr, "Aviso: sem registro CSV em %s\n", config.log_path);
+    }
+
+    mosquitto_lib_init();
+#ifdef _WIN32
+    snprintf(client_id, sizeof(client_id), "vortexguard-pc-%d", _getpid());
+#else
+    snprintf(client_id, sizeof(client_id), "vortexguard-pc-%d", (int)getpid());
+#endif
+    client = mosquitto_new(client_id, true, NULL);
+    if (client == NULL) {
+        fprintf(stderr, "Nao foi possivel criar o cliente MQTT\n");
+        return EXIT_FAILURE;
+    }
+    mosquitto_will_set(client, TOPIC_STATUS, 7, "OFFLINE", 1, true);
+    mosquitto_connect_callback_set(client, on_connect);
+    mosquitto_message_callback_set(client, on_message);
+    if (mosquitto_connect(client, config.mqtt_host, config.mqtt_port, 60) !=
+        MOSQ_ERR_SUCCESS) {
+        fprintf(stderr, "Nao foi possivel conectar ao broker %s:%d\n",
+                config.mqtt_host, config.mqtt_port);
+        return EXIT_FAILURE;
+    }
+    mosquitto_loop_start(client);
+    printf("Gateway: %s <-> mqtt://%s:%d, registro em %s\n",
+           config.serial_port, config.mqtt_host, config.mqtt_port,
+           config.log_path);
+
+    while (serial_read_line(line, sizeof(line))) {
+        if (strncmp(line, "VG,", 3) != 0) {
+            continue;
+        }
+        mosquitto_publish(client, NULL, TOPIC_TELEMETRY, (int)strlen(line), line,
+                          1, true);
+        publish_alert(client, line);
+        log_frame(log_file, line);
+        printf("%s\n", line);
+        fflush(stdout);
+    }
+
+    fprintf(stderr, "Porta serial encerrada\n");
+    mosquitto_publish(client, NULL, TOPIC_STATUS, 7, "OFFLINE", 1, true);
     mosquitto_loop_stop(client, true);
     mosquitto_disconnect(client);
     mosquitto_destroy(client);
     mosquitto_lib_cleanup();
+    if (log_file != NULL) {
+        fclose(log_file);
+    }
     return EXIT_SUCCESS;
 }

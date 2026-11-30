@@ -69,9 +69,25 @@ class HardwareTelemetry {
 }
 
 class HardwareTelemetryService {
-  HardwareTelemetryService({this.host = '127.0.0.1', this.port = 1883});
+  /// O broker padrão é local; para usar a nuvem, compile com
+  /// `--dart-define=VG_MQTT_HOST=broker.hivemq.com`.
+  HardwareTelemetryService({
+    this.host = const String.fromEnvironment(
+      'VG_MQTT_HOST',
+      defaultValue: '127.0.0.1',
+    ),
+    this.port = const int.fromEnvironment('VG_MQTT_PORT', defaultValue: 1883),
+  });
 
   static const telemetryTopic = 'vortexguard/telemetry';
+  static const commandTopicPrefix = 'vortexguard/command/';
+
+  /// Comandos remotos aceitos pelo gateway C (tópico -> payload).
+  static const remoteCommands = {
+    'buzzer': {'ON', 'OFF'},
+    'mode': {'AUTO', 'SILENT'},
+    'demo': {'ON', 'OFF'},
+  };
 
   final String host;
   final int port;
@@ -127,6 +143,26 @@ class HardwareTelemetryService {
         _telemetryController.add(telemetry);
       }
     }
+  }
+
+  /// Publica um comando remoto (ex.: `buzzer`/`OFF`). O gateway no PC
+  /// recebe pelo broker e envia `CMD,...` ao ATmega pela porta serial.
+  bool sendCommand(String command, String value) {
+    final allowed = remoteCommands[command];
+    final client = _client;
+    if (allowed == null || !allowed.contains(value) || client == null) {
+      return false;
+    }
+    if (client.connectionStatus?.state != MqttConnectionState.connected) {
+      return false;
+    }
+    final builder = MqttClientPayloadBuilder()..addString(value);
+    client.publishMessage(
+      '$commandTopicPrefix$command',
+      MqttQos.atLeastOnce,
+      builder.payload!,
+    );
+    return true;
   }
 
   void dispose() {
