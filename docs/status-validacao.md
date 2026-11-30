@@ -18,8 +18,9 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Consultas meteorológicas no app | O código consulta Open-Meteo/MET Norway e avisos ativos do INMET; o funcionamento externo dessas fontes não foi testado nesta rodada |
 | SimulIDE abre e inicia | Em 30/11/2026, o arquivo atual foi reaberto; o log mostrou `Firmware successfully loaded` e a tela ficou em `Running` |
 | Potenciômetros SimulIDE | RV1=550 Ω / RV2=550 Ω: 67 km/h / 989 hPa (`NORMAL`); RV1=847 Ω / RV2=550 Ω: 22 km/h / 989 hPa (`NORMAL`); RV2=1000 Ω: 900 hPa (`SENSOR`). Circuito restaurado e salvo em 550 Ω nos dois canais |
-| E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
-| Proteus abre com o projeto | O Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`; execução funcional não confirmada |
+| Níveis de alerta no SimulIDE | Em 30/11/2026 13:54–13:56, girando RV1 com a simulação em execução: 67 km/h / 989 hPa → `NORMAL` e LED verde; 100 km/h → `ATENCAO` e LED amarelo; 125 km/h → `PERIGO` e LED vermelho (capturas abaixo) |
+| E-STOP SimulIDE | Validado em 30/11/2026 13:56: ao pressionar o botão, o LCD mostrou `SISTEMA PARADO` / `E-STOP ATIVO` e acenderam os LEDs vermelho e azul |
+| Proteus abre com o projeto | O Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. Em 30/11/2026 13:57 o Proteus abriu, mas ficou parado em “Acquiring Proteus licence” sem progresso: a licença do Proteus nesta estação não está disponível. Execução funcional não confirmada |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
 | LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Presença visual confirmada; teste funcional dos quatro LEDs, entradas e LCD ainda pendente |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
@@ -40,6 +41,17 @@ O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado c
 ![SimulIDE executando, 67 km/h e 989 hPa](images/SimulIDE_67kmh_989_normal_2026-11-30.jpg)
 
 ![SimulIDE executando, 22 km/h e 989 hPa](images/SimulIDE_22kmh_989_normal_2026-11-30.jpg)
+
+## Reteste interativo do SimulIDE (30/11/2026, 13:54)
+
+Simulação iniciada com o HEX atual (`Firmware successfully loaded`) e o
+potenciômetro RV1 girado durante a execução.
+
+| Normal | Atenção |
+|---|---|
+| ![NORMAL, 67 km/h, LED verde](images/simulide-normal-67kmh-2026-11-30.png) | ![ATENCAO, 100 km/h, LED amarelo](images/simulide-atencao-100kmh-2026-11-30.png) |
+| **Perigo** | **E-STOP** |
+| ![PERIGO, 125 km/h, LED vermelho](images/simulide-perigo-125kmh-2026-11-30.png) | ![SISTEMA PARADO, E-STOP ATIVO](images/simulide-estop-2026-11-30.png) |
 
 ## Interpretação
 

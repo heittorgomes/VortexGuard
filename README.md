@@ -28,9 +28,12 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   1000 Ω levou a leitura a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo
   no ponto normal. Veja as [capturas do SimulIDE](docs/status-validacao.md).
   Isso valida a operação manual, não a integração MQTT.
+- Em 30/11/2026 13:54, o SimulIDE foi testado de forma interativa: NORMAL
+  (LED verde), ATENÇÃO a 100 km/h (LED amarelo), PERIGO a 125 km/h (LED
+  vermelho) e E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul).
 - Os dois firmwares C e HEXs deste repositório foram sincronizados com a cópia
   compilada em 30/11/2026. O Proteus local ainda não foi validado em execução:
-  o Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. É um problema da instalação, não do projeto.
+  o Proteus 8.13 desta estação fica parado em “Acquiring Proteus licence” ou encerra com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. É um problema da instalação, não do projeto.
 - O esquemático Proteus foi aberto e o desenho foi visualizado com Zoom to View
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.

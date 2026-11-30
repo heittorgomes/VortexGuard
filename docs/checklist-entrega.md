@@ -14,8 +14,9 @@ Repositório: <https://github.com/heittorgomes/VortexGuard>
 
 ## O que precisa ser concluído antes da entrega
 
-1. Reabrir a versão mais recente do projeto SimulIDE e demonstrar a mudança de
-   vento e pressão no LCD, a resposta dos LEDs e o E-STOP.
+1. ~~Reabrir o SimulIDE e demonstrar LCD, LEDs e E-STOP~~ — feito em
+   30/11/2026 (Normal, Atenção, Perigo e E-STOP; ver status-validacao.md).
+   Repetir na gravação do vídeo.
 2. Abrir a versão recente do Proteus e demonstrar as leituras automáticas, LCD,
    quatro LEDs e buzzer com o HEX versionado.
 3. Confirmar que COM5 e COM6 formam um par serial virtual; garantir que o
