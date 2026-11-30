@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não lançado]
+
+### Adicionado
+- Vídeo explicativo narrado em português na página inicial do repositório, com miniatura clicável e demonstração dos componentes.
+- Painéis de evidências do Proteus e do SimulIDE na documentação visual.
+- Seção sobre áudio: firmware com sirene em PD6 e componentes SOUNDER/AudioOut configurados nos simuladores.
+- Relatório atualizado com o aplicativo, a evolução contínua, detecção de tornados e galeria dos dois simuladores. O relatório permanece destinado ao Teams e não é versionado no GitHub.
+
+### Melhorado
+- README reforça que o projeto recebe revisões, otimizações, correções e novas funcionalidades ao longo do tempo.
+
 ## [1.1] — 30/11/2026
 
 ### Adicionado

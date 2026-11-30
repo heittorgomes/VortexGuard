@@ -1,5 +1,11 @@
 # VortexGuard
 
+> **Projeto em evolução contínua:** o VortexGuard é revisado e otimizado regularmente, com correções, novas funcionalidades, melhorias nas simulações e documentação atualizada. O histórico público registra cada etapa.
+
+[![Assistir à explicação do VortexGuard](docs/media/vortexguard-capa.png)](docs/media/vortexguard-explicacao.mp4)
+
+**▶ [Assistir ao vídeo narrado (2 min 42 s)](docs/media/vortexguard-explicacao.mp4)** — visão geral do circuito, firmware C, comunicação MQTT, aplicativo Flutter, SimulIDE, limites atuais e possíveis evoluções.
+
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
 [![Issues](https://img.shields.io/github/issues/heittorgomes/VortexGuard)](https://github.com/heittorgomes/VortexGuard/issues)
@@ -63,6 +69,27 @@ ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
 | [Actions](https://github.com/heittorgomes/VortexGuard/actions) | A cada envio: compila os firmwares AVR e o gateway com `-Werror`, roda `flutter analyze`/`flutter test` e gera o app Windows |
 | [Releases](https://github.com/heittorgomes/VortexGuard/releases) | App VortexGuard para Windows pronto para baixar |
 | [CHANGELOG](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md) | Histórico de versões e fluxo de trabalho |
+
+## Evolução contínua
+
+O projeto permanece em manutenção e evolução: alterações são organizadas em Issues e Pull Requests, avaliadas pela automação do GitHub Actions e registradas no [CHANGELOG](CHANGELOG.md). O roadmap inclui sensores reais, comunicação segura, estações distribuídas e integração com fontes meteorológicas oficiais. Cada etapa futura deve ser validada antes de ser descrita como funcional.
+
+## Áudio dos simuladores
+
+- **Proteus:** o projeto contém o componente `SOUNDER` (Piezo Sounder, saída pela placa de som) ligado ao pino de sirene `PD6`; o firmware gera o tom por temporizador quando o alerta está ativo e o buzzer não foi silenciado.
+- **SimulIDE:** o circuito original contém `AudioOut` com `Buzzer="true"`, frequência configurada em 1 kHz, ligado ao pino digital 6; o firmware também comuta `PD6` para produzir a sirene.
+
+Essas evidências confirmam a configuração e a lógica do áudio nos dois projetos. A audibilidade final depende do áudio habilitado no computador e das opções do simulador.
+
+## Evidências visuais dos simuladores
+
+**Proteus —** circuito em execução, previsão com LED azul, controle pelo aplicativo e cenário remoto:
+
+![Painel de evidências do Proteus](docs/images/painel-evidencias-proteus.png)
+
+**SimulIDE —** projeto mantido no perfil manual original, nos estados NORMAL, ATENÇÃO, PERIGO e E-STOP:
+
+![Painel de evidências do SimulIDE](docs/images/painel-evidencias-simulide.png)
 
 ## Situação da validação (30/11/2026)
 
