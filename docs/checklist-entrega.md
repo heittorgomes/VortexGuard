@@ -1,60 +1,38 @@
 # Checklist da entrega do trabalho final
 
-## O que já está no repositório
+## Requisitos da disciplina
 
-- Projetos Proteus e SimulIDE e respectivos firmwares em C para ATmega328P.
-- Fonte C do gateway serial/MQTT para computador.
-- Código-fonte do aplicativo Flutter.
-- Documentação técnica, arquitetura, limites do protótipo e instruções de
-  compilação.
-- Esquemático Proteus com COMPIM ligado ao UART do ATmega328P (PD1/TXD → TXD, RXD → PD0/RXD) em
-  COM5/9600.
+- Grupo com duas pessoas, dentro do máximo de cinco integrantes.
+- Aplicação da linguagem C em microcontrolador: firmware C para ATmega328P, com leitura de entradas, classificação de risco e acionamento de LCD, LEDs e sirene.
+- Comunicação com o PC pela serial: Proteus COMPIM em COM5 a 9600 baud, SerialLoom COM5–COM6 e gateway C usando COM6.
+- Armazenamento e comunicação em nuvem: o gateway publica e recebe comandos via MQTT em `broker.hivemq.com:1883` e registra telemetria em CSV.
+- Acionamento remoto: o app envia comandos pelo MQTT ao gateway e à serial para controlar o buzzer e enviar cenários de vento/pressão ao projeto Proteus.
+- Documentação em GitHub: código C, circuitos Proteus e SimulIDE, app Flutter, gateway, instruções, imagens, Issues, Pull Requests e Actions.
+- Relatório técnico em PDF: capa, resumo, objetivos, introdução, descrição, resultados, conclusão e referências, com os códigos-fontes e links do material.
 
-Repositório: <https://github.com/heittorgomes/VortexGuard>
+## Evidências já preparadas
 
-## O que precisa ser concluído antes da entrega
+1. **Proteus:** projeto com COMPIM/COM5, leitura ADC, LCD, quatro LEDs (incluindo o azul em Previsão), buzzer e integração com o app. As capturas mostram execução, controle remoto e cenários enviados pelo app.
+2. **SimulIDE:** circuito preservado no perfil manual original; capturas dos estados NORMAL, ATENÇÃO, PERIGO e E-STOP.
+3. **Relatório para o Teams:** versão `Relatorio_Tecnico_VortexGuard_v10_2026-11-30.pdf`, revisada com as seções exigidas, código de Proteus, código de SimulIDE, gateway/SerialLoom, descrição do app e galeria de evidências.
+4. **Vídeo narrado:** `docs/media/vortexguard-explicacao.mp4`, com imagens do projeto e narração explicativa; a miniatura e o link ficam no README após a publicação da branch.
+5. **Evolução do projeto:** o README e o CHANGELOG registram que o VortexGuard continua sendo revisado, otimizado e ampliado.
 
-1. ~~Reabrir o SimulIDE e demonstrar LCD, LEDs e E-STOP~~ — feito em
-   30/11/2026 (Normal, Atenção, Perigo e E-STOP; ver status-validacao.md).
-   Repetir na gravação do vídeo.
-2. Abrir a versão recente do Proteus e demonstrar as leituras automáticas, LCD,
-   quatro LEDs e buzzer com o HEX versionado.
-3. Confirmar que COM5 e COM6 formam um par serial virtual; garantir que o
-   broker em `127.0.0.1:1883` continue ativo e provar a cadeia Proteus →
-   gateway → app com valores alterados no circuito.
-4. Tirar capturas de tela reais das duas simulações em funcionamento e incluir
-   valores de pressão e vento legíveis. As imagens de esquemático existentes
-   provam a configuração visual, não o funcionamento.
-5. Concluir e revisar o relatório, incluindo capa, resumo, objetivos,
-   introdução, descrição do projeto, resultados, conclusão e bibliografia.
-   No corpo, manter o link do repositório e inserir o link de visualização do
-   vídeo.
-6. Gravar uma captura de tela narrada, publicar com permissão de visualização
-   para o professor e substituir o texto “ainda não gravado” pelo link. Não é
-   necessário aparecer no vídeo; a captura de tela com narração é aceita.
-7. O repositório já está público. Antes da entrega, conferir o link em uma
-   sessão sem login.
-8. Requisitos da atividade: consulte [requisitos.md](requisitos.md). Serial
-   com o PC, MQTT em nuvem (`broker.hivemq.com`) e acionamento remoto
-   (Internet/Wi‑Fi → gateway → serial → ATmega) foram testados em 30/11/2026
-   com quadros de diagnóstico. Falta repetir o ensaio com o ATmega rodando no
-   Proteus e gravar isso no vídeo. Sensores físicos e ESP32 com Wi‑Fi próprio
-   continuam como trabalho futuro.
+## Verificações técnicas e limites
 
-## O que existe hoje e o que é proposta
+- A integração Proteus → SerialLoom → gateway C → MQTT → app, e os comandos no sentido inverso, foram verificados em 30/11/2026. O gateway usa o broker público em nuvem, não `127.0.0.1:1883`.
+- No modo SIMULAÇÃO do app, cenários são enviados ao Proteus sem depender da API meteorológica. No modo API REAL, o app pode consultar fontes externas e receber telemetria MQTT; essas fontes não são leituras dos potenciômetros.
+- A sirene está implementada no firmware em PD6. Proteus contém `SOUNDER`; SimulIDE contém `AudioOut` com buzzer habilitado. A audibilidade ainda depende da saída de áudio e do volume configurados no computador.
+- O SimulIDE permanece independente, manual e sem a ponte COM5/COM6. Não foi alterado para integrar com o app.
+- Não há sensores meteorológicos físicos, calibração de campo ou detecção validada de tornados. A proposta de rede de estações é trabalho futuro; o protótipo não substitui alertas oficiais.
 
-Hoje há circuitos de simulação, microcontrolador AVR em firmware C, LEDs,
-LCD, buzzer, potenciômetros e um app Flutter que pode consultar fontes
-meteorológicas externas e receber telemetria MQTT. A integração serial entre
-Proteus, gateway, broker e app ainda aguarda validação ponta a ponta.
+## Antes de entregar
 
-Uma aplicação de campo poderia substituir os potenciômetros por sensores
-calibrados, usar um equipamento com conectividade Wi‑Fi ou Bluetooth, enviar
-telemetria a um broker MQTT seguro, manter alertas locais e remotos e integrar
-fontes oficiais de aviso. Essa arquitetura é uma proposta; sensores,
-calibração, serviço em nuvem, rede redundante, ensaios de campo, validação
-meteorológica e certificação ainda não existem neste projeto.
+1. Confirmar que o commit da atualização documental/vídeo foi publicado na branch `main`; a cópia local deve estar sincronizada com o GitHub.
+2. Abrir o link público do repositório e o vídeo em uma sessão sem login, para confirmar acesso ao professor.
+3. Anexar o PDF final ao Teams e abrir o arquivo enviado para confirmar que é a versão v10.
+4. Se o professor quiser a demonstração do equipamento durante a apresentação, gravar uma captura de tela narrada com Proteus, app e SimulIDE. Não é necessário aparecer no vídeo.
 
-Para o roteiro de fala, consulte [roteiro-video.md](roteiro-video.md). Para
-resultados já verificados e pendentes, consulte
-[status-validacao.md](status-validacao.md).
+## Proposta inicial
+
+A foto do plano de ensino também menciona uma proposta anterior com nomes dos integrantes, nome do projeto, descrição e cronograma. Os arquivos disponíveis nesta pasta não confirmam se essa proposta já foi entregue no prazo de 24/09; conferir o registro no Teams.
