@@ -31,22 +31,21 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 - Em 30/11/2026 13:54, o SimulIDE foi testado de forma interativa: NORMAL
   (LED verde), ATENÇÃO a 100 km/h (LED amarelo), PERIGO a 125 km/h (LED
   vermelho) e E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul).
-- Os dois firmwares C e HEXs deste repositório foram sincronizados com a cópia
-  compilada em 30/11/2026. O Proteus local ainda não foi validado em execução:
-  o Proteus 8.13 desta estação fica parado em “Acquiring Proteus licence” ou encerra com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. É um problema da instalação, não do projeto.
-- O esquemático Proteus foi aberto e o desenho foi visualizado com Zoom to View
-  Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
-  circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
+- Em 30/11/2026 14:32 o **Proteus executou o projeto com o HEX atual**: LCD
+  `VENTO 112 km/h` / `P:1050 PERIGO` e LED vermelho. A telemetria do ATmega
+  (`fonte=ADC`) passou por COMPIM (COM5) → SerialLoom → gateway (COM6) →
+  `broker.hivemq.com` → app, e o botão “Buzzer OFF” do app desligou o buzzer
+  do ATmega no Proteus. Correções feitas: clock (CKSEL cristal externo,
+  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM e conexão MQTT do app.
+  Detalhes e capturas em [status-validacao.md](docs/status-validacao.md).
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
   passaram localmente. A [execução #4 do GitHub Actions](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)
   passou nos builds AVR/gateway, análise e testes Flutter e build Windows.
   O pacote Windows foi publicado como artefato por 30 dias. O CI não executa
   os simuladores Proteus ou SimulIDE.
-- O projeto Proteus contém COMPIM ligado em cruz ao UART do ATmega328P e
-  configurado em COM5/9600. O par virtual COM5–COM6 é gerenciado pelo SerialLoom.
-  Quadros de diagnóstico foram publicados no broker local, mas não vieram do
-  ATmega em execução no Proteus; a rota real Proteus → gateway → app permanece
-  sem validação.
+- O COMPIM do Proteus usa COM5/9600 8N1, ligado como na amostra oficial
+  Labcenter: PD1/TXD → TXD e RXD → PD0/RXD. O par virtual COM5–COM6 é
+  gerenciado pelo SerialLoom.
 
 - Em 30/11/2026 o gateway C foi testado com broker MQTT **em nuvem**
   (`broker.hivemq.com`): quadros recebidos pela serial foram publicados e

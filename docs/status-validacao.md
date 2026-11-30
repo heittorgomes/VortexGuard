@@ -20,16 +20,16 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Potenciômetros SimulIDE | RV1=550 Ω / RV2=550 Ω: 67 km/h / 989 hPa (`NORMAL`); RV1=847 Ω / RV2=550 Ω: 22 km/h / 989 hPa (`NORMAL`); RV2=1000 Ω: 900 hPa (`SENSOR`). Circuito restaurado e salvo em 550 Ω nos dois canais |
 | Níveis de alerta no SimulIDE | Em 30/11/2026 13:54–13:56, girando RV1 com a simulação em execução: 67 km/h / 989 hPa → `NORMAL` e LED verde; 100 km/h → `ATENCAO` e LED amarelo; 125 km/h → `PERIGO` e LED vermelho (capturas abaixo) |
 | E-STOP SimulIDE | Validado em 30/11/2026 13:56: ao pressionar o botão, o LCD mostrou `SISTEMA PARADO` / `E-STOP ATIVO` e acenderam os LEDs vermelho e azul |
-| Proteus abre com o projeto | O Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. Em 30/11/2026 13:57 o Proteus abriu, mas ficou parado em “Acquiring Proteus licence” sem progresso: a licença do Proteus nesta estação não está disponível. Execução funcional não confirmada |
+| Proteus abre com o projeto | Validado em 30/11/2026 14:23. O arquivo publicado em 29/11 travava o Proteus ao carregar (`0xc0000005`, provável edição externa do .pdsprj); foi substituído pela última versão íntegra (30/11 10:39) e o caminho do HEX foi definido pelo próprio Proteus (`firmware\atmega328p\VortexGuard_Proteus.hex`) |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
-| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Presença visual confirmada; teste funcional dos quatro LEDs, entradas e LCD ainda pendente |
+| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Simulação em execução: LCD `VENTO 112 km/h` / `P:1050 PERIGO` com LED vermelho; ver [captura](images/proteus-executando-com5-2026-11-30.png) |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
 | Virtual Terminal Proteus | Intencionalmente ausente do esquemático |
-| COMPIM e COM virtual | Esquemático atualizado contém COMPIM ligado cruzado ao UART do ATmega e configurado em COM5/9600. SerialLoom fornece o par virtual COM5–COM6; mensagens `DIAG_COM` publicadas no broker não comprovam transmissão do firmware Proteus |
+| COMPIM e COM virtual | Corrigido em 30/11/2026: o COMPIM segue a convenção da amostra oficial Labcenter (TERMECHO), ligação direta: PD1/TXD → TXD (pino 3) e RXD (pino 2) → PD0/RXD. Antes, PD1 estava solto e RXD/TXD do COMPIM estavam em curto com PD0. COM5/9600 8N1 via SerialLoom COM5⇄COM6 |
 | Serial → gateway C → MQTT em nuvem | Em 30/11/2026 13:41, quadros escritos na COM5 passaram pelo SerialLoom, foram lidos pelo gateway em COM6 e publicados em `broker.hivemq.com`; um assinante remoto recebeu telemetria, alerta e status, e o gateway gravou o CSV. Registro: [evidence/nuvem-hivemq-2026-11-30.txt](evidence/nuvem-hivemq-2026-11-30.txt). Quadros `DIAG_COM`, não gerados pelo ATmega |
 | Comando remoto nuvem → gateway → serial | No mesmo ensaio, `mosquitto_pub` no broker em nuvem gerou `CMD,BUZZER,OFF` e `CMD,DEMO,ON` na COM5 (lado do ATmega) |
-| Proteus ↔ app por UART/MQTT | Não validado; depende de carregar o projeto sem erro, confirmar o par COM5↔COM6, iniciar o broker e verificar os valores alterados no app |
-| App → gateway/comandos de hardware | Implementado: botões Buzzer ON/OFF e Demo ON/OFF publicam em `vortexguard/command/...`; coberto por testes unitários. Teste com o app aberto em tela ainda pendente |
+| Proteus ↔ app por UART/MQTT | Validado em 30/11/2026 14:32–14:40: quadros `fonte=ADC` do ATmega no Proteus chegaram ao gateway (COM6), ao broker `broker.hivemq.com` e ao app (“VortexGuard RXD conectado”, escudo ABRIGAR, janela 30 s); ver [captura do app](images/app-telemetria-proteus-2026-11-30.png) |
+| App → gateway/comandos de hardware | Validado: o botão “Buzzer OFF” do app gerou `CMD,BUZZER,OFF` no ATmega do Proteus e a telemetria passou a `buzzer=0`; `CMD,STATUS` respondeu `VG,STATUS=ONLINE` |
 | GitHub Actions | Build AVR, gateway C, análise/testes Flutter e pacote Windows aprovados na [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014); Proteus e SimulIDE não são executados pelo CI |
 | Sensores físicos | Não existem no circuito atual; os potenciômetros são entradas simuladas |
 | Integração com Cemaden | Não implementada |
@@ -63,3 +63,14 @@ simulador e atualize este registro com data e evidência.
 
 O protótipo é didático e não deve ser utilizado para decisões de segurança,
 avisos públicos ou previsão meteorológica.
+
+
+## Correções do Proteus em 30/11/2026
+
+1. Clock do ATmega: `CKSEL` estava em “Int. RC Osc. 8MHz” e `CLKDIV8` programado, o que ignorava a propriedade de 16 MHz; o firmware (compilado para 16 MHz) rodava lento e a UART saía a 4800 baud (bytes `E0 86 F8...` na COM6). Agora `CKSEL = (1111) Ext. Crystal 8.0- MHz`, `CLKDIV8 = Unprogrammed`, `Clock Frequency = 16MHz`.
+2. UART ↔ COMPIM religada conforme a amostra oficial (ligação direta TXD→TXD, RXD→RXD).
+3. App: o cliente MQTT enviava CONNECT com QoS de “will” sem tópico; o broker em nuvem descartava a conexão. Corrigido em `hardware_telemetry_service.dart` (MQTT 3.1.1, sem will).
+
+![Proteus em execução com COM5](images/proteus-executando-com5-2026-11-30.png)
+
+![App recebendo a telemetria do Proteus](images/app-telemetria-proteus-2026-11-30.png)

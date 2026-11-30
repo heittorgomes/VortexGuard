@@ -7,7 +7,7 @@
 - Código-fonte do aplicativo Flutter.
 - Documentação técnica, arquitetura, limites do protótipo e instruções de
   compilação.
-- Esquemático Proteus com COMPIM ligado cruzado ao UART do ATmega328P em
+- Esquemático Proteus com COMPIM ligado ao UART do ATmega328P (PD1/TXD → TXD, RXD → PD0/RXD) em
   COM5/9600.
 
 Repositório: <https://github.com/heittorgomes/VortexGuard>

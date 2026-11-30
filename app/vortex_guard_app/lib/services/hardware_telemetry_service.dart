@@ -108,13 +108,16 @@ class HardwareTelemetryService {
       port,
     );
     client.logging(on: false);
+    // MQTT 3.1.1: o padrão da biblioteca (3.1) não é aceito por brokers em nuvem.
+    client.setProtocolV311();
     client.keepAlivePeriod = 30;
     client.connectTimeoutPeriod = 5000;
     client.autoReconnect = true;
+    // Sem "will": uma QoS de will sem tópico gera um CONNECT inválido, que o
+    // broker em nuvem descarta sem responder.
     client.connectionMessage = MqttConnectMessage()
         .withClientIdentifier(client.clientIdentifier)
-        .startClean()
-        .withWillQos(MqttQos.atLeastOnce);
+        .startClean();
     try {
       await client.connect();
     } on Object catch (error) {

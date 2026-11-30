@@ -49,7 +49,7 @@ validar a resposta, diga: “Esta interação ainda está em validação.”
 > resistores e buzzer. O firmware foi alinhado para não incluir E-STOP.
 >
 > O esquema não tem botão E-STOP nem Virtual Terminal. Ele tem um COMPIM
-> ligado cruzado ao UART do ATmega328P, em COM5 a 9600 baud. O Windows também
+> ligado ao UART do ATmega328P (PD1/TXD → TXD, RXD → PD0/RXD), em COM5 a 9600 baud. O Windows também
 > enumera COM6, que o gateway usa por padrão, mas ainda falta confirmar o par
 > virtual, iniciar o broker e demonstrar a telemetria chegando ao app. Por
 > isso, a comunicação ao vivo Proteus → app ainda não está validada.
