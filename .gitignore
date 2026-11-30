@@ -39,4 +39,5 @@ app/**/*.jks
 app/**/*.keystore
 app/vortex_guard_app/firebase.json
 app/**/.env
-.vscode/
+**/.vscode/*
+!**/.vscode/c_cpp_properties.json

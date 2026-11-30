@@ -503,6 +503,10 @@ class _DashboardScreenState extends State<DashboardScreen>
   int alertLevel = 0; // 0: normal, 1: atenção, 2: severo, 3: máximo
   Timer? _simTimer;
   Timer? _apiTimer;
+  Timer? _circuitSimTimer;
+  bool _circuitSimulatorActive = false;
+  int _simWindKmh = 85;
+  int _simPressureHpa = 970;
   Timer? _officialAlertTimer;
   DateTime _now = DateTime.now();
 
@@ -645,6 +649,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     _simTimer?.cancel();
     _apiTimer?.cancel();
     _officialAlertTimer?.cancel();
+    _circuitSimTimer?.cancel();
     _hardwareTelemetrySubscription?.cancel();
     _hardwareTelemetryService.dispose();
     _reportSyncService.dispose();
@@ -2490,6 +2495,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                       const SizedBox(height: 16),
                       _stagger(3, _buildAdaptiveShieldCard()),
                       const SizedBox(height: 16),
+                      _stagger(3, _buildCircuitSimulatorCard()),
+                      const SizedBox(height: 16),
                       _stagger(4, _buildSafetyCapsule()),
                       const SizedBox(height: 16),
                       _stagger(5, _buildAtmosphericAnomalyCard()),
@@ -3109,6 +3116,119 @@ class _DashboardScreenState extends State<DashboardScreen>
         ],
       ),
     );
+  }
+
+  /// Simulador do app ligado ao circuito Proteus: envia vento e pressão ao
+  /// ATmega a cada segundo (vortexguard/command/data → gateway → COMPIM).
+  Widget _buildCircuitSimulatorCard() {
+    const accent = Colors.orangeAccent;
+    final telemetry = hardwareTelemetry;
+    final circuitSource = telemetry == null
+        ? 'sem telemetria do circuito'
+        : '${telemetry.windKmh.round()} km/h • '
+              '${telemetry.pressureHpa.round()} hPa • ${telemetry.alert} '
+              '(fonte ${telemetry.source})';
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: const Color(0xFF141B33),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: accent.withValues(alpha: 0.45)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.tune, color: accent),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text(
+                  'SIMULADOR → PROTEUS',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1,
+                  ),
+                ),
+              ),
+              Switch(
+                value: _circuitSimulatorActive,
+                activeThumbColor: accent,
+                onChanged: _setCircuitSimulator,
+              ),
+            ],
+          ),
+          Text(
+            'Ligado, o app envia estes valores ao ATmega pela nuvem e pelo '
+            'COMPIM; o LCD mostra "A" e os LEDs seguem o nível calculado no '
+            'circuito. Desligado, o circuito volta aos potenciômetros.',
+            style: TextStyle(color: Colors.grey.shade400, fontSize: 11),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Vento: $_simWindKmh km/h',
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+          ),
+          Slider(
+            value: _simWindKmh.toDouble(),
+            min: HardwareTelemetryService.minSimWindKmh.toDouble(),
+            max: HardwareTelemetryService.maxSimWindKmh.toDouble(),
+            divisions: 150,
+            activeColor: accent,
+            label: '$_simWindKmh km/h',
+            onChanged: (value) => setState(() => _simWindKmh = value.round()),
+          ),
+          Text(
+            'Pressão: $_simPressureHpa hPa',
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+          ),
+          Slider(
+            value: _simPressureHpa.toDouble(),
+            min: HardwareTelemetryService.minSimPressureHpa.toDouble(),
+            max: HardwareTelemetryService.maxSimPressureHpa.toDouble(),
+            divisions: 200,
+            activeColor: accent,
+            label: '$_simPressureHpa hPa',
+            onChanged: (value) =>
+                setState(() => _simPressureHpa = value.round()),
+          ),
+          _readinessRow(
+            icon: Icons.memory,
+            title: 'Circuito',
+            value: circuitSource,
+            color: accent,
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _setCircuitSimulator(bool active) {
+    _circuitSimTimer?.cancel();
+    _circuitSimTimer = null;
+    if (active) {
+      if (!_hardwareTelemetryService.sendSimulatedReading(
+        _simWindKmh,
+        _simPressureHpa,
+      )) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Sem conexão MQTT: simulador desligado'),
+          ),
+        );
+        return;
+      }
+      _circuitSimTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+        _hardwareTelemetryService.sendSimulatedReading(
+          _simWindKmh,
+          _simPressureHpa,
+        );
+      });
+    } else {
+      _hardwareTelemetryService.releaseToSensors();
+    }
+    setState(() => _circuitSimulatorActive = active);
   }
 
   Widget _remoteCommandButton(

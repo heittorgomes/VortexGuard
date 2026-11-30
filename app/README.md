@@ -3,22 +3,27 @@
 O código Flutter do aplicativo está em `vortex_guard_app/`. O diretório
 contém fontes e arquivos de projeto, não caches nem builds locais.
 
-## MQTT local
+**Download para Windows:** [Releases do repositório](https://github.com/heittorgomes/VortexGuard/releases/latest)
+(extraia a pasta inteira e execute `vortexguard.exe`).
 
-No desktop, o app assina `vortexguard/telemetry` em `127.0.0.1:1883`. Esse
-endereço só funciona quando o broker está na mesma máquina do app. Em Android,
-`127.0.0.1` aponta para o próprio telefone; configure `host` na criação de
-`HardwareTelemetryService` para usar um broker acessível pela rede.
+## Integração com o circuito (MQTT)
 
-O gateway publica nesse broker e converte as linhas `VG,...` recebidas pela
-serial. O app recebe a telemetria e publica comandos remotos (buzzer, modo e
-demonstração). Para usar o broker em nuvem, compile com
-`--dart-define=VG_MQTT_HOST=broker.hivemq.com`. A integração Proteus → COMPIM →
-gateway → broker → app foi validada em 30/11/2026; veja o
+O app conecta por padrão ao broker em nuvem `broker.hivemq.com:1883`, o mesmo
+usado pelo gateway C. Para um broker local, compile com
+`--dart-define=VG_MQTT_HOST=127.0.0.1`.
+
+| Tópico | Sentido | Uso |
+|---|---|---|
+| `vortexguard/telemetry` | circuito → app | Quadros `VG,vento=...,fonte=ADC/RXD` do ATmega |
+| `vortexguard/command/buzzer`, `mode`, `demo` | app → circuito | Botões do cartão Escudo Adaptativo |
+| `vortexguard/command/data` | app → circuito | **Simulador → Proteus**: `vento=V,pressao=P` a cada segundo |
+| `vortexguard/command/sensor` | app → circuito | `LOCAL`: devolve o circuito aos potenciômetros |
+
+No cartão **SIMULADOR → PROTEUS**, a chave liga o envio dos controles de vento
+(0–150 km/h) e pressão (900–1100 hPa). O ATmega passa ao modo RXD, o LCD do
+Proteus mostra `A` no fim da primeira linha e os LEDs seguem o nível calculado
+pelo firmware. A integração foi validada em 30/11/2026; veja o
 [registro de validação](../docs/status-validacao.md).
-
-O broker de desenvolvimento incluído no repositório escuta somente em
-`127.0.0.1`. Ele não está pronto para uso em rede ou produção.
 
 ## Firebase no Android
 

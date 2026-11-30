@@ -14,6 +14,10 @@ estrutura de pastas do repositório.
 - O LCD usa RS em PB0, E em PB1 e dados em PB2–PB5.
 - O firmware envia telemetria UART a 9600 baud, 8N1, e aceita comandos como
   `CMD,BUZZER,OFF`, `CMD,STATUS` e `CMD,DEMO,ON`, respondendo com `ACK`.
+- Leituras `vento=V,pressao=P` recebidas pela UART (Simulador do app) colocam o
+  ATmega no modo RXD; o LCD mostra `A` no fim da primeira linha (`D` no modo
+  demonstração). Sem novas leituras por ~3 s, ou com `CMD,SENSOR,LOCAL`, volta
+  aos potenciômetros.
 
 ## Configuração do ATmega328P (U1)
 

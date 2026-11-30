@@ -39,8 +39,8 @@ GitHub e entregar relatório técnico ABNT com links do vídeo e do repositório
    mosquitto_pub -h broker.hivemq.com -t vortexguard/command/demo -m ON
    ```
 
-6. Para o app usar a nuvem, compile com
-   `flutter run --dart-define=VG_MQTT_HOST=broker.hivemq.com`.
+6. O app já usa `broker.hivemq.com` por padrão. No cartão **SIMULADOR → PROTEUS**,
+   ligue a chave e mova os controles: o LCD do Proteus mostra os valores com `A`.
 
 ## Limites
 

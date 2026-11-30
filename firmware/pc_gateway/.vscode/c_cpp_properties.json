@@ -1,0 +1,13 @@
+{
+  "configurations": [
+    {
+      "name": "Gateway C (MSYS2 UCRT64 gcc + Mosquitto)",
+      "compilerPath": "C:/msys64/ucrt64/bin/gcc.exe",
+      "includePath": ["${workspaceFolder}/**", "C:/msys64/ucrt64/include"],
+      "defines": ["_WIN32"],
+      "cStandard": "c11",
+      "intelliSenseMode": "windows-gcc-x64"
+    }
+  ],
+  "version": 4
+}

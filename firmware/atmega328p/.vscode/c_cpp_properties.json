@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "name": "AVR ATmega328P (avr-gcc)",
+      "compilerPath": "avr-gcc",
+      "compilerArgs": ["-mmcu=atmega328p"],
+      "defines": ["F_CPU=16000000UL", "__AVR_ATmega328P__"],
+      "includePath": ["${workspaceFolder}/**"],
+      "cStandard": "c11",
+      "intelliSenseMode": "gcc-x86"
+    }
+  ],
+  "version": 4
+}

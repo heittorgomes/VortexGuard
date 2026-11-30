@@ -69,12 +69,12 @@ class HardwareTelemetry {
 }
 
 class HardwareTelemetryService {
-  /// O broker padrão é local; para usar a nuvem, compile com
-  /// `--dart-define=VG_MQTT_HOST=broker.hivemq.com`.
+  /// Broker MQTT em nuvem por padrão (o mesmo do gateway C). Para um broker
+  /// local, compile com `--dart-define=VG_MQTT_HOST=127.0.0.1`.
   HardwareTelemetryService({
     this.host = const String.fromEnvironment(
       'VG_MQTT_HOST',
-      defaultValue: '127.0.0.1',
+      defaultValue: 'broker.hivemq.com',
     ),
     this.port = const int.fromEnvironment('VG_MQTT_PORT', defaultValue: 1883),
   });
@@ -87,7 +87,21 @@ class HardwareTelemetryService {
     'buzzer': {'ON', 'OFF'},
     'mode': {'AUTO', 'SILENT'},
     'demo': {'ON', 'OFF'},
+    'sensor': {'LOCAL'},
   };
+
+  /// Faixas aceitas pelo firmware do ATmega para leituras recebidas (RXD).
+  static const minSimWindKmh = 0;
+  static const maxSimWindKmh = 150;
+  static const minSimPressureHpa = 900;
+  static const maxSimPressureHpa = 1100;
+
+  /// Payload do simulador: o gateway envia esta linha ao ATmega pela serial.
+  static String simulatedReadingPayload(int windKmh, int pressureHpa) {
+    final wind = windKmh.clamp(minSimWindKmh, maxSimWindKmh);
+    final pressure = pressureHpa.clamp(minSimPressureHpa, maxSimPressureHpa);
+    return 'vento=$wind,pressao=$pressure';
+  }
 
   final String host;
   final int port;
@@ -152,19 +166,34 @@ class HardwareTelemetryService {
   /// recebe pelo broker e envia `CMD,...` ao ATmega pela porta serial.
   bool sendCommand(String command, String value) {
     final allowed = remoteCommands[command];
+    if (allowed == null || !allowed.contains(value)) return false;
+    return _publish('$commandTopicPrefix$command', value);
+  }
+
+  /// Simulador do app: envia vento e pressão ao circuito (o ATmega passa ao
+  /// modo RXD e o LCD mostra "A"). Deve ser repetido a cada segundo; sem
+  /// novas leituras o firmware volta sozinho aos potenciômetros.
+  bool sendSimulatedReading(int windKmh, int pressureHpa) => _publish(
+    '${commandTopicPrefix}data',
+    simulatedReadingPayload(windKmh, pressureHpa),
+    qos: MqttQos.atMostOnce,
+  );
+
+  /// Devolve o circuito aos potenciômetros.
+  bool releaseToSensors() => sendCommand('sensor', 'LOCAL');
+
+  bool _publish(
+    String topic,
+    String payload, {
+    MqttQos qos = MqttQos.atLeastOnce,
+  }) {
     final client = _client;
-    if (allowed == null || !allowed.contains(value) || client == null) {
+    if (client == null ||
+        client.connectionStatus?.state != MqttConnectionState.connected) {
       return false;
     }
-    if (client.connectionStatus?.state != MqttConnectionState.connected) {
-      return false;
-    }
-    final builder = MqttClientPayloadBuilder()..addString(value);
-    client.publishMessage(
-      '$commandTopicPrefix$command',
-      MqttQos.atLeastOnce,
-      builder.payload!,
-    );
+    final builder = MqttClientPayloadBuilder()..addString(payload);
+    client.publishMessage(topic, qos, builder.payload!);
     return true;
   }
 

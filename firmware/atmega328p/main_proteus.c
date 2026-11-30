@@ -27,6 +27,7 @@
 #define STARTUP_LED_TEST_MS 400
 #define LOOP_PERIOD_MS 250
 #define DEMO_SAMPLE_TICKS 20
+#define LCD_COLUMNS 16
 
 static volatile uint8_t buzzer_enabled = 1;
 static volatile uint8_t siren_active;
@@ -529,8 +530,8 @@ static void read_demo_values(uint16_t *wind_kmh, uint16_t *pressure_hpa) {
 int main(void) {
     char line[192];
     char received_line[SERIAL_LINE_SIZE];
-    char lcd_top[16] = "";
-    char lcd_bottom[16] = "";
+    char lcd_top[LCD_COLUMNS + 1] = "";
+    char lcd_bottom[LCD_COLUMNS + 1] = "";
     uint16_t previous_pressure_hpa = 0;
     uint16_t wind_kmh = 18;
     uint16_t pressure_hpa = 1013;
@@ -695,9 +696,16 @@ int main(void) {
         risk = sensor_fault_samples >= 3
             ? RISK_SENSOR_FAULT
             : classify_risk(wind_kmh, pressure_hpa, pressure_drop_hpa);
-        char new_top[16];
-        char new_bottom[16];
-        snprintf(new_top, sizeof(new_top), "VENTO %3u km/h", wind_kmh);
+        char new_top[LCD_COLUMNS + 1];
+        char new_bottom[LCD_COLUMNS + 1];
+        /* Última coluna: A = simulador do app (RXD), D = demonstração. */
+        snprintf(
+            new_top,
+            sizeof(new_top),
+            "VENTO %3u km/h %c",
+            wind_kmh,
+            remote_data ? 'A' : (demo_mode ? 'D' : ' ')
+        );
         snprintf(
             new_bottom,
             sizeof(new_bottom),

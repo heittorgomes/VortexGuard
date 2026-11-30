@@ -14,8 +14,7 @@ Não é preciso aparecer no vídeo; gravação de tela com narração é suficie
    ```
 
 3. **Proteus** com `VortexGuard_RXD_4LED.pdsprj` aberto (ainda sem Play).
-4. **App VortexGuard** compilado com
-   `--dart-define=VG_MQTT_HOST=broker.hivemq.com`.
+4. **App VortexGuard** aberto (download em Releases; já usa o broker em nuvem).
 5. Opcional: um terminal com
    `mosquitto_sub -h broker.hivemq.com -t "vortexguard/#" -v` para mostrar os
    dados na nuvem.
@@ -64,6 +63,16 @@ No app, clique em **Buzzer OFF** e depois em **Buzzer ON**.
 > gateway recebe e envia `CMD,BUZZER,OFF` pela serial, e o ATmega desliga o
 > buzzer — a telemetria passa a mostrar `buzzer=0`. É o acesso remoto a um
 > dispositivo do circuito por Wi‑Fi/Internet.
+
+## 5b. Simulador do app controlando o Proteus (≈40 s)
+
+No app, ligue a chave do cartão **SIMULADOR → PROTEUS** e mova o vento até
+~120 km/h.
+
+> O simulador do app envia vento e pressão ao ATmega pela nuvem e pela
+> serial. Veja o LCD do Proteus: aparece "A" no fim da linha, indicando que
+> os dados vêm do app, e o LED vermelho acende em PERIGO. Ao desligar a
+> chave, o circuito volta a ler os potenciômetros.
 
 ## 6. SimulIDE (≈30 s, opcional)
 

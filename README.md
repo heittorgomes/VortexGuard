@@ -2,61 +2,55 @@
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 
-Protótipo didático para demonstrar a leitura simulada de vento e pressão
-atmosférica com um ATmega328P, LCD, LEDs e buzzer. O repositório reúne dois
-firmwares e circuitos para SimulIDE e Proteus, além de um aplicativo
-Flutter/Dart com consultas meteorológicas e leitura de telemetria MQTT.
+Sistema embarcado didático em C (trabalho final de Programação Procedimental):
+um ATmega328P lê vento e pressão (potenciômetros), classifica o risco de
+tempestade e aciona LCD, quatro LEDs e buzzer. No Proteus, o circuito se
+comunica com o PC pela serial (COMPIM + SerialLoom), um gateway em C publica os
+dados em um broker MQTT na nuvem e o **app VortexGuard** mostra as leituras e
+controla o circuito pela Internet.
 
-Os firmwares AVR e o gateway do computador são escritos em C. O aplicativo é
-desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
+## Os três componentes
 
-> **Limites:** este projeto não é um sistema meteorológico certificado nem
-> oferece previsão validada de tornados. O app consulta dados de modelos
-> meteorológicos e avisos ativos do INMET separadamente do circuito; os
-> indicadores experimentais não substituem alertas oficiais ou orientações
-> da Defesa Civil. No circuito, potenciômetros representam sensores e os
-> limites do firmware não foram calibrados para uso real.
+| Componente | Arquivo | O que faz |
+|---|---|---|
+| **Projeto Proteus** | [`VortexGuard_RXD_4LED.pdsprj`](VortexGuard_RXD_4LED.pdsprj) + [`firmware/atmega328p/main_proteus.c`](firmware/atmega328p/main_proteus.c) | Leitura automática dos potenciômetros, LCD, 4 LEDs, buzzer e COMPIM em COM5. Integra com o app. |
+| **Projeto SimulIDE** (perfil manual) | [`VortexGuard_RXD_4LED_FINAL.sim1`](VortexGuard_RXD_4LED_FINAL.sim1) + [`firmware/atmega328p/main_simulide.c`](firmware/atmega328p/main_simulide.c) | Potenciômetros ajustados à mão, LCD, 4 LEDs, buzzer e botão E-STOP. Funciona sozinho. |
+| **App VortexGuard** | Código: [`app/vortex_guard_app/`](app/vortex_guard_app/) · **Download Windows:** [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest) | Mostra a telemetria do circuito, envia comandos (Buzzer/Demo) e tem o **Simulador → Proteus**, que envia vento e pressão ao ATmega. |
+| Gateway em C | [`firmware/pc_gateway/main.c`](firmware/pc_gateway/main.c) | Ponte COM6 ↔ MQTT (`broker.hivemq.com`), grava CSV e repassa comandos ao ATmega. |
 
-## Situação da validação
+## Como colocar tudo para funcionar (Proteus + app)
 
-- Os dois firmwares AVR foram compilados com `-Wall -Wextra -Werror`.
-- O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto; o build Linux
-  também passou no GitHub Actions.
-- Em 30/11/2026, o SimulIDE foi reaberto e iniciado com o HEX atual. Com RV1 e
-  RV2 em 550 Ω, o LCD mostrou 67 km/h e 989 hPa (`NORMAL`); com RV1 em 847 Ω,
-  o vento mudou para 22 km/h enquanto a pressão permaneceu em 989 hPa. RV2 em
-  1000 Ω levou a leitura a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo
-  no ponto normal. Veja as [capturas do SimulIDE](docs/status-validacao.md).
-  Isso valida a operação manual, não a integração MQTT.
-- Em 30/11/2026 13:54, o SimulIDE foi testado de forma interativa: NORMAL
-  (LED verde), ATENÇÃO a 100 km/h (LED amarelo), PERIGO a 125 km/h (LED
-  vermelho) e E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul).
-- Em 30/11/2026 14:32 o **Proteus executou o projeto com o HEX atual**: LCD
-  vento e pressão variando de forma independente (75 km/h / 1000 hPa com os potenciômetros a 50%; 124 km/h em PERIGO; 81 km/h / 998 hPa em ATENÇÃO). A telemetria do ATmega
-  (`fonte=ADC`) passou por COMPIM (COM5) → SerialLoom → gateway (COM6) →
-  `broker.hivemq.com` → app, e o botão “Buzzer OFF” do app desligou o buzzer
-  do ATmega no Proteus. Correções feitas: clock (CKSEL cristal externo,
-  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM, ligação dos potenciômetros, LED azul (PD2) e conexão MQTT do app. Em PREVISÃO o LED azul acende e o app indica o escudo ANTECIPAR.
-  Detalhes e capturas em [status-validacao.md](docs/status-validacao.md).
-- A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
-  passaram localmente. A [execução #4 do GitHub Actions](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)
-  passou nos builds AVR/gateway, análise e testes Flutter e build Windows.
-  O pacote Windows foi publicado como artefato por 30 dias. O CI não executa
-  os simuladores Proteus ou SimulIDE.
-- O COMPIM do Proteus usa COM5/9600 8N1, ligado como na amostra oficial
-  Labcenter: PD1/TXD → TXD e RXD → PD0/RXD. O par virtual COM5–COM6 é
-  gerenciado pelo SerialLoom.
+1. **SerialLoom:** deixe a ponte `VortexGuard` (COM5 ⇄ COM6) em execução.
+2. **Gateway:** `firmware\pc_gateway\vortexguard-gateway.exe` (sem argumentos usa
+   COM6 e `broker.hivemq.com`).
+3. **Proteus:** abra `VortexGuard_RXD_4LED.pdsprj` e clique em Play.
+4. **App:** baixe em [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest),
+   extraia a pasta inteira e execute `vortexguard.exe`.
+5. No app, o cartão **ESCUDO ADAPTATIVO** mostra os dados do circuito e os botões
+   Buzzer/Demo. No cartão **SIMULADOR → PROTEUS**, ligue a chave e mova os
+   controles: o LCD do Proteus mostra os valores com **"A"** no fim da primeira
+   linha e os LEDs mudam. Desligando, o circuito volta aos potenciômetros.
 
-- Em 30/11/2026 o gateway C foi testado com broker MQTT **em nuvem**
-  (`broker.hivemq.com`): quadros recebidos pela serial foram publicados e
-  guardados (retain + CSV), e comandos publicados na nuvem chegaram à serial
-  do ATmega (`CMD,BUZZER,OFF`, `CMD,DEMO,ON`). Veja
-  [como cada requisito da disciplina é atendido](docs/requisitos.md).
+O SimulIDE não precisa de nada disso: abra `VortexGuard_RXD_4LED_FINAL.sim1`,
+ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
 
-Veja [o registro detalhado de validação](docs/status-validacao.md) e a
-[integração SerialLoom](docs/serialloom.md). Veja também a
-[arquitetura e a função de cada pasta](docs/arquitetura.md).
+> **Limites:** protótipo didático em simulação; não é sistema meteorológico
+> certificado nem substitui alertas oficiais (INMET, Defesa Civil). O broker
+> `broker.hivemq.com` é público e sem autenticação.
 
+## Situação da validação (30/11/2026)
+
+- Firmwares AVR e gateway compilam com `-Wall -Wextra -Werror`; app com
+  `flutter analyze` sem problemas e 33 testes passando; GitHub Actions aprovado.
+- **Proteus:** LCD, quatro LEDs (incluindo o azul em PREVISÃO), buzzer e COMPIM
+  sem erro. Telemetria `fonte=ADC` chega ao app; botão Buzzer OFF do app
+  desliga o buzzer; o Simulador do app coloca o ATmega em `fonte=RXD`
+  (ex.: 120 km/h / 970 hPa → LCD `VENTO 120 km/h A` / `P: 970 PERIGO`).
+- **SimulIDE:** NORMAL, ATENÇÃO, PERIGO e E-STOP verificados na tela.
+- Correções feitas no Proteus: clock (cristal externo 16 MHz), ligação
+  UART↔COMPIM, potenciômetros e LED azul. Detalhes em
+  [status-validacao.md](docs/status-validacao.md); requisitos da disciplina em
+  [requisitos.md](docs/requisitos.md).
 ## O que está no repositório
 
 - `VortexGuard_RXD_4LED_FINAL.sim1` — circuito do SimulIDE.

@@ -6,13 +6,14 @@
  *
  *   ATmega --UART/COM--> gateway --MQTT--> broker --Wi-Fi/Internet--> app
  *   app/celular --MQTT--> broker --> gateway --COM--> ATmega (LEDs/buzzer)
+ *   simulador do app --vortexguard/command/data--> gateway --> ATmega (RXD)
  *
  * Uso:
  *   vortexguard_gateway [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]
  *
  * Exemplos:
- *   vortexguard_gateway                      (COM6, 127.0.0.1:1883)
- *   vortexguard_gateway COM6 broker.hivemq.com 1883
+ *   vortexguard_gateway                      (COM6, broker.hivemq.com:1883)
+ *   vortexguard_gateway COM6 127.0.0.1 1883  (broker Mosquitto local)
  *
  * Cada quadro "VG,..." recebido é publicado em vortexguard/telemetry com a
  * flag retain (o broker guarda a última leitura) e também gravado em um
@@ -39,7 +40,7 @@ static HANDLE serial_handle;
 static int serial_handle;
 #endif
 
-#define DEFAULT_MQTT_HOST "127.0.0.1"
+#define DEFAULT_MQTT_HOST "broker.hivemq.com"
 #define DEFAULT_MQTT_PORT 1883
 #define DEFAULT_LOG_FILE "vortexguard_log.csv"
 #define LINE_CAPACITY 256
@@ -48,6 +49,7 @@ static int serial_handle;
 #define TOPIC_ALERT "vortexguard/alert"
 #define TOPIC_STATUS "vortexguard/status"
 #define TOPIC_COMMANDS "vortexguard/command/#"
+#define TOPIC_SIM_DATA "vortexguard/command/data"
 
 typedef struct {
     const char *serial_port;
@@ -68,6 +70,9 @@ static const command_route_t command_routes[] = {
     {"vortexguard/command/buzzer", "ON", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
     {"vortexguard/command/mode", "AUTO", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
     {"vortexguard/command/demo", "ON", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
+    /* Devolve o circuito aos potenciômetros depois do simulador do app. */
+    {"vortexguard/command/sensor", "LOCAL", "CMD,SENSOR,LOCAL",
+     "CMD,SENSOR,LOCAL"},
 };
 
 static int serial_open(const char *port) {
@@ -219,6 +224,67 @@ static const char *route_command(const char *topic, const void *payload,
     return NULL;
 }
 
+/*
+ * Lê um inteiro sem sinal em text[*pos]; avança *pos. Retorna 0 se não
+ * houver dígito ou se o número passar de max.
+ */
+static int read_number(const char *text, size_t length, size_t *pos,
+                       unsigned max, unsigned *value) {
+    unsigned result = 0;
+    size_t start = *pos;
+
+    while (*pos < length && text[*pos] >= '0' && text[*pos] <= '9') {
+        result = result * 10U + (unsigned)(text[*pos] - '0');
+        if (result > max) {
+            return 0;
+        }
+        ++*pos;
+    }
+    *value = result;
+    return *pos > start;
+}
+
+/*
+ * Simulador do app: payload exato "vento=V,pressao=P" (V 0-150 km/h,
+ * P 900-1100 hPa). Monta a linha que o firmware do ATmega aceita na UART
+ * e que coloca o circuito no modo RXD. Retorna 0 se o payload for inválido.
+ */
+static int build_simulated_line(const char *payload, int payload_length,
+                                char *line, size_t capacity) {
+    static const char wind_key[] = "vento=";
+    static const char pressure_key[] = "pressao=";
+    const size_t length = (size_t)payload_length;
+    size_t pos = sizeof(wind_key) - 1;
+    unsigned wind = 0;
+    unsigned pressure = 0;
+
+    if (length <= pos || memcmp(payload, wind_key, pos) != 0 ||
+        !read_number(payload, length, &pos, 150U, &wind) ||
+        pos >= length || payload[pos] != ',') {
+        return 0;
+    }
+    ++pos;
+    if (length - pos <= sizeof(pressure_key) - 1 ||
+        memcmp(payload + pos, pressure_key, sizeof(pressure_key) - 1) != 0) {
+        return 0;
+    }
+    pos += sizeof(pressure_key) - 1;
+    if (!read_number(payload, length, &pos, 1100U, &pressure) ||
+        pos != length || pressure < 900U) {
+        return 0;
+    }
+    snprintf(line, capacity, "vento=%u,pressao=%u", wind, pressure);
+    return 1;
+}
+
+static void send_to_atmega(const char *command) {
+    if (!serial_send(command)) {
+        fprintf(stderr, "Nao foi possivel enviar comando pela porta serial\n");
+    } else {
+        fprintf(stdout, "Enviado ao ATmega: %s\n", command);
+    }
+}
+
 static void on_message(struct mosquitto *client, void *userdata,
                        const struct mosquitto_message *message) {
     (void)client;
@@ -228,17 +294,25 @@ static void on_message(struct mosquitto *client, void *userdata,
     }
     fprintf(stdout, "Comando remoto em %s: %.*s\n", message->topic,
             message->payloadlen, (const char *)message->payload);
+
+    if (strcmp(message->topic, TOPIC_SIM_DATA) == 0) {
+        char line[48];
+        if (build_simulated_line((const char *)message->payload,
+                                 message->payloadlen, line, sizeof(line))) {
+            send_to_atmega(line);
+        } else {
+            fprintf(stderr, "Dados simulados invalidos (use vento=0-150,"
+                            "pressao=900-1100)\n");
+        }
+        return;
+    }
     const char *command =
         route_command(message->topic, message->payload, message->payloadlen);
     if (command == NULL) {
         fprintf(stderr, "Topico de comando desconhecido: %s\n", message->topic);
         return;
     }
-    if (!serial_send(command)) {
-        fprintf(stderr, "Nao foi possivel enviar comando pela porta serial\n");
-    } else {
-        fprintf(stdout, "Enviado ao ATmega: %s\n", command);
-    }
+    send_to_atmega(command);
 }
 
 static void on_connect(struct mosquitto *client, void *userdata, int result) {
