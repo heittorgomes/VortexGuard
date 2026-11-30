@@ -17,19 +17,35 @@ O projeto é `VortexGuard_RXD_4LED.pdsprj`. Ele usa
 ## Estado do esquemático e integração
 
 O esquemático e o firmware Proteus permanecem sem botão E-STOP e sem Virtual
-Terminal. O circuito tem quatro LEDs, LCD, dois potenciômetros e buzzer. O
-fluxo UART necessita de um COMPIM no UART do ATmega e de um par de portas COM
-virtuais; o projeto salvo não contém COMPIM. Não conecte saídas TX entre si.
+Terminal. O circuito tem quatro LEDs, LCD, dois potenciômetros, buzzer e um
+COMPIM no UART do ATmega328P. PD1/TXD do ATmega vai ao RXD do COMPIM; TXD do
+COMPIM vai ao PD0/RXD do ATmega. A instância do COMPIM está configurada em
+COM5 a 9600 baud. Não conecte saídas TX entre si. O Windows também enumera
+COM6, usada por padrão pelo gateway, mas ainda não foi confirmado que COM5 e
+COM6 sejam as duas extremidades de um par virtual funcional.
+
+| Extremidade | Sinal ligado | Pino |
+|---|---|---:|
+| ATmega328P U1 | PD1/TXD → RXD do COMPIM P1 | 31 → 2 |
+| COMPIM P1 | TXD → PD0/RXD do ATmega328P U1 | 3 → 30 |
+| Referência serial | GND comum | P1 pino 5 |
+
+RXD e TXD do COMPIM são os sinais essenciais de dados; DCD, DSR, RTS, CTS,
+DTR e RI podem permanecer sem ligação para esta comunicação UART simples.
 
 O fluxo pretendido é ATmega → COMPIM → par serial virtual → gateway C →
 Mosquitto local (`127.0.0.1:1883`) → app VortexGuard. O build do gateway foi
-validado, mas o fluxo serial Proteus → app não foi: falta COMPIM/par COM.
-Um teste MQTT local com mensagem publicada diretamente verifica apenas o
-trecho broker → app e não comprova integração física ou com o Proteus.
+validado anteriormente, mas o fluxo serial Proteus → app ainda não foi
+validado: falta confirmar o pareamento COM5↔COM6 e observar as leituras no app.
+Um teste local de publicação e assinatura recebeu a mensagem de diagnóstico
+no broker em `127.0.0.1:1883`, mas isso não valida o gateway ou a comunicação
+serial. Um teste MQTT local com mensagem publicada diretamente verifica
+apenas o trecho broker → app e não comprova integração com o Proteus.
 
 O mapeamento de pinos no código não substitui a validação elétrica dos fios.
 O firmware faz um teste sequencial de cada LED ao iniciar, mas a resposta de
 cada LED e dos limiares precisa ser observada na simulação antes de declarar
-o circuito aprovado. O projeto foi aberto no Proteus e seu desenho foi
-visualizado com “Zoom To View Entire Sheet”; isso confirma a presença dos
-componentes, não o funcionamento do firmware ou a conexão serial.
+o circuito aprovado. A captura de 29/11 mostra o desenho completo; em uma
+tentativa posterior de reabertura, Proteus apresentou uma exceção interna em
+`ISI.DLL`. A captura confirma os componentes e as ligações visíveis, não o
+funcionamento do firmware ou a conexão serial.

@@ -251,7 +251,8 @@
               saídas e o E-STOP disponível somente nesta versão.
             </p>
             <p><strong>Validação:</strong> a simulação foi observada em
-              execução e o log registrou o firmware carregado. A resposta
+              execução em uma versão anterior. O arquivo salvo mais recente
+              ainda precisa ser reaberto. A resposta
               interativa dos potenciômetros, LEDs e E-STOP ainda precisa ser
               concluída.</p>
             <a href="simulide.md">Instruções do SimulIDE</a>
@@ -262,16 +263,22 @@
             <p>
               O esquema contém LCD, dois potenciômetros, quatro LEDs com
               resistores e buzzer. O firmware inicia no modo automático por
-              sensores. Não há E-STOP nem Virtual Terminal; o projeto também
-              ainda não tem COMPIM.
+              potenciômetros. Não há E-STOP nem Virtual Terminal. O COMPIM está
+              ligado cruzado ao UART e configurado em COM5 a 9600 baud.
             </p>
             <p><strong>Validação:</strong> o desenho foi aberto e visualizado
-              no Proteus; isso confirma os componentes, não a execução. Ainda
-              falta testar os quatro LEDs, as entradas e o LCD com o firmware
-              atual.</p>
+              no Proteus; isso confirma a configuração visual, não a execução.
+              O Windows enumera COM5 e COM6, mas o par virtual e o fluxo
+              serial até o app ainda não foram comprovados. Falta testar os
+              quatro LEDs, as entradas e o LCD com o firmware atual.</p>
             <a href="proteus.md">Instruções e teste do Proteus</a>
           </article>
         </div>
+        <p style="margin-top:1rem"><strong>Captura do esquema:</strong>
+          <a href="images/proteus-compim-configuracao-2026-11-29.png">Proteus com COMPIM</a>.
+          Esta imagem confirma a montagem visual, não uma validação funcional.
+          Ainda falta capturar os dois simuladores em execução com as leituras
+          alteradas.</p>
         <p style="margin-top:1rem">
           Os firmwares, o Makefile e os HEXs acompanham o repositório, em
           <code>firmware/atmega328p/</code>. Consulte as
@@ -326,7 +333,7 @@
         </p>
         <p>
           Leia o <a href="visao-vida-real.md">relatório de contexto</a> ou
-          baixe o <a href="visao-vida-real.pdf">PDF sobre a aplicação real</a>.
+          e consulte os limites e etapas futuras.
         </p>
       </section>
 
@@ -384,7 +391,7 @@
               <li>Concluir a verificação manual no SimulIDE.</li>
               <li>Verificar os quatro LEDs e os dois canais analógicos no Proteus.</li>
               <li>Registrar resultados reproduzíveis por estado e componente.</li>
-              <li>Configurar COMPIM e par COM virtual para testar a serial ao vivo.</li>
+              <li>Confirmar o par COM5↔COM6 e testar a serial ao vivo com o broker.</li>
             </ul>
           </article>
         </div>
@@ -392,7 +399,8 @@
           Consulte o <a href="status-validacao.md">registro de validação</a>,
           a <a href="arquitetura.md">arquitetura e pastas do projeto</a>,
           o <a href="visao-vida-real.md">contexto de aplicação real</a> e as
-          <a href="github.md">instruções do GitHub Pages</a>.
+          <a href="github.md">instruções do GitHub Pages</a> e o
+          <a href="checklist-entrega.md">checklist da entrega acadêmica</a>.
         </p>
       </section>
     </div>
@@ -406,7 +414,7 @@
         <a href="https://wmo.int/all-activities/build-resilience/early-warnings-all" rel="noopener noreferrer">WMO · Early Warnings for All</a>
         <a href="github.md">Publicar no GitHub Pages</a>
       </div>
-      <p>VortexGuard · protótipo didático sob licença MIT · conteúdo em português · atualizado em 29/11/2026.</p>
+      <p>VortexGuard · protótipo didático sob licença MIT · conteúdo em português · atualizado em 30/11/2026.</p>
     </div>
   </footer>
 </body>

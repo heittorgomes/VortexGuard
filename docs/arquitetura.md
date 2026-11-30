@@ -10,27 +10,31 @@ hardware ainda não foi validada.
 
 ```text
 Potenciômetros → ATmega328P → LCD, quatro LEDs e buzzer
-                                │ UART (a integrar)
+                                │ UART, 9600 baud
                                 ▼
-             COMPIM → par de portas COM → gateway C
+              COMPIM (COM5) → par COM* → gateway C (COM6)
                                 ▼
                      broker Mosquitto local
                                 ▼
                        app Flutter VortexGuard
 ```
 
+* O Windows enumera COM5 e COM6, mas o pareamento entre as portas ainda não foi
+confirmado.
+
 No Proteus, o firmware executa automaticamente a leitura dos potenciômetros.
 O app pode receber telemetria MQTT e consultar dados meteorológicos externos,
-mas essas funções não significam que esteja conectado ao simulador: o projeto
-Proteus ainda não inclui COMPIM nem há um par de portas COM virtuais
-configurado. O app não publica comandos MQTT para controlar o circuito.
+mas essas funções não provam conexão com o simulador. O esquema Proteus inclui
+COMPIM em COM5 e o gateway usa COM6 por padrão; a comunicação serial ponta a
+ponta ainda não foi validada. O app não publica comandos MQTT para controlar o
+circuito.
 
 ## Pastas e arquivos principais
 
 | Caminho | Conteúdo e responsabilidade |
 |---|---|
-| `VortexGuard_RXD_4LED.pdsprj` | Projeto Proteus com ATmega328P, LCD, dois potenciômetros, quatro LEDs/resistores e buzzer. Sem E-STOP e sem Virtual Terminal. |
-| `VortexGuard_RXD_4LED_FINAL.sim1` | Circuito SimulIDE; o perfil correspondente mantém o E-STOP didático. |
+| `VortexGuard_RXD_4LED.pdsprj` | Projeto Proteus com ATmega328P, LCD, dois potenciômetros, quatro LEDs/resistores, buzzer e COMPIM em COM5/9600. Sem E-STOP e sem Virtual Terminal. |
+| `VortexGuard_RXD_4LED_FINAL.sim1` | Circuito SimulIDE salvo mais recentemente; usa caminho relativo para o HEX e mantém o E-STOP didático. Reabertura e teste interativo dessa versão estão pendentes. |
 | `firmware/atmega328p/` | Firmware C para os dois simuladores, Makefile de compilação e HEXs versionados. |
 | `firmware/pc_gateway/` | Gateway serial/MQTT em C, Makefile e broker local de desenvolvimento. |
 | `firmware/esp32/` | Firmware experimental para ESP32; requer configuração local e não é uma integração certificada. |
@@ -75,10 +79,10 @@ O gateway inclui `mosquitto.h` e publica linhas `VG,...` em
 `vortexguard/telemetry`. O app assina esse tópico. Para testar o percurso
 completo, ainda é necessário:
 
-1. conectar TX/RX do ATmega ao COMPIM respeitando direções e terra comum;
-2. configurar COMPIM e um par COM virtual ligado ao gateway;
-3. iniciar Mosquitto e o app, e conferir a telemetria recebida;
-4. registrar teste por cenário, não apenas a compilação.
+1. confirmar o pareamento COM5↔COM6 e o terra comum da conexão;
+2. iniciar Mosquitto e verificar que `127.0.0.1:1883` está escutando;
+3. abrir o gateway C na COM6 e executar Proteus com o firmware correto;
+4. conferir no app as leituras alteradas no circuito e guardar evidências reais.
 
 Um publish MQTT direto ajuda a verificar broker → app, mas não testa Proteus,
 serial ou gateway. Consulte [o estado de validação](status-validacao.md).

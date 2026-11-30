@@ -22,8 +22,8 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 - Os dois firmwares AVR foram compilados com `-Wall -Wextra -Werror`.
 - O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto; o build Linux
   também passou no GitHub Actions.
-- O SimulIDE foi observado em execução com firmware carregado. A validação
-  interativa dos potenciômetros e do botão de emergência ainda não foi concluída.
+- O SimulIDE já foi observado com firmware carregado, mas a versão de circuito
+  salva mais recentemente ainda precisa ser reaberta e validada manualmente.
 - O HEX Proteus atual inicia no modo SENSOR para ler os potenciômetros; a
   sequência DEMO é opcional. A execução interativa desta versão ainda não foi
   confirmada. O teste anterior de 53,9 segundos foi feito com outro firmware.
@@ -35,9 +35,12 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   passou nos builds AVR/gateway, análise e testes Flutter e build Windows.
   O pacote Windows foi publicado como artefato por 30 dias. O CI não executa
   os simuladores Proteus ou SimulIDE.
-- O projeto Proteus ainda não instancia COMPIM. O computador de validação
-  mostra somente COM1, sem par serial virtual; portanto, a ligação Proteus →
-  gateway → app ainda não foi comprovada.
+- O projeto Proteus atualizado contém um COMPIM conectado ao UART do ATmega328P
+  (PD1/TXD → RXD do COMPIM; TXD do COMPIM → PD0/RXD), configurado em COM5 a
+  9600 baud. O Windows enumera COM5 e COM6, mas o pareamento entre elas e a
+  comunicação ponta a ponta Proteus → gateway → app ainda não foi confirmada.
+  Um publish de diagnóstico alcançou o broker local em `127.0.0.1:1883`, mas
+  isso não comprova o percurso serial ou a leitura no app.
 
 Veja [o registro detalhado de validação](docs/status-validacao.md).
 Veja também a [arquitetura e a função de cada pasta](docs/arquitetura.md).
@@ -53,8 +56,8 @@ Veja também a [arquitetura e a função de cada pasta](docs/arquitetura.md).
 - `app/vortex_guard_app/` — código-fonte do app Flutter; credenciais Firebase
   e Google Services não são incluídas.
 - `docs/index.html` — site estático em português, pronto para GitHub Pages.
-- `docs/visao-vida-real.md` e `docs/visao-vida-real.pdf` — contexto real,
-  tecnologias existentes e limites do protótipo.
+- `docs/visao-vida-real.md` — contexto real, tecnologias existentes e limites
+  do protótipo.
 - `docs/arquitetura.md` — função das pastas, dos firmwares e da comunicação.
 
 ## Compilar os firmwares
@@ -79,9 +82,14 @@ após alterar o código, compile novamente.
 
 ## Abrir os simuladores
 
+O GitHub armazena e apresenta os arquivos; ele não executa Proteus ou
+SimulIDE. Baixe o repositório por **Code → Download ZIP** (ou use `git clone`),
+extraia a pasta inteira e mantenha a estrutura de diretórios para que os HEXs
+sejam encontrados.
+
 1. Abra `VortexGuard_RXD_4LED_FINAL.sim1` no SimulIDE.
 2. Abra `VortexGuard_RXD_4LED.pdsprj` no Proteus.
-3. Ambos os projetos usam caminhos relativos para os HEXs dentro de
+3. Os dois arquivos carregam os HEXs por caminhos relativos dentro de
    `firmware/atmega328p/`.
 
 Instruções detalhadas:

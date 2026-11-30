@@ -5,6 +5,13 @@ O repositório remoto deste projeto é
 privado. O diretório local é uma cópia independente; o push deve ser feito a
 partir da raiz `VortexGuard-GitHub`.
 
+O GitHub não abre os arquivos `.pdsprj` e `.sim1` dentro dos simuladores ao
+clicar neles na página. Baixe o ZIP pelo botão **Code → Download ZIP** ou use
+`git clone`, extraia o projeto e abra os arquivos com Proteus ou SimulIDE no
+computador. Preserve a árvore de pastas para que os caminhos relativos dos
+firmwares HEX continuem válidos. Como o repositório é privado, o leitor também
+precisa ter permissão de acesso.
+
 ## Enviar alterações
 
 1. Confira as mudanças e os arquivos que serão enviados:

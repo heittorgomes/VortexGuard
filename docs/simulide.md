@@ -1,7 +1,10 @@
 # SimulIDE
 
-O arquivo do circuito é `VortexGuard_RXD_4LED_FINAL.sim1`. Ele carrega o HEX
-`firmware\atmega328p\VortexGuard_SimulIDE.hex` por caminho relativo.
+O arquivo salvo mais recentemente do circuito é
+`VortexGuard_RXD_4LED_FINAL.sim1`. Ele carrega o HEX
+`firmware\atmega328p\VortexGuard_SimulIDE.hex` por caminho relativo. O arquivo
+preserva o arranjo atual do circuito, o E-STOP didático e as posições de
+potenciômetros salvas no projeto.
 
 ## Executar
 
@@ -20,10 +23,10 @@ O E-STOP existe apenas no perfil SimulIDE; o perfil Proteus não o contém.
 
 ## Estado da validação
 
-A simulação foi observada em execução e o log do SimulIDE registrou o
-carregamento bem-sucedido do firmware. Ainda não foi confirmada a resposta de
-cada LED, potenciômetro ou o comportamento completo do botão em uma rodada
-interativa reproduzível. Não apresente esses pontos como aprovados até
-concluir os testes.
+A versão anterior foi observada em execução e o log do SimulIDE registrou o
+carregamento do firmware. A versão salva mais recentemente ainda precisa ser
+reaberta. Não há evidência atual de que cada potenciômetro altere o valor
+mostrado no LCD nem de que todos os LEDs e o E-STOP respondam como previsto;
+grave esses resultados somente depois de repetir o teste no arquivo atual.
 
 Para recompilar após mudanças, consulte [build.md](build.md).

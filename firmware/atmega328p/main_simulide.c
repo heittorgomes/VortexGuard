@@ -24,7 +24,7 @@
 
 #define WIND_CHANNEL 0
 #define PRESSURE_CHANNEL 1
-#define SERIAL_LINE_SIZE 80
+#define SERIAL_LINE_SIZE 192
 #define STARTUP_LED_TEST_MS 60
 #define LOOP_PERIOD_MS 250
 
@@ -36,6 +36,7 @@ static volatile uint8_t siren_pattern;
 static volatile uint16_t siren_elapsed_ms;
 static volatile uint8_t serial_line_ready;
 static volatile uint8_t serial_line_length;
+static volatile uint8_t serial_line_discarding;
 static volatile char serial_line[SERIAL_LINE_SIZE];
 
 typedef enum {
@@ -155,11 +156,23 @@ ISR(USART_RX_vect) {
     if (serial_line_ready) {
         return;
     }
-    if (value == '\n' || serial_line_length >= SERIAL_LINE_SIZE - 1) {
+    if (serial_line_discarding) {
+        if (value == '\n') {
+            serial_line_length = 0;
+            serial_line_discarding = 0;
+        }
+        return;
+    }
+    if (value == '\n') {
         serial_line[serial_line_length] = '\0';
         serial_line_ready = 1;
     } else if (value != '\r') {
-        serial_line[serial_line_length++] = value;
+        if (serial_line_length < SERIAL_LINE_SIZE - 1) {
+            serial_line[serial_line_length++] = value;
+        } else {
+            serial_line_length = 0;
+            serial_line_discarding = 1;
+        }
     }
 }
 

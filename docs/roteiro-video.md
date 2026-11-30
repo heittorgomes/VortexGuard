@@ -29,9 +29,10 @@ na gravação.
 ## 3. SimulIDE — modo manual
 
 > Este é o circuito do SimulIDE, preparado para alterar manualmente as
-> entradas pelos potenciômetros. Ainda preciso concluir o teste interativo de
-> cada entrada e do E-STOP. Na gravação, vou mostrar somente o que conseguir
-> reproduzir.
+> entradas pelos potenciômetros. O arquivo foi atualizado com o firmware em
+> caminho relativo; ainda preciso reabrir esta versão e confirmar a resposta
+> de cada entrada, do LCD, dos LEDs e do E-STOP. Na gravação, vou mostrar
+> somente o que conseguir reproduzir.
 >
 > O firmware atual mantém o E-STOP travado até reiniciar o microcontrolador.
 > Ainda preciso demonstrar esse comportamento no simulador antes de afirmar
@@ -41,20 +42,22 @@ na gravação.
 comportamento tiver sido conferido naquele momento. Se não tiver sido possível
 validar a resposta, diga: “Esta interação ainda está em validação.”
 
-## 4. Proteus — leitura automática e integração planejada
+## 4. Proteus — leitura automática e integração serial
 
 > Este é o projeto do Proteus, que inicia lendo os potenciômetros. A sequência
 > DEMO é opcional. O circuito reúne LCD, dois potenciômetros, quatro LEDs com
 > resistores e buzzer. O firmware foi alinhado para não incluir E-STOP.
 >
-> O esquema não tem botão E-STOP nem Virtual Terminal. Ainda falta configurar
-> COMPIM e um par de portas COM para fazer o percurso serial até o gateway
-> MQTT e o app. Por isso, não vou afirmar que a comunicação ao vivo Proteus →
-> app está validada.
+> O esquema não tem botão E-STOP nem Virtual Terminal. Ele tem um COMPIM
+> ligado cruzado ao UART do ATmega328P, em COM5 a 9600 baud. O Windows também
+> enumera COM6, que o gateway usa por padrão, mas ainda falta confirmar o par
+> virtual, iniciar o broker e demonstrar a telemetria chegando ao app. Por
+> isso, a comunicação ao vivo Proteus → app ainda não está validada.
 
 **Na gravação:** mostre a tela real e varie os potenciômetros. Se as leituras
 ou os quatro LEDs não responderem, registre que o teste ainda está pendente;
-não simule um resultado.
+não simule um resultado. Apresente a captura do COMPIM como configuração do
+esquema, não como prova da integração serial.
 
 ## 5. Brasil, mundo e encerramento
 
@@ -75,3 +78,8 @@ não simule um resultado.
 - WMO — <https://wmo.int/all-activities/build-resilience/early-warnings-all>
 - Contexto de mercado e limites — [visao-vida-real.md](visao-vida-real.md)
 - Situação dos testes — [status-validacao.md](status-validacao.md)
+
+## Link do vídeo
+
+Ainda não gravado. Depois de gravar, publique o vídeo com acesso permitido ao
+professor e substitua esta indicação pelo link de visualização.

@@ -51,10 +51,12 @@ parte dessa cadeia.
 | Análise de risco | O app calcula indicadores experimentais com dados meteorológicos disponíveis. | Não há previsão ou detecção validada de tornado, nem integração de radar Doppler ou confirmação operacional de fenômenos severos. |
 | Segurança e disponibilidade | O E-STOP didático existe somente no perfil SimulIDE. | Não substitui circuito de segurança industrial. Redundância, operação contínua, segurança de comunicação e recuperação de falhas não foram validadas. |
 
-O esquema Proteus deve permanecer sem botão E-STOP e sem Virtual Terminal.
-Esse perfil tem quatro LEDs, mas o seu funcionamento individual precisa ser
-demonstrado com o HEX correto. A comunicação ao vivo Proteus → gateway → app
-também não foi comprovada: faltam COMPIM e par de portas seriais virtuais.
+O esquema Proteus permanece sem botão E-STOP e sem Virtual Terminal, e contém
+quatro LEDs, LCD, dois potenciômetros, buzzer e COMPIM. O COMPIM está ligado
+cruzado ao UART do ATmega328P e configurado em COM5/9600. O Windows enumera
+COM5 e COM6, mas ainda não foi confirmado que sejam um par virtual. A
+simulação Proteus com o firmware correto e a comunicação ao vivo até o app
+continuam sem validação reproduzível.
 
 ## Brasil e contexto global
 
