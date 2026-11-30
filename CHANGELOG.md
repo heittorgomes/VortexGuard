@@ -1,0 +1,38 @@
+# Histórico de versões
+
+Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [1.1] — 30/11/2026
+
+### Adicionado
+- Modo **SIMULAÇÃO** do app comanda o projeto Proteus: o cenário calmo ou de
+  tempestade é enviado ao ATmega a cada segundo, sem depender da API real
+  (#7).
+- Documento [docs/deteccao-tornado.md](docs/deteccao-tornado.md): o que existe
+  na vida real, o que ainda não existe e a proposta de rede de campo (#14).
+- Modelos de Issue e Pull Request, guia de contribuição e este histórico.
+
+## [1.0] — 30/11/2026
+
+### Adicionado
+- Cartão **SIMULADOR → PROTEUS** no app (controles de vento e pressão) e
+  tópicos MQTT ``vortexguard/command/data`` e ``vortexguard/command/sensor``.
+- Firmware Proteus mostra ``A`` (dados do app) ou ``D`` (demonstração) na
+  última coluna do LCD.
+- Gateway em C com broker em nuvem (``broker.hivemq.com``) por padrão,
+  histórico em CSV, status ONLINE/OFFLINE e validação das faixas recebidas.
+- Release com o app para Windows.
+
+### Corrigido
+- Clock do ATmega no Proteus (cristal externo 16 MHz) (#1).
+- Ligação UART ↔ COMPIM (#2).
+- Conexão MQTT do app com o broker em nuvem (#3).
+- Potenciômetros em curto e RV1 sem GND (#4).
+- LED azul ligado ao RS do LCD (#5).
+- Falsos erros de include no VS Code (#6).
+
+## [0.9] — 29/11/2026
+
+### Adicionado
+- Projetos Proteus e SimulIDE, firmwares AVR em C, gateway serial/MQTT e app
+  Flutter iniciais; integração SerialLoom COM5 ⇄ COM6.

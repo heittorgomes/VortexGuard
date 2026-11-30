@@ -84,6 +84,19 @@ interface que consulta fontes meteorológicas públicas e pode receber
 telemetria MQTT. Essa combinação não demonstra novidade comercial,
 superioridade, previsão de fenômenos ou prontidão para implantação.
 
+## O que ainda não existe
+
+- Um jeito barato e confiável de **confirmar um tornado só com sensores de solo**
+  em um único ponto: queda de pressão e giro do vento também acontecem em
+  frentes de rajada.
+- Previsão do **local exato** onde um tornado vai se formar.
+- No VortexGuard: sensores físicos, rádio no microcontrolador, rede de
+  estações, comunicação segura e validação com dados reais.
+
+A proposta de como uma rede VortexGuard de campo poderia **indicar rotação**,
+sempre com confirmação por radar e avisos oficiais, está em
+[deteccao-tornado.md](deteccao-tornado.md).
+
 ## Caminho necessário para uma aplicação de campo
 
 Uma evolução responsável exigiria, no mínimo:
