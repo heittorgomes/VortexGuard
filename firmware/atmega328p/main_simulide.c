@@ -22,8 +22,8 @@
 #define LCD_RS PB0
 #define LCD_E PB1
 
-#define WIND_CHANNEL 0
-#define PRESSURE_CHANNEL 1
+#define WIND_CHANNEL 0       /* PC0/ADC0, pino 23: vento */
+#define PRESSURE_CHANNEL 1   /* PC1/ADC1, pino 24: pressão */
 #define SERIAL_LINE_SIZE 192
 #define STARTUP_LED_TEST_MS 60
 #define LOOP_PERIOD_MS 250
@@ -581,6 +581,7 @@ int main(void) {
 
             if (result == SERIAL_DATA) {
                 remote_data = 1;
+                sensor_fault_samples = 0;
                 remote_timeout_ticks = 0;
                 uart_puts("ACK,DATA\r\n");
             } else if (result == SERIAL_COMMAND) {
@@ -634,7 +635,7 @@ int main(void) {
                 wind_raw <= 2 || wind_raw >= 1021;
             const uint8_t pressure_at_limit =
                 pressure_raw <= 2 || pressure_raw >= 1021;
-            if (wind_at_limit && pressure_at_limit) {
+            if (wind_at_limit || pressure_at_limit) {
                 if (sensor_fault_samples < 3) {
                     ++sensor_fault_samples;
                 }
@@ -693,3 +694,4 @@ int main(void) {
         _delay_ms(LOOP_PERIOD_MS);
     }
 }
+
