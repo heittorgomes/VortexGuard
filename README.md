@@ -22,11 +22,13 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 - Os dois firmwares AVR foram compilados com `-Wall -Wextra -Werror`.
 - O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto; o build Linux
   também passou no GitHub Actions.
-- O SimulIDE já foi observado com firmware carregado, mas a versão de circuito
-  salva mais recentemente ainda precisa ser reaberta e validada manualmente.
-- O HEX Proteus atual inicia no modo SENSOR para ler os potenciômetros; a
-  sequência DEMO é opcional. A execução interativa desta versão ainda não foi
-  confirmada. O teste anterior de 53,9 segundos foi feito com outro firmware.
+- Em 30/11/2026, o SimulIDE foi reaberto e iniciado com o HEX atual. Com RV1 e
+  RV2 em 550 Ω, o LCD mostrou 67 km/h e 989 hPa (`NORMAL`); variar RV2 para
+  1000 Ω levou a leitura a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo
+  no ponto normal. Isso valida a simulação manual, não a integração MQTT.
+- Os dois firmwares C e HEXs deste repositório foram sincronizados com a cópia
+  compilada em 30/11/2026. O Proteus local ainda não foi validado em execução:
+  a instalação apresentou exceção de acesso em `MSVCR120.DLL` ao abrir o projeto.
 - O esquemático Proteus foi aberto e o desenho foi visualizado com Zoom to View
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.
@@ -35,12 +37,11 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   passou nos builds AVR/gateway, análise e testes Flutter e build Windows.
   O pacote Windows foi publicado como artefato por 30 dias. O CI não executa
   os simuladores Proteus ou SimulIDE.
-- O projeto Proteus atualizado contém um COMPIM conectado ao UART do ATmega328P
-  (PD1/TXD → RXD do COMPIM; TXD do COMPIM → PD0/RXD), configurado em COM5 a
-  9600 baud. O Windows enumera COM5 e COM6, mas o pareamento entre elas e a
-  comunicação ponta a ponta Proteus → gateway → app ainda não foi confirmada.
-  Um publish de diagnóstico alcançou o broker local em `127.0.0.1:1883`, mas
-  isso não comprova o percurso serial ou a leitura no app.
+- O projeto Proteus contém COMPIM ligado em cruz ao UART do ATmega328P e
+  configurado em COM5/9600. O par virtual COM5–COM6 é gerenciado pelo SerialLoom.
+  Quadros de diagnóstico foram publicados no broker local, mas não vieram do
+  ATmega em execução no Proteus; a rota real Proteus → gateway → app permanece
+  sem validação.
 
 Veja [o registro detalhado de validação](docs/status-validacao.md).
 Veja também a [arquitetura e a função de cada pasta](docs/arquitetura.md).
@@ -111,7 +112,7 @@ somente o executável. O binário não é versionado no Git.
 ## Site e apresentação
 
 O repositório remoto é [heittorgomes/VortexGuard](https://github.com/heittorgomes/VortexGuard)
-(privado). O site pode ser publicado pelo GitHub Pages selecionando a pasta
+(público). O site pode ser publicado pelo GitHub Pages selecionando a pasta
 `/docs` como origem. Consulte [as instruções do Pages](docs/github.md).
 
 ## Brasil e contexto global
