@@ -1,6 +1,11 @@
 # VortexGuard
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
+[![Issues](https://img.shields.io/github/issues/heittorgomes/VortexGuard)](https://github.com/heittorgomes/VortexGuard/issues)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
+![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
 Sistema embarcado didático em C (trabalho final de Programação Procedimental):
 um ATmega328P lê vento e pressão (potenciômetros), classifica o risco de
@@ -41,6 +46,23 @@ ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
 > **Limites:** protótipo didático em simulação; não é sistema meteorológico
 > certificado nem substitui alertas oficiais (INMET, Defesa Civil). O broker
 > `broker.hivemq.com` é público e sem autenticação.
+
+## Vida real e detecção de tornado
+
+- [O que existe na vida real e o que ainda não existe](docs/visao-vida-real.md)
+- [Como o VortexGuard poderia detectar a formação de um tornado em campo aberto](docs/deteccao-tornado.md)
+  (proposta: rede de 3+ estações com barômetro, anemômetro e biruta, confirmada
+  por radar e avisos oficiais).
+
+## Organização do projeto no GitHub
+
+| Onde | O que tem |
+|---|---|
+| [Issues](https://github.com/heittorgomes/VortexGuard/issues?q=is%3Aissue) | Bugs encontrados e corrigidos (fechados) e o roadmap: sensores reais, ESP32, MQTT seguro, rede de detecção, integração INMET/Cemaden |
+| [Pull Requests](https://github.com/heittorgomes/VortexGuard/pulls?q=is%3Apr) | Mudanças revisadas antes de entrar em `main` |
+| [Actions](https://github.com/heittorgomes/VortexGuard/actions) | A cada envio: compila os firmwares AVR e o gateway com `-Werror`, roda `flutter analyze`/`flutter test` e gera o app Windows |
+| [Releases](https://github.com/heittorgomes/VortexGuard/releases) | App VortexGuard para Windows pronto para baixar |
+| [CHANGELOG](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md) | Histórico de versões e fluxo de trabalho |
 
 ## Situação da validação (30/11/2026)
 
