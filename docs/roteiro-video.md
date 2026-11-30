@@ -1,83 +1,97 @@
 # Roteiro para vídeo — apresentação do VortexGuard
 
-**Duração sugerida:** 3 a 4 minutos
-**Personalize:** substitua `[seu nome]` e ajuste as falas ao que estiver visível
-na gravação.
+**Duração sugerida:** 4 a 5 minutos.
+**Personalize:** substitua `[nomes]` e ajuste as falas ao que estiver na tela.
+Não é preciso aparecer no vídeo; gravação de tela com narração é suficiente.
 
-## 1. Abertura
+## Antes de gravar (deixe tudo aberto)
 
-> Olá, meu nome é [seu nome]. Neste vídeo vou apresentar o VortexGuard, um
-> protótipo acadêmico que demonstra a leitura de vento e pressão atmosférica
-> usando um microcontrolador ATmega328P.
->
-> O objetivo é mostrar como entradas simuladas podem ser lidas e convertidas
-> em indicações visuais e sonoras. Este projeto não é um equipamento
-> meteorológico certificado e não substitui os avisos oficiais.
+1. **SerialLoom** aberto, com a ponte `VortexGuard` (COM5 ⇄ COM6) em execução.
+2. **Gateway** no terminal (ou tarefa do VS Code “Gateway: COM6 -> MQTT nuvem”):
 
-## 2. Componentes e funcionamento
+   ```powershell
+   firmware\pc_gateway\vortexguard-gateway.exe COM6 broker.hivemq.com 1883
+   ```
 
-> Nos circuitos, os potenciômetros representam os sensores. O firmware está
-> programado para ler o vento pelo canal ADC0, em uma escala de zero a 150
-> quilômetros por hora, e a pressão pelo canal ADC1, na escala de 900 a 1100
-> hectopascais.
->
-> O ATmega328P deve apresentar as leituras no LCD e acionar LEDs e buzzer de
-> acordo com regras experimentais do código. Essas regras incluem estados como
-> normal, atenção, perigo e outros estados de demonstração; não são critérios
-> oficiais de previsão do tempo.
+3. **Proteus** com `VortexGuard_RXD_4LED.pdsprj` aberto (ainda sem Play).
+4. **App VortexGuard** compilado com
+   `--dart-define=VG_MQTT_HOST=broker.hivemq.com`.
+5. Opcional: um terminal com
+   `mosquitto_sub -h broker.hivemq.com -t "vortexguard/#" -v` para mostrar os
+   dados na nuvem.
 
-## 3. SimulIDE — modo manual
+## 1. Abertura (≈30 s)
 
-> Este é o circuito do SimulIDE, preparado para alterar manualmente as
-> entradas pelos potenciômetros. O arquivo foi atualizado com o firmware em
-> caminho relativo; ainda preciso reabrir esta versão e confirmar a resposta
-> de cada entrada, do LCD, dos LEDs e do E-STOP. Na gravação, vou mostrar
-> somente o que conseguir reproduzir.
->
-> O firmware atual mantém o E-STOP travado até reiniciar o microcontrolador.
-> Ainda preciso demonstrar esse comportamento no simulador antes de afirmar
-> que foi validado.
+> Olá, somos [nomes]. Este é o VortexGuard, trabalho final de Programação
+> Procedimental: um sistema embarcado em C para o ATmega328P que lê vento e
+> pressão, classifica o risco de tempestade e se comunica com o PC, com a
+> nuvem e com um aplicativo. É um protótipo didático em simulação, não um
+> equipamento meteorológico certificado.
 
-**Na gravação:** mova os potenciômetros e pressione o E-STOP somente se o
-comportamento tiver sido conferido naquele momento. Se não tiver sido possível
-validar a resposta, diga: “Esta interação ainda está em validação.”
+## 2. Código em C (≈40 s)
 
-## 4. Proteus — leitura automática e integração serial
+Mostre `firmware/atmega328p/main_proteus.c` no VS Code.
 
-> Este é o projeto do Proteus, que inicia lendo os potenciômetros. A sequência
-> DEMO é opcional. O circuito reúne LCD, dois potenciômetros, quatro LEDs com
-> resistores e buzzer. O firmware foi alinhado para não incluir E-STOP.
->
-> O esquema não tem botão E-STOP nem Virtual Terminal. Ele tem um COMPIM
-> ligado ao UART do ATmega328P (PD1/TXD → TXD, RXD → PD0/RXD), em COM5 a 9600 baud. O Windows também
-> O SerialLoom liga COM5 a COM6, onde o gateway lê os quadros e os publica no
-> broker em nuvem. Mostre o app recebendo os valores e use o botão Buzzer OFF
-> para desligar o buzzer do circuito.
+> O firmware lê os potenciômetros pelo ADC, converte para km/h e hPa,
+> classifica o risco em Normal, Atenção, Previsão, Tornado, Perigo ou Falha
+> de sensor e aciona LCD, quatro LEDs e buzzer. A cada 250 ms envia um quadro
+> de texto pela UART a 9600 baud e aceita comandos como `CMD,BUZZER,OFF`.
 
-**Na gravação:** mostre a tela real e varie os potenciômetros. Se algo não
-responder, diga isso no vídeo; não simule um resultado.
+## 3. Proteus e comunicação serial com o PC (≈1 min)
 
-## 5. Brasil, mundo e encerramento
+Clique em Play no Proteus e gire RV1 e RV2.
 
-> No Brasil, os avisos meteorológicos oficiais podem ser consultados no portal
-> do INMET. No cenário global, a Organização Meteorológica Mundial promove a
-> iniciativa Early Warnings for All para ampliar a cobertura de alertas
-> antecipados.
->
-> O VortexGuard é apenas uma demonstração didática com entradas simuladas.
-> Para evoluí-lo, ainda seria necessário validar o circuito e os requisitos do
-> trabalho, integrar sensores reais, calibrar os dados e testar qualquer
-> comunicação de ponta a ponta. Obrigado por assistir.
+> No Proteus, o LCD mostra vento e pressão e os LEDs mudam conforme o risco.
+> A UART do ATmega está ligada ao COMPIM, que usa a porta COM5. O SerialLoom
+> liga a COM5 à COM6, onde o gateway em C, rodando no PC, recebe os quadros —
+> aqui no terminal do gateway aparecem as linhas `VG,vento=...,fonte=ADC`.
+
+## 4. Nuvem MQTT e aplicativo (≈1 min)
+
+Mostre o terminal do `mosquitto_sub` (opcional) e o app.
+
+> O gateway publica cada leitura no broker MQTT em nuvem `broker.hivemq.com`
+> e guarda o histórico em um arquivo CSV. O aplicativo VortexGuard se conecta
+> a esse broker pela Internet e mostra os dados do circuito: veja a fonte
+> “VortexGuard RXD”, o escudo e a janela de reação mudando quando eu giro os
+> potenciômetros no Proteus.
+
+## 5. Acionamento remoto (≈40 s)
+
+No app, clique em **Buzzer OFF** e depois em **Buzzer ON**.
+
+> Agora o caminho inverso: o botão do app publica um comando na nuvem, o
+> gateway recebe e envia `CMD,BUZZER,OFF` pela serial, e o ATmega desliga o
+> buzzer — a telemetria passa a mostrar `buzzer=0`. É o acesso remoto a um
+> dispositivo do circuito por Wi‑Fi/Internet.
+
+## 6. SimulIDE (≈30 s, opcional)
+
+Abra `VortexGuard_RXD_4LED_FINAL.sim1`, clique em Power, gire RV1 e pressione
+o E-STOP.
+
+> No SimulIDE testamos os mesmos níveis de risco — Normal, Atenção e Perigo —
+> e o botão de emergência, que trava o sistema até reiniciar.
+
+## 7. Encerramento (≈20 s)
+
+> Todo o código, os circuitos e a documentação estão no GitHub,
+> github.com/heittorgomes/VortexGuard. Como evolução, o protótipo precisaria
+> de sensores reais calibrados, um microcontrolador com Wi‑Fi próprio, como o
+> ESP32, e um broker com autenticação. Obrigado.
+
+**Na gravação:** mostre a tela real. Se algo não responder, diga isso no
+vídeo; não simule um resultado.
 
 ## Fontes para citar na tela
 
 - INMET — <https://avisos.inmet.gov.br/>
 - Cemaden — <https://www.gov.br/cemaden/pt-br>
 - WMO — <https://wmo.int/all-activities/build-resilience/early-warnings-all>
-- Contexto de mercado e limites — [visao-vida-real.md](visao-vida-real.md)
+- Requisitos atendidos — [requisitos.md](requisitos.md)
 - Situação dos testes — [status-validacao.md](status-validacao.md)
 
 ## Link do vídeo
 
 Ainda não gravado. Depois de gravar, publique o vídeo com acesso permitido ao
-professor e substitua esta indicação pelo link de visualização.
+professor e coloque o link aqui e na seção 4.3 do relatório.

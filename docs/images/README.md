@@ -1,10 +1,14 @@
 # Evidências visuais
 
-`proteus-compim-configuracao-2026-11-29.png` é uma captura do esquemático
-Proteus com o COMPIM e o UART do ATmega328P. A janela não mostra uma rodada de
-simulação, então a captura comprova a configuração visual dos fios e dos
-componentes, não leituras funcionando.
+Capturas feitas em 30/11/2026 com os simuladores e o app em execução.
 
-Ainda faltam capturas recentes do SimulIDE e do Proteus em execução com os
-valores de vento e pressão variando. Elas devem ser adicionadas somente depois
-de uma execução real reproduzível.
+| Arquivo | O que mostra |
+|---|---|
+| `proteus-executando-com5-2026-11-30.png` | Proteus em execução com o HEX atual: LCD `VENTO 112 km/h` / `P:1050 PERIGO`, LED vermelho e COMPIM P1 em COM5 |
+| `app-telemetria-proteus-2026-11-30.png` | App VortexGuard recebendo a telemetria do Proteus pelo broker em nuvem (“VortexGuard RXD conectado”, escudo ABRIGAR) e botões de comando remoto |
+| `simulide-normal-67kmh-2026-11-30.png` | SimulIDE em NORMAL (67 km/h, 989 hPa), LED verde |
+| `simulide-atencao-100kmh-2026-11-30.png` | SimulIDE em ATENÇÃO (100 km/h), LED amarelo |
+| `simulide-perigo-125kmh-2026-11-30.png` | SimulIDE em PERIGO (125 km/h), LED vermelho |
+| `simulide-estop-2026-11-30.png` | SimulIDE com o E-STOP pressionado (`SISTEMA PARADO`), LEDs vermelho e azul |
+| `SimulIDE_67kmh_989_normal_2026-11-30.jpg`, `SimulIDE_22kmh_989_normal_2026-11-30.jpg` | Primeiras leituras manuais no SimulIDE |
+| `captura-mqtt-two-values.png` | Teste isolado do gateway com quadros de diagnóstico (`fonte=DIAG_COM`) |
