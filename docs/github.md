@@ -33,9 +33,11 @@ Não adicione `google-services.json`, credenciais, builds ou configurações
 Firebase privadas. Verifique o `.gitignore` e o resultado de `git status`
 antes de cada push.
 
-## Publicar o site com GitHub Pages
+## Site do projeto no GitHub Pages
 
-Depois que o código estiver enviado:
+O site está publicado em [heittorgomes.github.io/VortexGuard](https://heittorgomes.github.io/VortexGuard/), a partir da branch `main` e da pasta `/docs`. Ele apresenta a arquitetura, o vídeo narrado, uma demonstração web da lógica e links para os projetos e suas evidências.
+
+Para conferir ou restaurar a origem da publicação:
 
 1. Abra **Settings > Pages** no GitHub.
 2. Em **Build and deployment**, selecione **Deploy from a branch**.
@@ -43,5 +45,4 @@ Depois que o código estiver enviado:
 4. Aguarde a publicação indicada pelo GitHub e use o endereço mostrado na
    página de configurações.
 
-O site é estático e não requer dependências ou build. Confira as opções de
-visibilidade do Pages antes de habilitá-lo.
+O site é estático e não requer dependências ou build. O vídeo e as imagens são arquivos versionados no repositório. A demonstração web gera valores fictícios no navegador e não envia comandos ao app, ao Proteus ou ao SimulIDE.
