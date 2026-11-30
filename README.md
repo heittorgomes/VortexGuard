@@ -36,7 +36,7 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   (`fonte=ADC`) passou por COMPIM (COM5) → SerialLoom → gateway (COM6) →
   `broker.hivemq.com` → app, e o botão “Buzzer OFF” do app desligou o buzzer
   do ATmega no Proteus. Correções feitas: clock (CKSEL cristal externo,
-  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM, ligação dos potenciômetros e conexão MQTT do app.
+  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM, ligação dos potenciômetros, LED azul (PD2) e conexão MQTT do app. Em PREVISÃO o LED azul acende e o app indica o escudo ANTECIPAR.
   Detalhes e capturas em [status-validacao.md](docs/status-validacao.md).
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
   passaram localmente. A [execução #4 do GitHub Actions](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)

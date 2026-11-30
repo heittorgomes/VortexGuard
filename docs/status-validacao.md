@@ -70,7 +70,8 @@ avisos públicos ou previsão meteorológica.
 1. Clock do ATmega: `CKSEL` estava em “Int. RC Osc. 8MHz” e `CLKDIV8` programado, o que ignorava a propriedade de 16 MHz; o firmware (compilado para 16 MHz) rodava lento e a UART saía a 4800 baud (bytes `E0 86 F8...` na COM6). Agora `CKSEL = (1111) Ext. Crystal 8.0- MHz`, `CLKDIV8 = Unprogrammed`, `Clock Frequency = 16MHz`.
 2. UART ↔ COMPIM religada conforme a amostra oficial (ligação direta TXD→TXD, RXD→RXD).
 3. Potenciômetros: PC0 (ADC0) e PC1 (ADC1) estavam em curto por um trecho de fio entre os pinos 23 e 24, e as duas extremidades de RV1 estavam no VCC; os dois canais liam sempre o mesmo valor (~75% da escala, 112 km/h e 1050 hPa). O trecho foi removido e a extremidade inferior de RV1 foi ligada ao GND.
-4. App: o cliente MQTT enviava CONNECT com QoS de “will” sem tópico; o broker em nuvem descartava a conexão. Corrigido em `hardware_telemetry_service.dart` (MQTT 3.1.1, sem will).
+4. LED azul: R4/D4 estava ligado à rede de PB0 (RS do LCD) em vez de PD2, e um fio sobre os pinos unia PD1/TXD e PD2. O fio foi removido e as ligações refeitas com terminais nomeados: `TX_ATMEGA` (pino 31 → COMPIM TXD) e `LED_AZUL` (pino 32 → R4/D4). Verificado em 30/11/2026 15:21: 81 km/h e 956 hPa → `PREV.60`, LED azul aceso, app em ANTECIPAR.
+5. App: o cliente MQTT enviava CONNECT com QoS de “will” sem tópico; o broker em nuvem descartava a conexão. Corrigido em `hardware_telemetry_service.dart` (MQTT 3.1.1, sem will).
 
 ![Proteus em execução com COM5](images/proteus-executando-com5-2026-11-30.png)
 

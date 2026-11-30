@@ -37,6 +37,16 @@ Com CKSEL em “Int. RC Osc. 8MHz” ou CLKDIV8 programado, o Proteus ignora os
 Os pinos 23 e 24 não podem estar ligados entre si. Com os dois potenciômetros
 a 50%, o LCD deve mostrar cerca de 75 km/h e 1000 hPa.
 
+## LED azul e terminais
+
+Para evitar fios sobrepostos aos pinos do ATmega, duas ligações usam terminais
+com o mesmo nome (o Proteus liga automaticamente terminais de mesmo nome):
+
+| Terminal | Liga | Função |
+|---|---|---|
+| `TX_ATMEGA` | PD1/TXD (pino 31) ↔ TXD do COMPIM (pino 3) | Telemetria para o PC |
+| `LED_AZUL` | PD2 (pino 32) ↔ R4 → D4 (LED azul) | Estados Previsão e Tornado |
+
 ## Ligação serial (COMPIM P1)
 
 O COMPIM segue a convenção da amostra oficial da Labcenter
@@ -46,7 +56,7 @@ que vem do PC. Por isso a ligação é direta:
 
 | Extremidade | Sinal ligado | Pino |
 |---|---|---:|
-| ATmega328P U1 | PD1/TXD → TXD do COMPIM P1 | 31 → 3 |
+| ATmega328P U1 | PD1/TXD → TXD do COMPIM P1 (terminal `TX_ATMEGA`) | 31 → 3 |
 | COMPIM P1 | RXD → PD0/RXD do ATmega328P U1 | 2 → 30 |
 
 COMPIM: porta física COM5, 9600 baud, 8 bits, sem paridade, 1 bit de parada;
