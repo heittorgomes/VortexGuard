@@ -1,0 +1,2 @@
+VG,vento=35,pressao=1012,queda=0,alerta=NORMAL,confianca=99,rota=0,escudo=0,janela_s=10,buzzer=0,fonte=DIAG_COM
+VG,vento=72,pressao=996,queda=16,alerta=ATENCAO,confianca=91,rota=1,escudo=0,janela_s=8,buzzer=0,fonte=DIAG_COM

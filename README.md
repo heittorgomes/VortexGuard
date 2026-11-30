@@ -30,7 +30,7 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   Isso valida a operação manual, não a integração MQTT.
 - Os dois firmwares C e HEXs deste repositório foram sincronizados com a cópia
   compilada em 30/11/2026. O Proteus local ainda não foi validado em execução:
-  a instalação apresentou exceção de acesso em `MSVCR120.DLL` ao abrir o projeto.
+  o Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`. É um problema da instalação, não do projeto.
 - O esquemático Proteus foi aberto e o desenho foi visualizado com Zoom to View
   Entire Sheet. Os quatro LEDs, LCD, dois potenciômetros e buzzer aparecem no
   circuito; o teste funcional com o HEX atual ainda precisa ser registrado.

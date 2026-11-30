@@ -31,9 +31,8 @@ Repositório: <https://github.com/heittorgomes/VortexGuard>
 6. Gravar uma captura de tela narrada, publicar com permissão de visualização
    para o professor e substituir o texto “ainda não gravado” pelo link. Não é
    necessário aparecer no vídeo; a captura de tela com narração é aceita.
-7. O repositório está privado. Conceder acesso ao professor ou tornar público
-   somente após decidir a forma de compartilhamento; conferir o link em uma
-   sessão sem login antes da entrega se ele for público.
+7. O repositório já está público. Antes da entrega, conferir o link em uma
+   sessão sem login.
 8. A atividade pede comunicação com PC, armazenamento em nuvem MQTT ou
    similar, acesso/acionamento de dispositivo e comunicação remota por
    Bluetooth ou Wi‑Fi. O protótipo atual usa broker local e entradas

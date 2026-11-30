@@ -47,5 +47,5 @@ O firmware faz um teste sequencial de cada LED ao iniciar, mas a resposta de
 cada LED e dos limiares precisa ser observada na simulação antes de declarar
 o circuito aprovado. A captura de 29/11 mostra o desenho completo; em uma
 tentativa posterior de reabertura, Proteus apresentou uma exceção interna em
-`ISI.DLL`. A captura confirma os componentes e as ligações visíveis, não o
+`ISIS.DLL`. A captura confirma os componentes e as ligações visíveis, não o
 funcionamento do firmware ou a conexão serial.

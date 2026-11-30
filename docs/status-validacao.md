@@ -19,7 +19,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | SimulIDE abre e inicia | Em 30/11/2026, o arquivo atual foi reaberto; o log mostrou `Firmware successfully loaded` e a tela ficou em `Running` |
 | Potenciômetros SimulIDE | RV1=550 Ω / RV2=550 Ω: 67 km/h / 989 hPa (`NORMAL`); RV1=847 Ω / RV2=550 Ω: 22 km/h / 989 hPa (`NORMAL`); RV2=1000 Ω: 900 hPa (`SENSOR`). Circuito restaurado e salvo em 550 Ω nos dois canais |
 | E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
-| Proteus abre com o projeto | A instalação apresentou exceção de acesso em `MSVCR120.DLL` na última tentativa; execução funcional atual não confirmada. Houve falha anterior em `ISI.DLL` |
+| Proteus abre com o projeto | O Proteus 8.13 encerra ao abrir com violação de acesso à memória (`0xc0000005`): o Windows registrou falhas em `ntdll.dll` e `ISIS.DLL`, e a última tentativa indicou `MSVCR120.DLL`; execução funcional não confirmada |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
 | LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Presença visual confirmada; teste funcional dos quatro LEDs, entradas e LCD ainda pendente |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
@@ -32,11 +32,15 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Sensores físicos | Não existem no circuito atual; os potenciômetros são entradas simuladas |
 | Integração com Cemaden | Não implementada |
 
-## Interpretação
-
 ## Reteste SimulIDE em 30/11/2026
 
-O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado com o HEX atualizado. O LCD mostrou 67 km/h / 989 hPa (`NORMAL`) com RV1=550 Ω e RV2=550 Ω. Ao ajustar RV2 para 1000 Ω, indicou 900 hPa (`SENSOR`); depois foi restaurado a 550 Ω e salvo. As capturas abaixo mostram as duas leituras em execução. Elas documentam o SimulIDE; não são evidência de execução do Proteus.\n\n![SimulIDE executando, 67 km/h e 989 hPa](images/SimulIDE_67kmh_989_normal_2026-11-30.jpg)\n\n![SimulIDE executando, 22 km/h e 989 hPa](images/SimulIDE_22kmh_989_normal_2026-11-30.jpg)
+O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado com o HEX atualizado. O LCD mostrou 67 km/h / 989 hPa (`NORMAL`) com RV1=550 Ω e RV2=550 Ω. Ao ajustar RV2 para 1000 Ω, indicou 900 hPa (`SENSOR`); depois foi restaurado a 550 Ω e salvo. As capturas abaixo mostram as duas leituras em execução. Elas documentam o SimulIDE; não são evidência de execução do Proteus.
+
+![SimulIDE executando, 67 km/h e 989 hPa](images/SimulIDE_67kmh_989_normal_2026-11-30.jpg)
+
+![SimulIDE executando, 22 km/h e 989 hPa](images/SimulIDE_22kmh_989_normal_2026-11-30.jpg)
+
+## Interpretação
 
 A compilação AVR passou com `-Wall -Wextra -Werror`. A execução do Proteus e a comunicação UART/MQTT a partir do ATmega permanecem sem validação; os quadros `DIAG_COM` são diagnóstico injetado, não telemetria real do circuito.
 

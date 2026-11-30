@@ -25,7 +25,7 @@ para AVR, gateway, Flutter e build Windows. O CI não executa os simuladores.
 
 O esquema Proteus contém quatro LEDs, LCD, dois potenciômetros, buzzer e COMPIM;
 a ligação cruzada do UART e a configuração COM5/9600 estão registradas no
-projeto. A instalação do Proteus apresentou exceção em `MSVCR120.DLL`, então a
+projeto. O Proteus 8.13 encerra ao abrir com violação de acesso (`0xc0000005`), então a
 execução do circuito e a cadeia Proteus → gateway → app não puderam ser
 confirmadas. O SerialLoom mantém o par virtual COM5–COM6, mas os quadros MQTT de
 diagnóstico não vieram do ATmega em execução no Proteus.
