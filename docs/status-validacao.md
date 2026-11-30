@@ -16,15 +16,15 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Broker MQTT local | Em 30/11/2026, um teste local de publicação e assinatura recebeu a mensagem de diagnóstico em `127.0.0.1:1883`; isso confirma o broker local, não o gateway ou a integração com o app |
 | Compatibilidade do formato de telemetria | Os nomes de campos publicados pelo gateway são aceitos pelo parser do app; é uma verificação do código, não um teste Proteus → app |
 | Consultas meteorológicas no app | O código consulta Open-Meteo/MET Norway e avisos ativos do INMET; o funcionamento externo dessas fontes não foi testado nesta rodada |
-| SimulIDE abre e inicia | Uma versão anterior mostrou a simulação em execução e o log registrou um HEX carregado. O arquivo mais recente ainda não foi reaberto; não afirmar que ele inicia corretamente até repetir a verificação |
-| Potenciômetros SimulIDE | Teste interativo ainda não concluído |
+| SimulIDE abre e inicia | Em 30/11/2026, o arquivo atual foi reaberto; o log mostrou `Firmware successfully loaded` e a tela ficou em `Running` |
+| Potenciômetros SimulIDE | Com RV1=550 Ω e RV2=550 Ω, LCD: 67 km/h e 989 hPa (`NORMAL`); RV2=1000 Ω levou a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo em 550 Ω nos dois canais |
 | E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
-| Proteus abre com o projeto | A captura de 29/11 mostra o esquemático completo. Em tentativa posterior de reabertura, Proteus mostrou uma exceção interna em `ISI.DLL`; não há confirmação de uma execução funcional atual |
+| Proteus abre com o projeto | A instalação apresentou exceção de acesso em `MSVCR120.DLL` na última tentativa; execução funcional atual não confirmada. Houve falha anterior em `ISI.DLL` |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
 | LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Presença visual confirmada; teste funcional dos quatro LEDs, entradas e LCD ainda pendente |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
 | Virtual Terminal Proteus | Intencionalmente ausente do esquemático |
-| COMPIM e COM virtual | Esquemático atualizado contém COMPIM ligado cruzado ao UART do ATmega e configurado em COM5/9600; Windows enumera COM5 e COM6, mas pareamento e teste ponta a ponta estão pendentes |
+| COMPIM e COM virtual | Esquemático atualizado contém COMPIM ligado cruzado ao UART do ATmega e configurado em COM5/9600. SerialLoom fornece o par virtual COM5–COM6; mensagens `DIAG_COM` publicadas no broker não comprovam transmissão do firmware Proteus |
 | Gateway C ↔ broker ↔ app via MQTT local | O gateway compila e o broker local aceita publicação; o percurso serial iniciado pelo gateway continua sem teste |
 | Proteus ↔ app por UART/MQTT | Não validado; depende de carregar o projeto sem erro, confirmar o par COM5↔COM6, iniciar o broker e verificar os valores alterados no app |
 | App → gateway/comandos de hardware | Não implementado; o cliente MQTT atual do app assina telemetria e não publica comandos |
@@ -33,6 +33,12 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Integração com Cemaden | Não implementada |
 
 ## Interpretação
+
+## Reteste SimulIDE em 30/11/2026
+
+O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado com o HEX atualizado. O LCD mostrou 67 km/h / 989 hPa (`NORMAL`) com RV1=550 Ω e RV2=550 Ω. Ao ajustar RV2 para 1000 Ω, indicou 900 hPa (`SENSOR`); depois foi restaurado a 550 Ω e salvo. A captura `docs/images/SimulIDE_67kmh_989_normal_2026-11-30.png` mostra o estado em execução.
+
+A compilação AVR passou com `-Wall -Wextra -Werror`. A execução do Proteus e a comunicação UART/MQTT a partir do ATmega permanecem sem validação; os quadros `DIAG_COM` são diagnóstico injetado, não telemetria real do circuito.
 
 “Abriu” ou “iniciou” não significa que todas as funções foram validadas.
 Reproduza cada teste após qualquer alteração de firmware, HEX ou projeto do
