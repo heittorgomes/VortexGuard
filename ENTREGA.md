@@ -31,9 +31,11 @@ confirmadas. O SerialLoom mantém o par virtual COM5–COM6, mas os quadros MQTT
 diagnóstico não vieram do ATmega em execução no Proteus.
 
 No SimulIDE, o circuito foi reaberto e executado em 30/11/2026. Com RV1=550 Ω
-e RV2=550 Ω, o LCD indicou 67 km/h e 989 hPa (`NORMAL`). O HEX carregou e a
-simulação ficou em `Running`; RV2=1000 Ω produziu 900 hPa (`SENSOR`). O arquivo
-foi restaurado e salvo no ponto normal. O teste do E-STOP permanece pendente.
+e RV2=550 Ω, o LCD indicou 67 km/h e 989 hPa (`NORMAL`). Com RV1=847 Ω, o
+vento mudou para 22 km/h e a pressão permaneceu em 989 hPa; RV2=1000 Ω indicou
+900 hPa (`SENSOR`). O HEX carregou e a simulação ficou em `Running`; o arquivo
+foi restaurado e salvo no ponto normal. As capturas estão no registro de
+validação. O teste do E-STOP permanece pendente.
 
 Consulte [o registro detalhado](docs/status-validacao.md). O protótipo não é
 equipamento meteorológico certificado e não deve ser usado para emitir
