@@ -78,3 +78,11 @@ avisos públicos ou previsão meteorológica.
 ![Proteus em execução com COM5](images/proteus-executando-com5-2026-11-30.png)
 
 ![App recebendo a telemetria do Proteus](images/app-telemetria-proteus-2026-11-30.png)
+
+
+## Reteste de integração app → Proteus (30/11/2026, revisão final)
+
+- No modo **SIMULAÇÃO**, o app enviou o cenário pela cadeia MQTT → gateway C (COM6) → SerialLoom (COM6↔COM5) → COMPIM/ATmega no Proteus. Durante o cenário de tempestade, o LCD mostrou a fonte `A` (dados recebidos pela UART), 84 km/h e 1007 hPa, com estado `ATENCAO` e LED amarelo.
+- No modo de interface **API REAL**, com o cartão `SIMULADOR → PROTEUS` ativado e cenário de teste em 100 km/h / 960 hPa, o LCD do Proteus exibiu os mesmos valores e `TORNADO`, com LED azul aceso. Esses números foram injetados pelo simulador do app; a palavra `TORNADO` confirma apenas a regra de classificação do firmware para esse cenário de teste, não a detecção de um tornado real.
+- O perfil SimulIDE permaneceu separado e manual. A verificação de som é limitada à configuração/acionamento lógico do buzzer no simulador; não se afirma medição acústica independente nesta revisão.
+- O VortexGuard segue em otimização contínua, com correções e novas melhorias documentadas no repositório. Estas observações são de simulação e não substituem sensores físicos nem alertas meteorológicos oficiais.
