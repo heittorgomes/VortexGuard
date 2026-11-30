@@ -17,7 +17,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | Compatibilidade do formato de telemetria | Os nomes de campos publicados pelo gateway são aceitos pelo parser do app; é uma verificação do código, não um teste Proteus → app |
 | Consultas meteorológicas no app | O código consulta Open-Meteo/MET Norway e avisos ativos do INMET; o funcionamento externo dessas fontes não foi testado nesta rodada |
 | SimulIDE abre e inicia | Em 30/11/2026, o arquivo atual foi reaberto; o log mostrou `Firmware successfully loaded` e a tela ficou em `Running` |
-| Potenciômetros SimulIDE | Com RV1=550 Ω e RV2=550 Ω, LCD: 67 km/h e 989 hPa (`NORMAL`); RV2=1000 Ω levou a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo em 550 Ω nos dois canais |
+| Potenciômetros SimulIDE | RV1=550 Ω / RV2=550 Ω: 67 km/h / 989 hPa (`NORMAL`); RV1=847 Ω / RV2=550 Ω: 22 km/h / 989 hPa (`NORMAL`); RV2=1000 Ω: 900 hPa (`SENSOR`). Circuito restaurado e salvo em 550 Ω nos dois canais |
 | E-STOP SimulIDE | Código trava até reset; teste interativo pendente |
 | Proteus abre com o projeto | A instalação apresentou exceção de acesso em `MSVCR120.DLL` na última tentativa; execução funcional atual não confirmada. Houve falha anterior em `ISI.DLL` |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
@@ -36,7 +36,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 
 ## Reteste SimulIDE em 30/11/2026
 
-O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado com o HEX atualizado. O LCD mostrou 67 km/h / 989 hPa (`NORMAL`) com RV1=550 Ω e RV2=550 Ω. Ao ajustar RV2 para 1000 Ω, indicou 900 hPa (`SENSOR`); depois foi restaurado a 550 Ω e salvo. A captura `docs/images/SimulIDE_67kmh_989_normal_2026-11-30.png` mostra o estado em execução.
+O arquivo `VortexGuard_RXD_4LED_FINAL.sim1` foi aberto nesta rodada e iniciado com o HEX atualizado. O LCD mostrou 67 km/h / 989 hPa (`NORMAL`) com RV1=550 Ω e RV2=550 Ω. Ao ajustar RV2 para 1000 Ω, indicou 900 hPa (`SENSOR`); depois foi restaurado a 550 Ω e salvo. As capturas `docs/images/SimulIDE_67kmh_989_normal_2026-11-30.png` e `docs/images/SimulIDE_22kmh_989_normal_2026-11-30.png` mostram as duas leituras em execução.
 
 A compilação AVR passou com `-Wall -Wextra -Werror`. A execução do Proteus e a comunicação UART/MQTT a partir do ATmega permanecem sem validação; os quadros `DIAG_COM` são diagnóstico injetado, não telemetria real do circuito.
 
