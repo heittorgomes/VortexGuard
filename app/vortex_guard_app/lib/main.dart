@@ -671,6 +671,18 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   void _applyHardwareTelemetry(HardwareTelemetry telemetry) {
     if (!mounted) return;
+    if (!useRealApi) {
+      // Modo SIMULAÇÃO: o cenário do app é a fonte dos dados e é enviado ao
+      // Proteus; a telemetria só mostra como o circuito respondeu, sem
+      // sobrescrever o cenário.
+      setState(() {
+        hardwareTelemetry = telemetry;
+        hardwareConnectionStatus = telemetry.source == 'RXD'
+            ? 'Proteus recebendo o cenário do app'
+            : 'VortexGuard RXD conectado';
+      });
+      return;
+    }
     setState(() {
       hardwareTelemetry = telemetry;
       hardwareConnectionStatus = 'VortexGuard RXD conectado';
@@ -1793,8 +1805,12 @@ class _DashboardScreenState extends State<DashboardScreen>
       } else {
         _fetchRealWeather();
       }
+      // Volta o circuito aos potenciômetros ao sair da simulação.
+      if (_circuitSimulatorActive) _setCircuitSimulator(false);
     } else {
       _updatePhysics();
+      // Na simulação, o cenário do app passa a comandar o Proteus.
+      _setCircuitSimulator(true, quiet: true);
     }
   }
 
@@ -3160,39 +3176,56 @@ class _DashboardScreenState extends State<DashboardScreen>
             ],
           ),
           Text(
-            'Ligado, o app envia estes valores ao ATmega pela nuvem e pelo '
-            'COMPIM; o LCD mostra "A" e os LEDs seguem o nível calculado no '
-            'circuito. Desligado, o circuito volta aos potenciômetros.',
+            useRealApi
+                ? 'Modo API REAL: ligado, o app envia os valores abaixo ao '
+                      'ATmega pela nuvem e pelo COMPIM; o LCD mostra "A" e os '
+                      'LEDs seguem o nível calculado no circuito. Desligado, o '
+                      'circuito volta aos potenciômetros.'
+                : 'Modo SIMULAÇÃO: o cenário do app (calmo ou tempestade) é '
+                      'enviado ao ATmega a cada segundo; o LCD do Proteus mostra '
+                      '"A" e os LEDs seguem o nível calculado no circuito. Use o '
+                      'botão de tempestade para mudar o cenário.',
             style: TextStyle(color: Colors.grey.shade400, fontSize: 11),
           ),
           const SizedBox(height: 8),
-          Text(
-            'Vento: $_simWindKmh km/h',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-          ),
-          Slider(
-            value: _simWindKmh.toDouble(),
-            min: HardwareTelemetryService.minSimWindKmh.toDouble(),
-            max: HardwareTelemetryService.maxSimWindKmh.toDouble(),
-            divisions: 150,
-            activeColor: accent,
-            label: '$_simWindKmh km/h',
-            onChanged: (value) => setState(() => _simWindKmh = value.round()),
-          ),
-          Text(
-            'Pressão: $_simPressureHpa hPa',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
-          ),
-          Slider(
-            value: _simPressureHpa.toDouble(),
-            min: HardwareTelemetryService.minSimPressureHpa.toDouble(),
-            max: HardwareTelemetryService.maxSimPressureHpa.toDouble(),
-            divisions: 200,
-            activeColor: accent,
-            label: '$_simPressureHpa hPa',
-            onChanged: (value) =>
-                setState(() => _simPressureHpa = value.round()),
-          ),
+          if (!useRealApi)
+            _readinessRow(
+              icon: Icons.send,
+              title: 'Cenário enviado',
+              value: _circuitSimulatorActive
+                  ? '$_circuitWindToSend km/h • $_circuitPressureToSend hPa'
+                  : 'envio desligado',
+              color: accent,
+            ),
+          if (useRealApi) ...[
+            Text(
+              'Vento: $_simWindKmh km/h',
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            ),
+            Slider(
+              value: _simWindKmh.toDouble(),
+              min: HardwareTelemetryService.minSimWindKmh.toDouble(),
+              max: HardwareTelemetryService.maxSimWindKmh.toDouble(),
+              divisions: 150,
+              activeColor: accent,
+              label: '$_simWindKmh km/h',
+              onChanged: (value) => setState(() => _simWindKmh = value.round()),
+            ),
+            Text(
+              'Pressão: $_simPressureHpa hPa',
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+            ),
+            Slider(
+              value: _simPressureHpa.toDouble(),
+              min: HardwareTelemetryService.minSimPressureHpa.toDouble(),
+              max: HardwareTelemetryService.maxSimPressureHpa.toDouble(),
+              divisions: 200,
+              activeColor: accent,
+              label: '$_simPressureHpa hPa',
+              onChanged: (value) =>
+                  setState(() => _simPressureHpa = value.round()),
+            ),
+          ],
           _readinessRow(
             icon: Icons.memory,
             title: 'Circuito',
@@ -3204,31 +3237,40 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
-  void _setCircuitSimulator(bool active) {
+  /// Vento enviado ao Proteus: no modo SIMULAÇÃO vem do cenário do app; no
+  /// modo API REAL vem dos controles deslizantes do cartão.
+  int get _circuitWindToSend => useRealApi ? _simWindKmh : windSpeed.round();
+
+  int get _circuitPressureToSend =>
+      useRealApi ? _simPressureHpa : pressure.round();
+
+  bool _sendCircuitReading() => _hardwareTelemetryService.sendSimulatedReading(
+    _circuitWindToSend,
+    _circuitPressureToSend,
+  );
+
+  void _setCircuitSimulator(bool active, {bool quiet = false}) {
     _circuitSimTimer?.cancel();
     _circuitSimTimer = null;
     if (active) {
-      if (!_hardwareTelemetryService.sendSimulatedReading(
-        _simWindKmh,
-        _simPressureHpa,
-      )) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Sem conexão MQTT: simulador desligado'),
-          ),
-        );
+      if (!_sendCircuitReading()) {
+        if (!quiet && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Sem conexão MQTT: simulador desligado'),
+            ),
+          );
+        }
+        if (mounted) setState(() => _circuitSimulatorActive = false);
         return;
       }
       _circuitSimTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-        _hardwareTelemetryService.sendSimulatedReading(
-          _simWindKmh,
-          _simPressureHpa,
-        );
+        _sendCircuitReading();
       });
     } else {
       _hardwareTelemetryService.releaseToSensors();
     }
-    setState(() => _circuitSimulatorActive = active);
+    if (mounted) setState(() => _circuitSimulatorActive = active);
   }
 
   Widget _remoteCommandButton(

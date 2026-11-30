@@ -30,6 +30,10 @@ controla o circuito pela Internet.
    Buzzer/Demo. No cartão **SIMULADOR → PROTEUS**, ligue a chave e mova os
    controles: o LCD do Proteus mostra os valores com **"A"** no fim da primeira
    linha e os LEDs mudam. Desligando, o circuito volta aos potenciômetros.
+6. **Modo SIMULAÇÃO do app** (botão no fim da tela): o cenário simulado do app
+   (calmo ou "INJETAR TEMPESTADE SIMULADA") é enviado ao Proteus a cada segundo,
+   sem precisar da API real. Voltando para **API REAL**, o circuito volta aos
+   potenciômetros e o app mostra a telemetria dele.
 
 O SimulIDE não precisa de nada disso: abra `VortexGuard_RXD_4LED_FINAL.sim1`,
 ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
@@ -45,7 +49,9 @@ ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
 - **Proteus:** LCD, quatro LEDs (incluindo o azul em PREVISÃO), buzzer e COMPIM
   sem erro. Telemetria `fonte=ADC` chega ao app; botão Buzzer OFF do app
   desliga o buzzer; o Simulador do app coloca o ATmega em `fonte=RXD`
-  (ex.: 120 km/h / 970 hPa → LCD `VENTO 120 km/h A` / `P: 970 PERIGO`).
+  (ex.: 120 km/h / 970 hPa → LCD `VENTO 120 km/h A` / `P: 970 PERIGO`). No modo
+  SIMULAÇÃO do app, a tempestade simulada leva o circuito a `VENTO 86 km/h A` /
+  `P:1012 ATENCAO` (LED amarelo).
 - **SimulIDE:** NORMAL, ATENÇÃO, PERIGO e E-STOP verificados na tela.
 - Correções feitas no Proteus: clock (cristal externo 16 MHz), ligação
   UART↔COMPIM, potenciômetros e LED azul. Detalhes em

@@ -74,6 +74,15 @@ No app, ligue a chave do cartão **SIMULADOR → PROTEUS** e mova o vento até
 > os dados vêm do app, e o LED vermelho acende em PERIGO. Ao desligar a
 > chave, o circuito volta a ler os potenciômetros.
 
+## 5c. Modo SIMULAÇÃO do app com o Proteus (≈40 s)
+
+No fim da tela do app, clique em **SIMULAÇÃO** e depois em **INJETAR TEMPESTADE SIMULADA**.
+
+> No modo simulação, o app não depende da API real: ele cria um cenário de
+> tempestade e envia vento e pressão ao ATmega a cada segundo. O LCD do Proteus
+> mostra os valores com "A" e o LED amarelo acende em ATENÇÃO. Voltando para
+> API REAL, o circuito volta aos potenciômetros.
+
 ## 6. SimulIDE (≈30 s, opcional)
 
 Abra `VortexGuard_RXD_4LED_FINAL.sim1`, clique em Power, gire RV1 e pressione

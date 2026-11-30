@@ -11,6 +11,8 @@ Capturas feitas em 30/11/2026 com os simuladores e o app em execução.
 | `simulide-atencao-100kmh-2026-11-30.png` | SimulIDE em ATENÇÃO (100 km/h), LED amarelo |
 | `simulide-perigo-125kmh-2026-11-30.png` | SimulIDE em PERIGO (125 km/h), LED vermelho |
 | `simulide-estop-2026-11-30.png` | SimulIDE com o E-STOP pressionado (`SISTEMA PARADO`), LEDs vermelho e azul |
+| `proteus-cenario-tempestade-do-app-2026-11-30.png` | Modo SIMULAÇÃO do app com tempestade: Proteus em `VENTO 86 km/h A` / `P:1012 ATENCAO` |
+| `app-modo-simulacao-proteus-2026-11-30.png` | App em SIMULAÇÃO com tempestade injetada e o circuito respondendo (`fonte RXD`) |
 | `proteus-controlado-pelo-app-2026-11-30.png` | Proteus controlado pelo Simulador do app: `VENTO 120 km/h A` / `P: 970 PERIGO` |
 | `app-simulador-proteus-2026-11-30.png` | Cartão SIMULADOR → PROTEUS do app ligado, com o circuito em `fonte RXD` |
 | `SimulIDE_67kmh_989_normal_2026-11-30.jpg`, `SimulIDE_22kmh_989_normal_2026-11-30.jpg` | Primeiras leituras manuais no SimulIDE |

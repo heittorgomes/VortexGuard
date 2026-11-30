@@ -19,7 +19,15 @@ usado pelo gateway C. Para um broker local, compile com
 | `vortexguard/command/data` | app → circuito | **Simulador → Proteus**: `vento=V,pressao=P` a cada segundo |
 | `vortexguard/command/sensor` | app → circuito | `LOCAL`: devolve o circuito aos potenciômetros |
 
-No cartão **SIMULADOR → PROTEUS**, a chave liga o envio dos controles de vento
+**Os dois modos do app funcionam com o Proteus:**
+
+- **API REAL:** o painel mostra a telemetria do circuito (potenciômetros,
+  `fonte=ADC`); o cartão SIMULADOR → PROTEUS tem controles deslizantes opcionais.
+- **SIMULAÇÃO:** ao entrar no modo, o envio liga sozinho e o cenário simulado do
+  app (calmo ou tempestade) vai ao ATmega a cada segundo (`fonte=RXD`). A
+  telemetria do circuito aparece no cartão sem sobrescrever o cenário.
+
+No modo API REAL, no cartão **SIMULADOR → PROTEUS**, a chave liga o envio dos controles de vento
 (0–150 km/h) e pressão (900–1100 hPa). O ATmega passa ao modo RXD, o LCD do
 Proteus mostra `A` no fim da primeira linha e os LEDs seguem o nível calculado
 pelo firmware. A integração foi validada em 30/11/2026; veja o
