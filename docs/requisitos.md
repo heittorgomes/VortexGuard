@@ -9,9 +9,9 @@ GitHub e entregar relatório técnico ABNT com links do vídeo e do repositório
 | Requisito | Como o VortexGuard atende | Evidência | Situação |
 |---|---|---|---|
 | Linguagem C em microcontrolador | Dois firmwares C para ATmega328P (`main_proteus.c`, `main_simulide.c`) e gateway C para o PC | Compilação com `-Wall -Wextra -Werror`; GitHub Actions | Atendido |
-| Comunicar com o PC pela porta serial | UART 9600 8N1 do ATmega → COMPIM (COM5) → par virtual SerialLoom → gateway C em COM6 | [serialloom.md](serialloom.md), [evidence/nuvem-hivemq-2026-11-30.txt](evidence/nuvem-hivemq-2026-11-30.txt) | Atendido no PC; o ATmega dentro do Proteus não pôde ser executado nesta estação (falha da instalação do Proteus) |
+| Comunicar com o PC pela porta serial | UART 9600 8N1 do ATmega → COMPIM (COM5) → par virtual SerialLoom → gateway C em COM6 | [serialloom.md](serialloom.md), [evidence/nuvem-hivemq-2026-11-30.txt](evidence/nuvem-hivemq-2026-11-30.txt) | Atendido e validado em 30/11/2026 com o ATmega executando no Proteus (quadros `fonte=ADC` na COM6) |
 | Armazenar dados na nuvem (MQTT) | O gateway publica cada quadro em `vortexguard/telemetry` e o alerta em `vortexguard/alert` no broker público `broker.hivemq.com`, com *retain* (o broker guarda a última leitura). Também grava o histórico em `vortexguard_log.csv` | Ensaio de 30/11/2026: assinante remoto recebeu telemetria e alerta; CSV com data e hora | Atendido |
-| Acionar dispositivo remotamente (Wi‑Fi) | Qualquer dispositivo com Internet (celular ou PC por Wi‑Fi) publica em `vortexguard/command/buzzer`, `.../mode` ou `.../demo`; o gateway converte em `CMD,...` e envia ao ATmega pela serial, que liga/desliga o buzzer ou o modo demonstração (LEDs/LCD). O app tem botões para esses comandos | Ensaio de 30/11/2026: `mosquitto_pub` na nuvem → `CMD,BUZZER,OFF` e `CMD,DEMO,ON` recebidos na COM5 | Atendido pelo caminho Wi‑Fi/Internet → PC → serial. O ATmega não possui rádio próprio; um ESP32 com Wi‑Fi está em `firmware/esp32/` como proposta, não validado |
+| Acionar dispositivo remotamente (Wi‑Fi) | Qualquer dispositivo com Internet (celular ou PC por Wi‑Fi) publica em `vortexguard/command/buzzer`, `.../mode` ou `.../demo`; o gateway converte em `CMD,...` e envia ao ATmega pela serial, que liga/desliga o buzzer ou o modo demonstração (LEDs/LCD). O app tem botões para esses comandos | Ensaio de 30/11/2026: botão “Buzzer OFF” do app → `ACK,CMD,BUZZER,OFF` e `buzzer=0` no ATmega do Proteus; antes, `mosquitto_pub` na nuvem → `CMD,BUZZER,OFF` e `CMD,DEMO,ON` na COM5 | Atendido pelo caminho Wi‑Fi/Internet → PC → serial. O ATmega não possui rádio próprio; um ESP32 com Wi‑Fi está em `firmware/esp32/` como proposta, não validado |
 | Documentação no GitHub | Descrição, código-fonte, esquemáticos, imagens das simulações e guias | Este repositório | Atendido; falta o link do vídeo |
 | Relatório técnico ABNT com links | Relatório com links do repositório; vídeo pendente | `Relatorio_Tecnico_VortexGuard_v5` | Falta inserir o link do vídeo |
 
@@ -30,7 +30,7 @@ GitHub e entregar relatório técnico ABNT com links do vídeo e do repositório
    mosquitto_sub -h broker.hivemq.com -t "vortexguard/#" -v
    ```
 
-4. Inicie a simulação no Proteus (COMPIM em COM5). Sem o Proteus, envie um
+4. Abra `VortexGuard_RXD_4LED.pdsprj` no Proteus e clique em Play (COMPIM em COM5). Sem o Proteus, envie um
    quadro de teste para a COM5 (identificado como `fonte=DIAG_COM`).
 5. Acione o dispositivo remotamente:
 
