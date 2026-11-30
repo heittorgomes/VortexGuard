@@ -32,11 +32,11 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   (LED verde), ATENÇÃO a 100 km/h (LED amarelo), PERIGO a 125 km/h (LED
   vermelho) e E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul).
 - Em 30/11/2026 14:32 o **Proteus executou o projeto com o HEX atual**: LCD
-  `VENTO 112 km/h` / `P:1050 PERIGO` e LED vermelho. A telemetria do ATmega
+  vento e pressão variando de forma independente (75 km/h / 1000 hPa com os potenciômetros a 50%; 124 km/h em PERIGO; 81 km/h / 998 hPa em ATENÇÃO). A telemetria do ATmega
   (`fonte=ADC`) passou por COMPIM (COM5) → SerialLoom → gateway (COM6) →
   `broker.hivemq.com` → app, e o botão “Buzzer OFF” do app desligou o buzzer
   do ATmega no Proteus. Correções feitas: clock (CKSEL cristal externo,
-  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM e conexão MQTT do app.
+  CLKDIV8 desprogramado, 16 MHz), ligação UART↔COMPIM, ligação dos potenciômetros e conexão MQTT do app.
   Detalhes e capturas em [status-validacao.md](docs/status-validacao.md).
 - A compilação AVR, a compilação do gateway, `flutter analyze` e `flutter test`
   passaram localmente. A [execução #4 do GitHub Actions](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)

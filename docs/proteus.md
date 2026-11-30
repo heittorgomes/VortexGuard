@@ -27,6 +27,16 @@ estrutura de pastas do repositório.
 Com CKSEL em “Int. RC Osc. 8MHz” ou CLKDIV8 programado, o Proteus ignora os
 16 MHz: o firmware fica lento e a UART sai a 4800 baud (bytes inválidos na COM6).
 
+## Potenciômetros
+
+| Componente | Extremidades | Cursor |
+|---|---|---|
+| RV1 (vento) | VCC e GND | PC0/ADC0 (pino 23) |
+| RV2 (pressão) | VCC e GND | PC1/ADC1 (pino 24) |
+
+Os pinos 23 e 24 não podem estar ligados entre si. Com os dois potenciômetros
+a 50%, o LCD deve mostrar cerca de 75 km/h e 1000 hPa.
+
 ## Ligação serial (COMPIM P1)
 
 O COMPIM segue a convenção da amostra oficial da Labcenter

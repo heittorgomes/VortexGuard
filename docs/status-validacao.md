@@ -22,7 +22,7 @@ Este registro separa o que foi observado do que ainda precisa ser testado.
 | E-STOP SimulIDE | Validado em 30/11/2026 13:56: ao pressionar o botão, o LCD mostrou `SISTEMA PARADO` / `E-STOP ATIVO` e acenderam os LEDs vermelho e azul |
 | Proteus abre com o projeto | Validado em 30/11/2026 14:23. O arquivo publicado em 29/11 travava o Proteus ao carregar (`0xc0000005`, provável edição externa do .pdsprj); foi substituído pela última versão íntegra (30/11 10:39) e o caminho do HEX foi definido pelo próprio Proteus (`firmware\atmega328p\VortexGuard_Proteus.hex`) |
 | Esquemático Proteus | Foram vistos LCD, dois potenciômetros, quatro LEDs, resistores e buzzer; não foram vistos E-STOP nem Virtual Terminal no circuito |
-| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Simulação em execução: LCD `VENTO 112 km/h` / `P:1050 PERIGO` com LED vermelho; ver [captura](images/proteus-executando-com5-2026-11-30.png) |
+| LCD, dois potenciômetros, quatro LEDs e buzzer no Proteus | Após a correção dos potenciômetros (30/11/2026 15:03): 50%/50% → `VENTO 75 km/h` / `P:1000 NORMAL` (LED verde); RV1 elevado → 124 km/h `PERIGO` (LED vermelho); RV1 a 81 km/h → `ATENCAO` (LED amarelo); RV2 alterou só a pressão (1038 e 998 hPa); ver [captura](images/proteus-executando-com5-2026-11-30.png) |
 | Firmware Proteus sem E-STOP | Código e esquema devem permanecer sem botão E-STOP |
 | Virtual Terminal Proteus | Intencionalmente ausente do esquemático |
 | COMPIM e COM virtual | Corrigido em 30/11/2026: o COMPIM segue a convenção da amostra oficial Labcenter (TERMECHO), ligação direta: PD1/TXD → TXD (pino 3) e RXD (pino 2) → PD0/RXD. Antes, PD1 estava solto e RXD/TXD do COMPIM estavam em curto com PD0. COM5/9600 8N1 via SerialLoom COM5⇄COM6 |
@@ -69,7 +69,8 @@ avisos públicos ou previsão meteorológica.
 
 1. Clock do ATmega: `CKSEL` estava em “Int. RC Osc. 8MHz” e `CLKDIV8` programado, o que ignorava a propriedade de 16 MHz; o firmware (compilado para 16 MHz) rodava lento e a UART saía a 4800 baud (bytes `E0 86 F8...` na COM6). Agora `CKSEL = (1111) Ext. Crystal 8.0- MHz`, `CLKDIV8 = Unprogrammed`, `Clock Frequency = 16MHz`.
 2. UART ↔ COMPIM religada conforme a amostra oficial (ligação direta TXD→TXD, RXD→RXD).
-3. App: o cliente MQTT enviava CONNECT com QoS de “will” sem tópico; o broker em nuvem descartava a conexão. Corrigido em `hardware_telemetry_service.dart` (MQTT 3.1.1, sem will).
+3. Potenciômetros: PC0 (ADC0) e PC1 (ADC1) estavam em curto por um trecho de fio entre os pinos 23 e 24, e as duas extremidades de RV1 estavam no VCC; os dois canais liam sempre o mesmo valor (~75% da escala, 112 km/h e 1050 hPa). O trecho foi removido e a extremidade inferior de RV1 foi ligada ao GND.
+4. App: o cliente MQTT enviava CONNECT com QoS de “will” sem tópico; o broker em nuvem descartava a conexão. Corrigido em `hardware_telemetry_service.dart` (MQTT 3.1.1, sem will).
 
 ![Proteus em execução com COM5](images/proteus-executando-com5-2026-11-30.png)
 

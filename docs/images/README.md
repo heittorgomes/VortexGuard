@@ -4,7 +4,7 @@ Capturas feitas em 30/11/2026 com os simuladores e o app em execução.
 
 | Arquivo | O que mostra |
 |---|---|
-| `proteus-executando-com5-2026-11-30.png` | Proteus em execução com o HEX atual: LCD `VENTO 112 km/h` / `P:1050 PERIGO`, LED vermelho e COMPIM P1 em COM5 |
+| `proteus-executando-com5-2026-11-30.png` | Proteus em execução com o circuito corrigido: LCD `VENTO 81 km/h` / `P: 998 ATENCAO`, LED amarelo e COMPIM P1 em COM5 |
 | `app-telemetria-proteus-2026-11-30.png` | App VortexGuard recebendo a telemetria do Proteus pelo broker em nuvem (“VortexGuard RXD conectado”, escudo ABRIGAR) e botões de comando remoto |
 | `simulide-normal-67kmh-2026-11-30.png` | SimulIDE em NORMAL (67 km/h, 989 hPa), LED verde |
 | `simulide-atencao-100kmh-2026-11-30.png` | SimulIDE em ATENÇÃO (100 km/h), LED amarelo |
