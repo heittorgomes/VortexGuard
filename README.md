@@ -62,6 +62,17 @@ controla o circuito pela Internet.
 O SimulIDE não precisa de nada disso: abra `VortexGuard_RXD_4LED_FINAL.sim1`,
 ligue a simulação e gire RV1/RV2 ou pressione o E-STOP.
 
+### Inicializador para Windows
+
+Depois de clonar ou extrair o repositório, use [o guia de execução local](docs/execucao-local.md) e rode no PowerShell:
+
+```powershell
+.\tools\start-demo.ps1 -Profile Proteus -CheckOnly
+.\tools\start-demo.ps1 -Profile Proteus
+```
+
+O mesmo script aceita `-Profile SimulIDE` ou `-Profile All`. O perfil Proteus inicia SerialLoom, gateway, app e Proteus; o SimulIDE continua independente. O comando precisa ser executado no Windows com os aplicativos e a configuração COM necessários. O GitHub não executa as GUIs ou as portas seriais do computador do leitor.
+
 > **Limites:** protótipo didático em simulação; não é sistema meteorológico
 > certificado nem substitui alertas oficiais (INMET, Defesa Civil). O broker
 > `broker.hivemq.com` é público e sem autenticação.
