@@ -1,14 +1,14 @@
 <circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
 
 <item itemtype="Subcircuit" CircId="Uno-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-376,-32" rotation="0" hflip="1" vflip="1" label="Uno-3" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
-<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="firmware\atmega328p\VortexGuard_SimulIDE.hex" Auto_Load="true" saveEepr="true" MainMcu="true" SerialMon="-1" />
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="firmware/atmega328p/VortexGuard_SimulIDE.hex" Auto_Load="true" saveEepr="true" MainMcu="true" SerialMon="-1" />
 </item>
 
 <item itemtype="Hd44780" CircId="Hd44780-7" mainComp="false" Show_id="true" Show_Val="false" Pos="-136,-144" rotation="0" hflip="1" vflip="1" label="Hd44780-7" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
 
-<item itemtype="Potentiometer" CircId="Potentiometer-8" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-148,340" rotation="0" hflip="1" vflip="1" label="Potentiometer RV1" idLabPos="-16,-40" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="1000 Ω" Slider="false" Scale="1" />
+<item itemtype="Potentiometer" CircId="Potentiometer-8" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-148,340" rotation="0" hflip="1" vflip="1" label="Potentiometer RV1" idLabPos="-16,-40" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="550 Ω" Slider="false" Scale="1" />
 
-<item itemtype="Potentiometer" CircId="Potentiometer-9" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-44,276" rotation="0" hflip="1" vflip="1" label="Potentiometer RV2" idLabPos="-16,-40" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="28 Ω" Slider="false" Scale="1" />
+<item itemtype="Potentiometer" CircId="Potentiometer-9" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-20,264" rotation="0" hflip="1" vflip="1" label="Potentiometer RV2" idLabPos="-16,-40" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="550 Ω" Slider="false" Scale="1" />
 
 <item itemtype="Led" CircId="Led-12" mainComp="false" Show_id="false" Show_Val="false" Pos="-580,76" rotation="180" hflip="1" vflip="1" label="Led-12" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Green" Grounded="false" Threshold="3.5 V" MaxCurrent="30 mA" Resistance="0.6 Ω" />
 
@@ -48,9 +48,9 @@
 
 <item itemtype="Connector" uid="Connector-2" startpinid="Potentiometer-8-PinM" endpinid="Uno-3-A0" pointList="-148,356,-148,376,-72,376,-72,24,-224,24" />
 
-<item itemtype="Connector" uid="Connector-3" startpinid="Potentiometer-9-PinM" endpinid="Uno-3-A1" pointList="-44,292,36,292,36,16,-224,16" />
+<item itemtype="Connector" uid="Connector-3" startpinid="Potentiometer-9-PinM" endpinid="Uno-3-A1" pointList="-20,280,36,280,36,16,-224,16" />
 
-<item itemtype="Connector" uid="Connector-5" startpinid="Potentiometer-9-PinA" endpinid="Node-10-1" pointList="-60,276,-60,136,-176,136" />
+<item itemtype="Connector" uid="Connector-5" startpinid="Potentiometer-9-PinA" endpinid="Node-10-1" pointList="-36,264,-36,136,-176,136" />
 
 <item itemtype="Connector" uid="Connector-6" startpinid="Potentiometer-8-PinA" endpinid="Node-10-0" pointList="-164,340,-164,136,-176,136" />
 
@@ -74,7 +74,7 @@
 
 <item itemtype="Connector" uid="Connector-43" startpinid="Potentiometer-8-PinB" endpinid="Node-24-0" pointList="-132,340,-132,400,-396,400,-396,176" />
 
-<item itemtype="Connector" uid="Connector-44" startpinid="Node-24-2" endpinid="Potentiometer-9-PinB" pointList="-396,176,-416,176,-416,420,-28,420,-28,276" />
+<item itemtype="Connector" uid="Connector-44" startpinid="Node-24-2" endpinid="Potentiometer-9-PinB" pointList="-396,176,-416,176,-416,420,-4,420,-4,264" />
 
 <item itemtype="Connector" uid="Connector-45" startpinid="AudioOut-18-rPin" endpinid="Node-25-0" pointList="-536,144,-380,144,-380,160" />
 
