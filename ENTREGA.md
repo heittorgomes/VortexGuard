@@ -23,15 +23,17 @@ workflow do GitHub Actions passou na
 [execução #4](https://github.com/heittorgomes/VortexGuard/actions/runs/46318353014)
 para AVR, gateway, Flutter e build Windows. O CI não executa os simuladores.
 
-O esquema Proteus foi aberto e mostra quatro LEDs, LCD, dois potenciômetros e
-buzzer, sem E-STOP nem Virtual Terminal. Ainda são necessários testes
-interativos para confirmar cada LED, os dois canais ADC e o LCD.
-O Proteus agora contém COMPIM em COM5/9600 e o UART está ligado cruzado ao
-ATmega328P. O Windows enumera COM5 e COM6, mas não foi confirmado que formem
-um par virtual. A simulação Proteus, o broker em `localhost:1883` e a cadeia
-Proteus → gateway → app ainda não foram demonstrados juntos. No SimulIDE, o
-arquivo salvo mais recente tem caminho relativo para o HEX, mas ainda requer
-reabertura e teste manual dos dois potenciômetros, LCD, LEDs e E-STOP.
+O esquema Proteus contém quatro LEDs, LCD, dois potenciômetros, buzzer e COMPIM;
+a ligação cruzada do UART e a configuração COM5/9600 estão registradas no
+projeto. A instalação do Proteus apresentou exceção em `MSVCR120.DLL`, então a
+execução do circuito e a cadeia Proteus → gateway → app não puderam ser
+confirmadas. O SerialLoom mantém o par virtual COM5–COM6, mas os quadros MQTT de
+diagnóstico não vieram do ATmega em execução no Proteus.
+
+No SimulIDE, o circuito foi reaberto e executado em 30/11/2026. Com RV1=550 Ω
+e RV2=550 Ω, o LCD indicou 67 km/h e 989 hPa (`NORMAL`). O HEX carregou e a
+simulação ficou em `Running`; RV2=1000 Ω produziu 900 hPa (`SENSOR`). O arquivo
+foi restaurado e salvo no ponto normal. O teste do E-STOP permanece pendente.
 
 Consulte [o registro detalhado](docs/status-validacao.md). O protótipo não é
 equipamento meteorológico certificado e não deve ser usado para emitir
@@ -41,7 +43,7 @@ alertas reais ou orientar decisões de segurança.
 
 O repositório reúne os códigos-fonte, os dois projetos de simulação e a
 documentação. Antes de entregar, falta confirmar acesso do professor ao
-repositório (ele está privado), validar a comunicação serial e o broker, fazer
+validar a comunicação serial real do Proteus, repetir o percurso MQTT e fazer
 capturas reais das leituras variando, terminar o relatório e inserir no corpo
-dele o link público ou autorizado do vídeo. O vídeo ainda não foi gravado.
+dele o link público ou autorizado do vídeo. O repositório está público. O vídeo ainda não foi gravado e seu link precisa ser inserido no relatório após a gravação.
 Consulte o [checklist da entrega](docs/checklist-entrega.md).
