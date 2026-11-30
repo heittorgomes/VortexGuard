@@ -6,6 +6,17 @@
 
 **▶ [Abrir o vídeo completo com narração (2 min 44 s)](docs/media/vortexguard-explicacao.mp4)** — a prévia animada acima abre este MP4 completo, com narração, movimento suave das telas e visão geral do circuito, firmware C, MQTT, app Flutter, SimulIDE e evoluções.
 
+### Veja os três projetos no repositório
+
+O vídeo narrado apresenta a arquitetura e o funcionamento do VortexGuard. Para conferir as evidências visuais de cada componente, acesse:
+
+- **[Proteus em execução e integração com o app](docs/images/painel-evidencias-proteus.png)** — circuito, LCD, LEDs, COMPIM e cenários enviados pelo aplicativo.
+- **[SimulIDE em execução](docs/images/painel-evidencias-simulide.png)** — perfil manual original, com NORMAL, ATENÇÃO, PERIGO e E-STOP.
+- **[App VortexGuard com telemetria e comandos](docs/images/app-telemetria-proteus-2026-11-30.png)** — painel do aplicativo e controles remotos.
+- **[Todas as evidências de imagem](docs/images/README.md)** — demais capturas organizadas por componente.
+
+As imagens registram estados observados durante as validações dos simuladores. O vídeo publicado é uma apresentação narrada com movimento gráfico aplicado às telas; não é uma captura contínua de uma nova sessão ao vivo. Consulte os arquivos e os passos de execução abaixo para reproduzir os cenários no seu computador.
+
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
 [![Issues](https://img.shields.io/github/issues/heittorgomes/VortexGuard)](https://github.com/heittorgomes/VortexGuard/issues)
