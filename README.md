@@ -2,9 +2,9 @@
 
 > **Projeto em evolução contínua:** o VortexGuard é revisado e otimizado regularmente, com correções, novas funcionalidades, melhorias nas simulações e documentação atualizada. O histórico público registra cada etapa.
 
-[![Assistir à explicação do VortexGuard](docs/media/vortexguard-capa.png)](docs/media/vortexguard-explicacao.mp4)
+[![Prévia animada da apresentação do VortexGuard](docs/media/vortexguard-preview-animado.gif)](docs/media/vortexguard-explicacao.mp4)
 
-**▶ [Assistir ao vídeo narrado (2 min 42 s)](docs/media/vortexguard-explicacao.mp4)** — visão geral do circuito, firmware C, comunicação MQTT, aplicativo Flutter, SimulIDE, limites atuais e possíveis evoluções.
+**▶ [Abrir o vídeo completo com narração (2 min 44 s)](docs/media/vortexguard-explicacao.mp4)** — a prévia animada acima abre este MP4 completo, com narração, movimento suave das telas e visão geral do circuito, firmware C, MQTT, app Flutter, SimulIDE e evoluções.
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
