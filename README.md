@@ -23,9 +23,11 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
 - O gateway C compila com GCC UCRT64 e a biblioteca Mosquitto; o build Linux
   também passou no GitHub Actions.
 - Em 30/11/2026, o SimulIDE foi reaberto e iniciado com o HEX atual. Com RV1 e
-  RV2 em 550 Ω, o LCD mostrou 67 km/h e 989 hPa (`NORMAL`); variar RV2 para
+  RV2 em 550 Ω, o LCD mostrou 67 km/h e 989 hPa (`NORMAL`); com RV1 em 847 Ω,
+  o vento mudou para 22 km/h enquanto a pressão permaneceu em 989 hPa. RV2 em
   1000 Ω levou a leitura a 900 hPa (`SENSOR`). O circuito foi restaurado e salvo
-  no ponto normal. Isso valida a simulação manual, não a integração MQTT.
+  no ponto normal. Veja as [capturas do SimulIDE](docs/status-validacao.md).
+  Isso valida a operação manual, não a integração MQTT.
 - Os dois firmwares C e HEXs deste repositório foram sincronizados com a cópia
   compilada em 30/11/2026. O Proteus local ainda não foi validado em execução:
   a instalação apresentou exceção de acesso em `MSVCR120.DLL` ao abrir o projeto.
@@ -43,8 +45,9 @@ desenvolvido em Flutter/Dart; o site e os guias usam HTML e Markdown.
   ATmega em execução no Proteus; a rota real Proteus → gateway → app permanece
   sem validação.
 
-Veja [o registro detalhado de validação](docs/status-validacao.md).
-Veja também a [arquitetura e a função de cada pasta](docs/arquitetura.md).
+Veja [o registro detalhado de validação](docs/status-validacao.md) e a
+[integração SerialLoom](docs/serialloom.md). Veja também a
+[arquitetura e a função de cada pasta](docs/arquitetura.md).
 
 ## O que está no repositório
 
