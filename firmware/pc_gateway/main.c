@@ -73,9 +73,12 @@ static int serial_read_line(char *line, size_t capacity) {
         char value;
 #ifdef _WIN32
         DWORD received = 0;
-        if (!ReadFile(serial_handle, &value, 1, &received, NULL) ||
-            received == 0) {
+        if (!ReadFile(serial_handle, &value, 1, &received, NULL)) {
             return 0;
+        }
+        if (received == 0) {
+            Sleep(10);
+            continue;
         }
 #else
         if (read(serial_handle, &value, 1) != 1) {
