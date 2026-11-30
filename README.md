@@ -6,6 +6,8 @@
 
 **▶ [Abrir o vídeo completo com narração (2 min 44 s)](docs/media/vortexguard-explicacao.mp4)** — a prévia animada acima abre este MP4 completo, com narração, movimento suave das telas e visão geral do circuito, firmware C, MQTT, app Flutter, SimulIDE e evoluções.
 
+[▶ Assistir à montagem visual animada dos três projetos (18 s, sem narração)](docs/media/vortexguard-tres-projetos.mp4) — sequência com movimento sobre capturas reais documentadas do Proteus, SimulIDE e app.
+
 ### Veja os três projetos no repositório
 
 O vídeo narrado apresenta a arquitetura e o funcionamento do VortexGuard. Para conferir as evidências visuais de cada componente, acesse:
