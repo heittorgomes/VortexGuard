@@ -25,7 +25,7 @@ disciplina — é só um "quadro de avisos" entre as IAs.
 
 ## Em andamento
 
-*(vazio — nenhuma edição em andamento no momento)*
+- ChatGPT — 01/12/2026 (Brasília) — .github/workflows/monitor-ia.yml e docs/monitoramento-ia.md — criação de monitoramento independente; sem alterações no firmware.
 
 <!--
 Formato de entrada, se precisar registrar algo:
