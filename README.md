@@ -1,10 +1,13 @@
 # VortexGuard
 
+> **Manutenção e inovação contínuas — VortexGuard**
+> Revisão mensal planejada para o dia 5, com apoio automatizado do ChatGPT para correções, testes, documentação e protótipos educacionais. Claude (Anthropic) é previsto como segundo assistente de revisão, sujeito à configuração de sua integração e autorização. O proprietário mantém o controle das alterações e aprova a integração após validação. Conceitos experimentais não representam tecnologias comprovadas nem alegações de ineditismo mundial.
+
 **[🌐 Abrir apresentação interativa no GitHub Pages](https://heittorgomes.github.io/VortexGuard/)** · **[▶ Assistir à apresentação narrada](docs/media/vortexguard-explicacao.mp4)**
 
 No site você pode assistir ao vídeo e explorar uma demonstração web da lógica de classificação. Ela usa dados fictícios e não controla os simuladores; as capturas mostram os estados observados nos projetos.
 
-> **Projeto em evolução contínua:** o VortexGuard é revisado e otimizado regularmente, com correções, novas funcionalidades, melhorias nas simulações e documentação atualizada. O histórico público registra cada etapa.
+
 
 [![Prévia animada da apresentação do VortexGuard](docs/media/vortexguard-preview-animado.gif)](docs/media/vortexguard-explicacao.mp4)
 
