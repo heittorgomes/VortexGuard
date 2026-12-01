@@ -1,6 +1,6 @@
 # Política de privacidade — VortexGuard
 
-**Última atualização: 21 de outubro de 2026**
+**Última atualização: 1 de dezembro de 2026**
 
 O VortexGuard é um sistema experimental criado para detectar sinais
 atmosféricos associados a tornados e analisar a evolução de tempestades severas.
@@ -26,17 +26,25 @@ dados são usados, para que são usados e quais controles o usuário possui.
   necessária para usar o monitoramento local.
 - **Notificações:** as preferências de alertas são armazenadas no dispositivo
   para controlar quais notificações o usuário deseja receber.
+- **Conta (opcional):** o usuário pode criar uma conta com e-mail e senha
+  (via Firebase Authentication, serviço do Google) para identificar seus
+  relatos e preferências entre sessões. O VortexGuard armazena apenas o
+  e-mail informado e o identificador da conta gerado pelo Firebase; a senha
+  não é visível nem armazenada pelo aplicativo, apenas pelo serviço do
+  Firebase. Usar o aplicativo sem criar conta continua possível para o
+  monitoramento local.
 
-O aplicativo não exige criação de conta própria e não vende dados pessoais.
-O aplicativo não coleta contatos, fotos, mensagens ou conteúdo de outros
-aplicativos.
+O aplicativo não vende dados pessoais e não coleta contatos, fotos,
+mensagens ou conteúdo de outros aplicativos.
 
 ## Serviços de terceiros
 
 As consultas meteorológicas podem usar serviços externos, como Open-Meteo e
 MET Norway. Esses serviços podem receber a latitude e longitude necessárias
-para responder à consulta. O usuário deve consultar também as políticas desses
-serviços.
+para responder à consulta. A criação e o acesso à conta usam o Firebase
+Authentication (Google); o e-mail informado é processado pelo Firebase
+conforme a [política de privacidade do Google](https://policies.google.com/privacy).
+O usuário deve consultar também as políticas desses serviços.
 
 ## Segurança e retenção
 
@@ -58,10 +66,10 @@ Em uma emergência, siga as autoridades e procure abrigo adequado.
 ## Direitos e contato
 
 O usuário pode desativar a localização, desativar notificações, apagar o
-histórico local e deixar de usar a sincronização opcional nas configurações do
-dispositivo ou do aplicativo. Para dúvidas sobre esta política, o responsável
-pela publicação deverá substituir esta seção por um endereço de contato oficial
-antes do envio à Google Play.
+histórico local, excluir sua conta (e-mail e senha) e deixar de usar a
+sincronização opcional nas configurações do dispositivo ou do aplicativo.
+Para dúvidas sobre esta política ou para solicitar a exclusão da conta e dos
+dados associados, entre em contato pelo e-mail **heittorgomes@gmail.com**.
 
 ## Alterações
 
