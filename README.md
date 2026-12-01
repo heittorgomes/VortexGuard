@@ -10,6 +10,15 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
+## Próxima manutenção mensal — dezembro de 2026
+
+- **05/12/2026 — Claude:** pesquisa e sugestões, condicionadas à integração autorizada.
+- **06/12/2026, às 9h (Brasília) — ChatGPT:** revisão das sugestões disponíveis e proposta técnica.
+- **Via nuvem:** revisão do repositório e GitHub Actions sem necessidade de manter o PC ligado. Testes locais de Proteus, SimulIDE e áudio dependem de ambiente autorizado disponível.
+- Alterações de código somente após aprovação explícita do proprietário.
+
+[Consultar cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md)
+
 ## ▶ Assista à apresentação (6 min 11 s, com legendas)
 
 [![Prévia animada da apresentação do VortexGuard — clique para assistir](docs/media/vortexguard-preview-animado.gif)](https://heittorgomes.github.io/VortexGuard/#demonstracao)
