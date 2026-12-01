@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- Vídeo refeito com a Vee redesenhada em estilo anime 2D (contorno e cel-shading, cabelo com movimento, piscadas, expressões e gestos), cartões de capítulo, linhas de velocidade e arquivo mais leve para tocar liso no celular.
 - Nova apresentação em vídeo (6 min 11 s, 1080p, legendas na imagem): narradora Vee explica os três projetos, a lógica em C, serial, MQTT, comando remoto, requisitos e próximos passos. Substitui o vídeo anterior no mesmo endereço (`docs/media/vortexguard-explicacao.mp4`).
 - Quiz de 8 perguntas e seção “Para o professor e a turma” no site do GitHub Pages.
 - [Desafios em C para a turma](docs/desafios.md), testáveis no SimulIDE.
