@@ -1,5 +1,7 @@
 # VortexGuard
 
+> **Agenda de colaboração:** dia 5 — Claude: sugestões; dia 6, às 9h (Brasília) — ChatGPT: revisão e proposta mensal. Uma mudança por vez, somente após aprovação do proprietário. Status: SUGERIDO, APROVADO, IMPLEMENTADO, TESTADO (com evidência). Protótipos experimentais não implicam ineditismo mundial. A comunicação automática com Claude ainda depende de integração autorizada.
+
 > **Manutenção e inovação contínuas — VortexGuard**
 > Revisão mensal planejada para o dia 5, com apoio automatizado do ChatGPT para correções, testes, documentação e protótipos educacionais. Claude (Anthropic) é previsto como segundo assistente de revisão, sujeito à configuração de sua integração e autorização. O proprietário mantém o controle das alterações e aprova a integração após validação. Conceitos experimentais não representam tecnologias comprovadas nem alegações de ineditismo mundial.
 
