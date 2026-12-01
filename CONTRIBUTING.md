@@ -23,3 +23,10 @@
 - Não versionar credenciais, chaves ou arquivos de build.
 - Este é um protótipo didático: não descreva funções como prontas para alertas
   reais.
+
+## Créditos de contribuição assistida por IA
+
+- **ChatGPT (OpenAI):** contribuição técnica assistida em documentação, planejamento de manutenção, revisão de validações e criação do monitoramento independente no GitHub Actions (PRs #21, #23, #24 e #26).
+- **Claude (Anthropic):** colaboração técnica assistida, pesquisa e sugestões de manutenção.
+
+As contribuições de IA não substituem a autoria acadêmica nem a responsabilidade do proprietário. Siga o [protocolo de coordenação](COORDENACAO-IA.md) e preserve o [cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md).
