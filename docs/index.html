@@ -292,8 +292,12 @@
               <span class="lamp"><i id="lamp-yellow" class="yellow"></i>Amarelo</span>
               <span class="lamp"><i id="lamp-red" class="red"></i>Vermelho</span>
               <span class="lamp"><i id="lamp-blue" class="blue"></i>Azul</span>
-              <span id="demo-buzzer">Sirene: desligada</span>
+              <span id="demo-buzzer" role="status">Sirene: desligada</span>
             </div>
+            <div class="scenario-list" aria-label="Controle de áudio da demonstração">
+              <button type="button" id="demo-audio-toggle" aria-pressed="true">Silenciar buzina</button>
+            </div>
+            <p id="demo-audio-status" class="demo-footnote" role="status">Som habilitado. Selecione um cenário para liberar o áudio do navegador. Ajuste o volume do dispositivo.</p>
             <p class="demo-footnote">O firmware também calcula a queda de pressão ao longo do tempo. A entrada de queda deste painel é uma forma didática de explorar essa regra. O estado “TORNADO” no código é experimental; não detecta nem confirma tornados reais.</p>
           </article>
         </div>
@@ -528,6 +532,100 @@
         blue: document.getElementById('lamp-blue')
       };
 
+      // Buzzer virtual: som sintetizado localmente, sem arquivos externos.
+      const audioToggle = document.getElementById('demo-audio-toggle');
+      const audioStatus = document.getElementById('demo-audio-status');
+      const buzzer = document.getElementById('demo-buzzer');
+      let audioContext = null;
+      let activeTone = null;
+      let audioEnabled = true;
+      let alarmActive = false;
+      let audioError = false;
+
+      function stopBuzzer() {
+        if (!activeTone) return;
+        const { tone, pulse, level, modulation } = activeTone;
+        activeTone = null;
+        tone.stop();
+        pulse.stop();
+        tone.disconnect();
+        pulse.disconnect();
+        modulation.disconnect();
+        level.disconnect();
+      }
+
+      function syncBuzzer() {
+        const ready = audioContext && audioContext.state === 'running';
+        const shouldPlay = alarmActive && audioEnabled && ready && !document.hidden;
+        if (!shouldPlay) stopBuzzer();
+        if (shouldPlay && !activeTone) {
+          try {
+            const tone = audioContext.createOscillator();
+            const pulse = audioContext.createOscillator();
+            const level = audioContext.createGain();
+            const modulation = audioContext.createGain();
+            tone.type = 'triangle';
+            tone.frequency.value = 880;
+            pulse.type = 'sine';
+            pulse.frequency.value = 2;
+            level.gain.value = 0.045;
+            modulation.gain.value = 0.04;
+            tone.connect(level);
+            pulse.connect(modulation);
+            modulation.connect(level.gain);
+            level.connect(audioContext.destination);
+            tone.start();
+            pulse.start();
+            activeTone = { tone, pulse, level, modulation };
+          } catch (error) {
+            audioError = true;
+          }
+        }
+        const playing = Boolean(activeTone);
+        buzzer.textContent = !alarmActive ? 'Sirene: desligada' :
+          playing ? 'Sirene: ligada (com som)' :
+          !audioEnabled ? 'Sirene: ligada (silenciada)' : 'Sirene: ligada (sem áudio)';
+        audioStatus.textContent = !audioEnabled ? 'Som silenciado pelo usuário.' :
+          audioError ? 'Áudio indisponível. Tente outro navegador ou toque novamente no controle de som.' :
+          playing ? 'Buzina virtual em reprodução. Você pode silenciá-la.' :
+          ready ? 'Som habilitado. A buzina toca nos estados Perigo e Ramo experimental.' :
+          'Som habilitado. Selecione um cenário para liberar o áudio do navegador. Ajuste o volume do dispositivo.';
+      }
+
+      // Safari/iOS e outros navegadores exigem um gesto para liberar o áudio.
+      function unlockAudio() {
+        if (!audioEnabled) return;
+        try {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtor) throw new Error('Web Audio indisponível');
+          audioError = false;
+          if (!audioContext || audioContext.state === 'closed') {
+            audioContext = new AudioCtor();
+            audioContext.addEventListener('statechange', syncBuzzer);
+          }
+          if (audioContext.state !== 'running') {
+            audioContext.resume().then(syncBuzzer).catch(() => {
+              audioError = true;
+              syncBuzzer();
+            });
+          }
+        } catch (error) {
+          audioError = true;
+        }
+        syncBuzzer();
+      }
+
+      audioToggle.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        audioToggle.setAttribute('aria-pressed', String(audioEnabled));
+        audioToggle.textContent = audioEnabled ? 'Silenciar buzina' : 'Ativar buzina';
+        if (audioEnabled) unlockAudio();
+        else syncBuzzer();
+      });
+      document.addEventListener('visibilitychange', syncBuzzer);
+      window.addEventListener('pagehide', stopBuzzer);
+      window.addEventListener('pageshow', syncBuzzer);
+
       function updateDemo() {
         const w = Number(wind.value);
         const p = Number(pressure.value);
@@ -553,15 +651,22 @@
         if (key === 'prediction') lamps.blue.classList.add('on');
         if (key === 'danger') lamps.red.classList.add('on');
         if (key === 'rotation') { lamps.red.classList.add('on'); lamps.blue.classList.add('on'); }
-        document.getElementById('demo-buzzer').textContent = `Sirene: ${['danger', 'rotation'].includes(key) ? 'ligada' : 'desligada'}`;
+        alarmActive = ['danger', 'rotation'].includes(key);
+        syncBuzzer();
       }
 
-      [wind, pressure, drop].forEach(control => control.addEventListener('input', updateDemo));
+      [wind, pressure, drop].forEach(control => {
+        control.addEventListener('input', updateDemo);
+        control.addEventListener('click', unlockAudio);
+        control.addEventListener('pointerup', unlockAudio);
+        control.addEventListener('keyup', unlockAudio);
+      });
       document.querySelectorAll('[data-wind][data-pressure][data-drop]').forEach(button => {
         button.addEventListener('click', () => {
           wind.value = button.dataset.wind;
           pressure.value = button.dataset.pressure;
           drop.value = button.dataset.drop;
+          unlockAudio();
           updateDemo();
         });
       });
