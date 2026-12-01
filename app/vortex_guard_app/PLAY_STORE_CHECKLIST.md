@@ -9,19 +9,32 @@
 - Versão atual: `1.0.1` (código `2`).
 - Permissões declaradas: internet, localização aproximada/precisa e notificações.
 - Testes automatizados e `flutter analyze` sem erros no estado atual.
-- Política de privacidade inicial em `docs/privacy-policy.md`.
+- Firebase Authentication configurado e funcionando (projeto `vortexguard-pro`):
+  login/criação de conta com e-mail e senha.
+- Política de privacidade atualizada (conta/Firebase incluídos) e hospedada
+  em uma URL HTTPS pública:
+  [`docs/privacy-policy.md`](../../docs/privacy-policy.md) — link público:
+  <https://github.com/heittorgomes/VortexGuard/blob/main/docs/privacy-policy.md>.
+  Contato público: heittorgomes@gmail.com.
+- Rascunho da ficha de segurança dos dados em
+  [`docs/play-store-data-safety.md`](../../docs/play-store-data-safety.md),
+  para copiar no formulário oficial do Console quando a conta existir.
+- Pacote de teste (`.apk`, arm64) já compilado e anexado à
+  [Release v1.1](https://github.com/heittorgomes/VortexGuard/releases/tag/v1.1)
+  para instalação local — não é o formato de envio à Play Store (ver abaixo).
 
-## Bloqueios que exigem dados do responsável
+## Bloqueios que exigem dados/decisão do responsável
 
-- Criar ou acessar uma conta Google Play Console e concluir a verificação.
-- Definir um e-mail de suporte público e um endereço público para a política de
-  privacidade.
+- Criar ou acessar uma conta Google Play Console ($25 único) e concluir a
+  verificação.
 - Criar uma chave de assinatura de produção e guardar o arquivo e a senha fora
-  do repositório.
-- Preencher a ficha de segurança dos dados, classificação indicativa e público
-  alvo.
-- Criar ícone promocional de 512 x 512, imagem de destaque de 1024 x 500 e
-  pelo menos duas capturas de tela reais do aplicativo.
+  do repositório (a chave de debug não pode ser usada em uma publicação).
+- Preencher a ficha de segurança dos dados e a classificação indicativa
+  dentro do próprio formulário do Console (rascunho pronto, ver acima).
+- Decidir e criar a identidade visual: ícone do app (hoje usa o ícone padrão
+  do Flutter), ícone promocional de 512×512, imagem de destaque de 1024×500 e
+  pelo menos duas capturas de tela reais do aplicativo em uso. Isso depende
+  de uma decisão visual do responsável, não só de automação.
 - Confirmar se a conta pessoal está sujeita ao teste fechado exigido pela
   Google antes da produção.
 
