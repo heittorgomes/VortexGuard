@@ -207,11 +207,11 @@ O pacote inclui `vortexguard.exe` e as DLLs/arquivos necessários; não copie
 somente o executável. O binário não é versionado no Git.
 
 Um pacote Android (`.apk`, arquitetura arm64) também está disponível em
-[Releases](https://github.com/heittorgomes/VortexGuard/releases/latest). O
-login do app (Firebase) ainda depende de um projeto próprio a ser configurado
-pelo proprietário; o restante do app funciona normalmente. Uma versão iOS
-depende de build em Mac/Xcode ou serviço de build em nuvem com conta de
-desenvolvedor Apple, ainda não configurados.
+[Releases](https://github.com/heittorgomes/VortexGuard/releases/latest), com
+login/criação de conta via Firebase (projeto `vortexguard-pro`) já
+configurado e funcionando. Uma versão iOS depende de build em Mac/Xcode ou
+serviço de build em nuvem com conta de desenvolvedor Apple, ainda não
+configurados.
 
 ## Site e apresentação
 
