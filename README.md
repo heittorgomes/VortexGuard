@@ -20,6 +20,14 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 
 Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md). A autoria acadêmica indicada no início deste README permanece inalterada.
 
+## Cronograma permanente de evolução e melhorias
+
+- **Todo dia 5 — Claude:** pesquisa e publicação de sugestões em `claude/sugestao-AAAA-MM`, condicionadas ao acesso autorizado.
+- **Todo dia 6, às 9h (Brasília) — ChatGPT:** revisão técnica, validação e propostas de melhoria.
+- **Após aprovação de heittorgomes:** implementação por uma única IA, em branch separada, com testes e documentação.
+- **Preservação permanente:** manter este cronograma, os relatórios mensais, o histórico das melhorias e as funcionalidades aprovadas. Não remover, cancelar ou reverter melhorias ou agendamentos sem autorização explícita do proprietário; corrigir regressões mediante revisão e aprovação.
+- Atualizar a próxima data sem apagar o histórico. Seguir sempre o [protocolo de coordenação](COORDENACAO-IA.md) e o [plano de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md). A execução efetiva depende das automações externas e das permissões disponíveis.
+
 ## Próxima manutenção mensal — dezembro de 2026
 
 - **05/12/2026 — Claude:** pesquisa e sugestões, condicionadas à integração autorizada.
