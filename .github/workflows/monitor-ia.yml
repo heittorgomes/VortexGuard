@@ -1,0 +1,52 @@
+name: Monitoramento de manutenção IA
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - README.md
+      - COORDENACAO-IA.md
+      - docs/AI_MAINTENANCE_SCHEDULE.md
+      - .github/workflows/monitor-ia.yml
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar cronograma e coordenação
+        run: |
+          set -eu
+          test -s COORDENACAO-IA.md
+          grep -F 'Cronograma permanente de evolução e melhorias' README.md
+          grep -F 'Todo dia 5' README.md
+          grep -F 'Todo dia 6' README.md
+          grep -F 'Dia 5: Claude' docs/AI_MAINTENANCE_SCHEDULE.md
+          grep -F 'Dia 6: ChatGPT' docs/AI_MAINTENANCE_SCHEDULE.md
+  monthly-report:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar evidência mensal do Claude
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          export TZ=America/Sao_Paulo
+          day=$(date +%d)
+          month=$(date +%Y-%m)
+          if [ "$day" -lt 6 ]; then
+            echo 'Prazo mensal ainda não encerrado.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="claude/sugestao-$month"
+          path="docs/sugestoes/$month-sugestao.md"
+          if ! gh api "repos/$REPO/contents/$path" -f ref="$branch" --method GET --jq '.sha' > /dev/null; then
+            echo "::error::Relatório mensal ausente ou inacessível: $branch/$path"
+            exit 1
+          fi
+          echo "Relatório Claude localizado: $branch/$path" >> "$GITHUB_STEP_SUMMARY"
+          echo 'A execução externa do ChatGPT não é verificável por este workflow.' >> "$GITHUB_STEP_SUMMARY"
