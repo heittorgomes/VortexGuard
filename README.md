@@ -10,6 +10,16 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
+## Equipe responsável pela manutenção
+
+| Responsável | Função |
+|---|---|
+| [heittorgomes](https://github.com/heittorgomes) | Proprietário do repositório, coordenação e aprovação final das alterações. |
+| ChatGPT (OpenAI) | Assistente de revisão técnica, documentação, testes e propostas de manutenção. |
+| Claude (Anthropic) | Assistente de pesquisa, sugestões, revisão e manutenção técnica autorizada. |
+
+Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md). A autoria acadêmica indicada no início deste README permanece inalterada.
+
 ## Próxima manutenção mensal — dezembro de 2026
 
 - **05/12/2026 — Claude:** pesquisa e sugestões, condicionadas à integração autorizada.
