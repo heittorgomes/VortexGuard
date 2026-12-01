@@ -1,32 +1,7 @@
 # VortexGuard
 
-> **Agenda de colaboração:** dia 5 — Claude: sugestões; dia 6, às 9h (Brasília) — ChatGPT: revisão e proposta mensal. Uma mudança por vez, somente após aprovação do proprietário. Status: SUGERIDO, APROVADO, IMPLEMENTADO, TESTADO (com evidência). Protótipos experimentais não implicam ineditismo mundial. A comunicação automática com Claude ainda depende de integração autorizada.
-
-> **Manutenção e inovação contínuas — VortexGuard**
-> Revisão mensal planejada para o dia 5, com apoio automatizado do ChatGPT para correções, testes, documentação e protótipos educacionais. Claude (Anthropic) é previsto como segundo assistente de revisão, sujeito à configuração de sua integração e autorização. O proprietário mantém o controle das alterações e aprova a integração após validação. Conceitos experimentais não representam tecnologias comprovadas nem alegações de ineditismo mundial.
-
-**[🌐 Abrir apresentação interativa no GitHub Pages](https://heittorgomes.github.io/VortexGuard/)** · **[▶ Assistir à apresentação narrada](docs/media/vortexguard-explicacao.mp4)**
-
-No site você pode assistir ao vídeo e explorar uma demonstração web da lógica de classificação. Ela usa dados fictícios e não controla os simuladores; as capturas mostram os estados observados nos projetos.
-
-
-
-[![Prévia animada da apresentação do VortexGuard](docs/media/vortexguard-preview-animado.gif)](docs/media/vortexguard-explicacao.mp4)
-
-**▶ [Abrir o vídeo completo com narração (2 min 44 s)](docs/media/vortexguard-explicacao.mp4)** — a prévia animada acima abre este MP4 completo, com narração, movimento suave das telas e visão geral do circuito, firmware C, MQTT, app Flutter, SimulIDE e evoluções.
-
-[▶ Assistir à montagem visual animada dos três projetos (18 s, sem narração)](docs/media/vortexguard-tres-projetos.mp4) — sequência com movimento sobre capturas reais documentadas do Proteus, SimulIDE e app.
-
-### Veja os três projetos no repositório
-
-O vídeo narrado apresenta a arquitetura e o funcionamento do VortexGuard. Para conferir as evidências visuais de cada componente, acesse:
-
-- **[Proteus em execução e integração com o app](docs/images/painel-evidencias-proteus.png)** — circuito, LCD, LEDs, COMPIM e cenários enviados pelo aplicativo.
-- **[SimulIDE em execução](docs/images/painel-evidencias-simulide.png)** — perfil manual original, com NORMAL, ATENÇÃO, PERIGO e E-STOP.
-- **[App VortexGuard com telemetria e comandos](docs/images/app-telemetria-proteus-2026-11-30.png)** — painel do aplicativo e controles remotos.
-- **[Todas as evidências de imagem](docs/images/README.md)** — demais capturas organizadas por componente.
-
-As imagens registram estados observados durante as validações dos simuladores. O vídeo publicado é uma apresentação narrada com movimento gráfico aplicado às telas; não é uma captura contínua de uma nova sessão ao vivo. Consulte os arquivos e os passos de execução abaixo para reproduzir os cenários no seu computador.
+**Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
+Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury), feito por **Heittor Araujo Gomes** e **Lívia Villares Souza de Paula**.
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
@@ -34,6 +9,29 @@ As imagens registram estados observados durante as validações dos simuladores.
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
+
+## ▶ Assista à apresentação (6 min 11 s, com legendas)
+
+[![Prévia animada da apresentação do VortexGuard — clique para assistir](docs/media/vortexguard-preview-animado.gif)](https://heittorgomes.github.io/VortexGuard/#demonstracao)
+
+**[▶ Assistir no site do projeto](https://heittorgomes.github.io/VortexGuard/#demonstracao)** · [Abrir o MP4 no GitHub](docs/media/vortexguard-explicacao.mp4) · [Roteiro e texto da narração](docs/roteiro-video.md)
+
+A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **app VortexGuard** —, a lógica de classificação em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos. O vídeo é uma animação feita com o código e as capturas reais dos simuladores (30/11/2026); Vee é uma personagem original com voz sintetizada.
+
+## Para o professor e a turma
+
+| Quero… | Onde |
+|---|---|
+| Ver o projeto funcionando | [Vídeo](https://heittorgomes.github.io/VortexGuard/#demonstracao) e [evidências por componente](docs/images/README.md) |
+| Testar a lógica no navegador | [Demonstração interativa](https://heittorgomes.github.io/VortexGuard/#demonstracao) (dados fictícios) |
+| Testar o que aprendi | [Quiz rápido de 8 perguntas](https://heittorgomes.github.io/VortexGuard/#quiz) |
+| Modificar o firmware | [Desafios em C para a turma](docs/desafios.md) |
+| Rodar tudo no meu PC | [Execução local no Windows](docs/execucao-local.md) |
+| Conferir os requisitos da disciplina | [Requisitos e evidências](docs/requisitos.md) |
+| Apresentar o trabalho | [Roteiro com falas do Heittor e da Lívia](docs/roteiro-video.md#parte-2--apresentação-ao-vivo-heittor-e-lívia) |
+| Perguntar ou sugerir | [Abrir uma Issue](https://github.com/heittorgomes/VortexGuard/issues/new/choose) |
+
+## Sobre o projeto
 
 Sistema embarcado didático em C (trabalho final de Programação Procedimental):
 um ATmega328P lê vento e pressão (potenciômetros), classifica o risco de
@@ -123,6 +121,10 @@ Essas evidências confirmam a configuração e a lógica do áudio nos dois proj
 **SimulIDE —** projeto mantido no perfil manual original, nos estados NORMAL, ATENÇÃO, PERIGO e E-STOP:
 
 ![Painel de evidências do SimulIDE](docs/images/painel-evidencias-simulide.png)
+
+**App VortexGuard —** telemetria do circuito, nível de alerta e comandos remotos:
+
+![App VortexGuard recebendo a telemetria do Proteus](docs/images/app-telemetria-proteus-2026-11-30.png)
 
 ## Situação da validação (30/11/2026)
 
@@ -229,6 +231,15 @@ para resposta.
 O projeto não afirma que “não exista” no mercado um produto semelhante. A
 comparação documentada separa componentes comerciais e serviços oficiais já
 existentes do que ainda não foi implementado ou validado no VortexGuard.
+
+## Manutenção e colaboração
+
+> **Agenda de colaboração:** dia 5 — Claude: sugestões; dia 6, às 9h (Brasília) — ChatGPT: revisão e proposta mensal. Uma mudança por vez, somente após aprovação do proprietário. Status: SUGERIDO, APROVADO, IMPLEMENTADO, TESTADO (com evidência). Protótipos experimentais não implicam ineditismo mundial. A comunicação automática com Claude ainda depende de integração autorizada.
+
+> **Manutenção e inovação contínuas — VortexGuard**
+> Revisão mensal planejada para o dia 5, com apoio automatizado do ChatGPT para correções, testes, documentação e protótipos educacionais. Claude (Anthropic) é previsto como segundo assistente de revisão, sujeito à configuração de sua integração e autorização. O proprietário mantém o controle das alterações e aprova a integração após validação. Conceitos experimentais não representam tecnologias comprovadas nem alegações de ineditismo mundial.
+
+Consulte [o cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md).
 
 ## Licença
 
