@@ -5,6 +5,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 ## [Não lançado]
 
 ### Adicionado
+- Nova apresentação em vídeo (6 min 11 s, 1080p, legendas na imagem): narradora Vee explica os três projetos, a lógica em C, serial, MQTT, comando remoto, requisitos e próximos passos. Substitui o vídeo anterior no mesmo endereço (`docs/media/vortexguard-explicacao.mp4`).
+- Quiz de 8 perguntas e seção “Para o professor e a turma” no site do GitHub Pages.
+- [Desafios em C para a turma](docs/desafios.md), testáveis no SimulIDE.
+- Roteiro de apresentação reescrito com os nomes dos autores e falas divididas entre Heittor e Lívia.
 - Vídeo explicativo narrado em português na página inicial do repositório, com miniatura clicável e demonstração dos componentes.
 - Painéis de evidências do Proteus e do SimulIDE na documentação visual.
 - Seção sobre áudio: firmware com sirene em PD6 e componentes SOUNDER/AudioOut configurados nos simuladores.

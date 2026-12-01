@@ -42,7 +42,10 @@ alertas reais ou orientar decisões de segurança.
 
 ## Itens ainda necessários para a entrega acadêmica
 
-O repositório reúne os códigos-fonte, os dois projetos de simulação e a
-documentação. O repositório está público. Falta apenas gravar o vídeo e
-inserir o link dele no relatório.
+O repositório reúne os códigos-fonte, os dois projetos de simulação, a
+documentação e o vídeo de apresentação narrado
+([`docs/media/vortexguard-explicacao.mp4`](docs/media/vortexguard-explicacao.mp4),
+também no [site do projeto](https://heittorgomes.github.io/VortexGuard/#demonstracao)).
+O repositório está público. O link do vídeo deve constar no relatório entregue
+no Teams.
 Consulte o [checklist da entrega](docs/checklist-entrega.md).

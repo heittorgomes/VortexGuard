@@ -201,6 +201,23 @@
       section, .hero { padding-block: 1.2rem; }
       .card, .callout, .flow-item, .notice { break-inside: avoid; background: white; }
     }
+
+    .authors { color: var(--muted); margin: 0.4rem 0 1rem; }
+    .quiz { display: grid; gap: 1rem; }
+    .quiz-q { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 1rem 1.2rem; }
+    .quiz-q h3 { margin: 0 0 .7rem; font-size: 1.05rem; }
+    .quiz-q .opts { display: grid; gap: .5rem; }
+    .quiz-q button { text-align: left; padding: .65rem .9rem; border-radius: 10px; border: 1px solid var(--line); background: #0b1829; color: var(--text); font: inherit; cursor: pointer; }
+    .quiz-q button:hover:not([disabled]) { border-color: var(--cyan); }
+    .quiz-q button.right { border-color: var(--green); background: rgba(112,223,165,.15); }
+    .quiz-q button.wrong { border-color: var(--red); background: rgba(255,143,135,.12); }
+    .quiz-q .why { margin: .7rem 0 0; color: var(--muted); font-size: .95rem; }
+    .quiz-score { font-weight: 700; color: var(--cyan); min-height: 1.5em; }
+    .turma-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .turma-card { display: block; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); padding: 1.1rem; color: var(--text); text-decoration: none; }
+    .turma-card:hover { border-color: var(--cyan); }
+    .turma-card strong { display: block; margin-bottom: .4rem; }
+    .turma-card span { color: var(--muted); font-size: .95rem; }
   </style>
 </head>
 <body>
@@ -208,7 +225,9 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#inicio">VORTEXGUARD</a>
       <nav aria-label="Navegação principal">
-        <a href="#demonstracao">Demonstração</a>
+        <a href="#demonstracao">Vídeo e demonstração</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#turma">Para a turma</a>
         <a href="#funcionamento">Funcionamento</a>
         <a href="#simuladores">Simuladores</a>
         <a href="#mercado">Vida real</a>
@@ -224,6 +243,7 @@
         <span class="badge">Protótipo didático · validado em simulação</span>
         <p class="eyebrow">Monitoramento didático</p>
         <h1>Vento e pressão, observados em um protótipo.</h1>
+        <p class="authors">Trabalho final de Programação Procedimental (UFU) · <strong>Heittor Araujo Gomes</strong> e <strong>Lívia Villares Souza de Paula</strong> · Prof. Augusto Wohlgemuth Fleury</p>
         <p class="lead">
           O VortexGuard demonstra como um ATmega328P pode ler entradas
           analógicas simuladas e apresentar estados em um LCD, LEDs e buzzer.
@@ -243,18 +263,20 @@
       </section>
 
       <section id="demonstracao" aria-labelledby="demo-title">
-        <p class="eyebrow">Apresentação · sem gravação contínua da tela</p>
+        <p class="eyebrow">Apresentação narrada · animação com capturas reais</p>
         <h2 id="demo-title">Assista e experimente um cenário</h2>
-        <p class="section-intro">A apresentação narrada e esta demonstração ficam disponíveis diretamente no GitHub Pages. O painel abaixo ilustra a lógica de classificação do firmware; ele não se conecta ao Proteus, ao SimulIDE nem ao aplicativo instalado.</p>
+        <p class="section-intro">Assista à apresentação completa e depois teste a lógica do firmware no painel ao lado. O painel abaixo ilustra a lógica de classificação do firmware; ele não se conecta ao Proteus, ao SimulIDE nem ao aplicativo instalado.</p>
         <div class="showcase-grid">
           <article class="video-card">
-            <video controls playsinline preload="metadata" poster="media/vortexguard-capa.png" aria-label="Vídeo narrado de apresentação do VortexGuard">
+            <video controls playsinline preload="metadata" poster="media/vortexguard-capa.png" aria-label="Vídeo narrado de apresentação do VortexGuard, com legendas na imagem">
               <source src="media/vortexguard-explicacao.mp4" type="video/mp4">
               Seu navegador não reproduziu o vídeo. <a href="media/vortexguard-explicacao.mp4">Abrir o arquivo MP4</a>.
             </video>
             <div class="video-copy">
-              <h3>Visão geral narrada · 2 min 44 s</h3>
-              <p>Arquitetura, firmware C, Proteus, comunicação serial, gateway MQTT, app Flutter e SimulIDE, apresentados com animação e evidências visuais do projeto.</p>
+              <h3>Apresentação completa · 6 min 11 s · com legendas</h3>
+              <p>A narradora Vee explica os três projetos — Proteus, SimulIDE e app VortexGuard —, a lógica em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos.</p>
+              <p class="demo-footnote">Animação feita com o código e as capturas reais dos simuladores (30/11/2026). Vee é uma personagem original com voz sintetizada; não é gravação ao vivo da tela.</p>
+              <p><a href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/roteiro-video.md">Ler o roteiro e o texto da narração</a></p>
               <p><a href="media/vortexguard-tres-projetos.mp4">Ver montagem visual animada dos três componentes (18 s)</a></p>
             </div>
           </article>
@@ -305,6 +327,27 @@
           <a href="images/painel-evidencias-proteus.png">Evidências do Proteus e integração com o app</a>
           <a href="images/painel-evidencias-simulide.png">Evidências do SimulIDE</a>
           <a href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/execucao-local.md">Como reproduzir localmente no Windows</a>
+        </div>
+      </section>
+
+
+      <section id="quiz" aria-labelledby="quiz-title">
+        <p class="eyebrow">Teste seus conhecimentos</p>
+        <h2 id="quiz-title">Quiz rápido: você entendeu o VortexGuard?</h2>
+        <p class="section-intro">Oito perguntas sobre o vídeo e o código. As respostas aparecem na hora e nada é enviado para lugar nenhum.</p>
+        <div id="quiz-box" class="quiz"></div>
+        <p id="quiz-score" class="quiz-score" role="status"></p>
+        <div class="showcase-links"><button type="button" id="quiz-reset" class="button-link">Recomeçar o quiz</button></div>
+      </section>
+
+      <section id="turma" aria-labelledby="turma-title">
+        <p class="eyebrow">Para o professor e a turma</p>
+        <h2 id="turma-title">Explore, modifique e pergunte</h2>
+        <div class="turma-grid">
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/desafios.md"><strong>🧩 Desafios em C</strong><span>Histerese, média móvel, contador de alertas e um comando serial novo, testados no SimulIDE.</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/execucao-local.md"><strong>▶ Rodar no seu PC</strong><span>Passo a passo para abrir Proteus, SimulIDE, gateway e app no Windows.</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/requisitos.md"><strong>✅ Requisitos atendidos</strong><span>Serial, nuvem MQTT e acionamento remoto, com as evidências de cada um.</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/issues/new/choose"><strong>💬 Dúvidas e sugestões</strong><span>Abra uma Issue no GitHub: perguntas, ideias e erros encontrados são bem-vindos.</span></a>
         </div>
       </section>
 
@@ -671,6 +714,49 @@
         });
       });
       updateDemo();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const Q = [
+        ['Qual microcontrolador o VortexGuard usa?', ['ESP32', 'ATmega328P', 'STM32', 'PIC16F877A'], 1, 'É o ATmega328P de 8 bits, o mesmo chip do Arduino Uno, programado em C.'],
+        ['Qual a faixa de vento convertida pelo firmware?', ['0 a 100 km/h', '0 a 150 km/h', '0 a 255 km/h', '0 a 1023 km/h'], 1, 'vento = adc × 150 / 1023, então o ADC de 0 a 1023 vira 0 a 150 km/h.'],
+        ['Com 95 km/h e 1005 hPa, sem queda de pressão, qual é o nível?', ['NORMAL', 'ATENÇÃO', 'PERIGO', 'TORNADO'], 1, 'Vento acima de 80 km/h dá ATENÇÃO. PERIGO só acima de 110 km/h ou abaixo de 950 hPa; TORNADO exigiria pressão até 960 hPa.'],
+        ['Por que classify_risk testa PERIGO antes dos outros níveis?', ['Porque é mais rápido', 'Para que uma situação grave nunca seja mostrada como mais leve', 'Por causa do compilador', 'Não faz diferença'], 1, 'Os if são testados em ordem; testando do mais grave para o mais leve, o primeiro que bater é o mais severo.'],
+        ['Qual é o caminho da telemetria do Proteus até a nuvem?', ['ATmega → Wi-Fi → nuvem', 'ATmega → UART/COMPIM (COM5) → SerialLoom → gateway em C (COM6) → MQTT', 'ATmega → Bluetooth → app', 'ATmega → cartão SD → PC'], 1, 'O ATmega não tem rádio: a linha serial passa pelo COMPIM, pela ponte SerialLoom e pelo gateway em C, que publica no broker MQTT.'],
+        ['O que a letra “A” no fim da primeira linha do LCD indica?', ['Alarme ativo', 'Dados recebidos do app pela serial (modo RXD)', 'Atenção', 'ADC desligado'], 1, 'No modo RXD, vento e pressão vêm do simulador do app em vez dos potenciômetros.'],
+        ['Em qual projeto existe o botão E-STOP?', ['Só no Proteus', 'Só no SimulIDE', 'Nos dois', 'Só no app'], 1, 'O E-STOP didático (PD7) existe no SimulIDE. O Proteus é automático e recebe comandos pelo app.'],
+        ['O VortexGuard pode substituir os alertas do INMET e da Defesa Civil?', ['Sim', 'Não: é um protótipo didático em simulação', 'Só em cidades pequenas', 'Sim, se usar o app'], 1, 'Não há sensores reais calibrados nem validação: o projeto complementa o estudo, não substitui alertas oficiais.']
+      ];
+      const box = document.getElementById('quiz-box');
+      const score = document.getElementById('quiz-score');
+      let ok = 0, done = 0;
+      function build() {
+        ok = 0; done = 0; score.textContent = ''; box.innerHTML = '';
+        Q.forEach((q, i) => {
+          const d = document.createElement('div'); d.className = 'quiz-q';
+          d.innerHTML = `<h3>${i + 1}. ${q[0]}</h3><div class="opts"></div><p class="why" hidden></p>`;
+          const opts = d.querySelector('.opts');
+          const n = q[1].length, order = q[1].map((_, k) => (k + i * 3) % n);
+          order.forEach(j => {
+            const o = q[1][j];
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.dataset.k = j;
+            b.addEventListener('click', () => {
+              opts.querySelectorAll('button').forEach(x => x.disabled = true);
+              opts.querySelector(`[data-k="${q[2]}"]`).classList.add('right');
+              if (j === q[2]) ok++; else b.classList.add('wrong');
+              const w = d.querySelector('.why'); w.hidden = false; w.textContent = (j === q[2] ? 'Certo! ' : 'Quase. ') + q[3];
+              done++;
+              score.textContent = done === Q.length ? `Você acertou ${ok} de ${Q.length}. ${ok >= 6 ? 'Mandou bem!' : 'Assista ao vídeo de novo e tente outra vez.'}` : `Respondidas: ${done} de ${Q.length}`;
+            });
+            opts.appendChild(b);
+          });
+          box.appendChild(d);
+        });
+      }
+      document.getElementById('quiz-reset').addEventListener('click', build);
+      build();
     })();
   </script>
 </body>
