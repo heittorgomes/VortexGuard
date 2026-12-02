@@ -2,6 +2,7 @@
 
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
 Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury), feito por **Heittor Araujo Gomes** e **Lívia Villares Souza de Paula**.
+Ideia e implementação originais dos autores — ver [declaração de originalidade e ausência de plágio](docs/declaracao-originalidade.md).
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
