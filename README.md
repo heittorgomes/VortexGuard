@@ -11,6 +11,19 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
+## ⬇ Baixar agora
+
+| Arquivo | Link direto |
+|---|---|
+| **App Android** (.apk) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/app-arm64-v8a-release.apk) |
+| **App Windows** (.zip, assinado) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-App-Windows.zip) |
+| **Proteus + SimulIDE + SerialLoom** (.zip) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-Projetos-Completos.zip) |
+
+Com medo de baixar executáveis direto do repositório? Use o
+**[site do projeto](https://heittorgomes.github.io/VortexGuard/#downloads)** —
+mesmos arquivos, com explicação de cada um antes de baixar. Todo o código é
+público e pode ser conferido antes.
+
 ## Sobre o projeto
 
 Sistema embarcado didático em C (trabalho final de Programação Procedimental):
@@ -27,6 +40,8 @@ controla o circuito pela Internet.
 **[▶ Assistir no site do projeto](https://heittorgomes.github.io/VortexGuard/#demonstracao)** · [Abrir o MP4 no GitHub](docs/media/vortexguard-explicacao.mp4) · [Roteiro e texto da narração](docs/roteiro-video.md)
 
 A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **app VortexGuard** —, a lógica de classificação em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos. O vídeo é uma animação feita com o código e as capturas reais dos simuladores (30/11/2026); Vee é uma personagem original com voz sintetizada.
+
+**[▶ Gravação real da tela (28s, sem edição)](docs/media/vortexguard-demo-ao-vivo.mp4)** — ao vivo neste PC (01/12/2026): o vento e a pressão são alterados pelos controles do app, o alerta sobe de NORMAL para PERIGO em tempo real, o Proteus confirma os mesmos valores no LCD, e o SimulIDE aparece rodando de forma independente e manual.
 
 ## Os três componentes
 
