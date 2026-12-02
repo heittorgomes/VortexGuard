@@ -11,6 +11,7 @@ Ideia e implementação originais dos autores — ver [declaração de originali
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
+[![Originalidade verificada](https://img.shields.io/badge/originalidade-sem%20plágio%20conhecido-brightgreen)](docs/declaracao-originalidade.md)
 
 ## ⬇ Baixar agora
 
