@@ -41,7 +41,7 @@ controla o circuito pela Internet.
 
 A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **app VortexGuard** —, a lógica de classificação em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos. O vídeo é uma animação feita com o código e as capturas reais dos simuladores (30/11/2026); Vee é uma personagem original com voz sintetizada.
 
-**[▶ Gravação real da tela, narrada (83s)](docs/media/vortexguard-demo-ao-vivo.mp4)** — ao vivo neste PC (01/12/2026), com narração em voz sintetizada (pt-BR) explicando cada passo: o app e o Proteus lado a lado, o SerialLoom mencionado em segundo plano, o alerta subindo de NORMAL para ATENÇÃO e PERIGO conforme o vento aumenta pelo app, o Proteus confirmando cada estado no LCD, o retorno ao normal, e o SimulIDE rodando de forma independente ao final.
+**[▶ Gravação real da tela, narrada (83s)](docs/media/vortexguard-demo-ao-vivo.mp4)** — ao vivo neste PC (01/12/2026), com narração em voz sintetizada (pt-BR) explicando cada passo: o app e o Proteus lado a lado, o SerialLoom mencionado em segundo plano, o alerta subindo de NORMAL para ATENÇÃO e PERIGO conforme o vento aumenta pelo app, o Proteus confirmando cada estado no LCD, o retorno ao normal, e por fim o SimulIDE operado manualmente e ao vivo — o potenciômetro é girado na tela, sem app nem nuvem, e o LCD responde em tempo real até o estado PERIGO.
 
 ## Os três componentes
 
