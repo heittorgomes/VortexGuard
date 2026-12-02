@@ -2,24 +2,18 @@
 
 **Projeto:** VortexGuard — trabalho final de Programação Procedimental (UFU ·
 Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury).
-**Autores:** Heittor Araujo Gomes e Lívia Villares Souza de Paula.
 
-## Declaração
+**Autor do projeto e responsável pela simulação:** Heittor Araújo Gomes.
 
-A ideia do VortexGuard — um sistema embarcado de alerta local para condições
-climáticas severas, lendo vento e pressão, classificando o risco em C,
-comunicando por serial com o PC e disponibilizando os dados e o comando
-remoto por um app via nuvem MQTT — foi concebida por **Heittor Araujo
-Gomes**, para atender aos requisitos deste trabalho final (serial com o PC,
-dados na nuvem, acionamento remoto por Wi‑Fi/Bluetooth, documentação no
-GitHub). Lívia Villares Souza de Paula é coautora do trabalho entregue em
-dupla, conforme exigido pela disciplina, e concordou com a ideia e com o que
-já havia sido feito, mas não foi quem concebeu o conceito original do
-projeto. Não é a cópia de um projeto, artigo ou repositório de terceiros,
-nem a reentrega de um trabalho de outra turma ou de um colega.
+**Coautoria da entrega acadêmica:** Heittor Araújo Gomes e Lívia Villares Souza de Paula.
 
-O projeto **não contém plágio de código, documentação ou trabalho de
-terceiros**:
+## Declaração de Heittor Araújo Gomes
+
+Declaro que concebi o VortexGuard e fui responsável pela simulação do circuito. Minha contribuição foi integrar a leitura de vento e pressão, a classificação de risco em C e a comunicação do circuito com o aplicativo Flutter por meio de uma conexão serial, de um gateway em C e de MQTT. Desenvolvi essa proposta para o trabalho final da disciplina de Programação Procedimental da UFU, entregue em dupla com Lívia Villares Souza de Paula.
+
+Declaro, de boa-fé, que não apresentei trabalho de terceiros como meu. A pesquisa documentada abaixo não identificou indícios de plágio nos materiais públicos examinados.
+
+Sobre a implementação do projeto:
 
 - A lógica de classificação de risco, a máquina de estados, o protocolo
   serial entre o Proteus/SimulIDE e o PC, o gateway em C e o app Flutter
@@ -32,18 +26,11 @@ terceiros**:
 - Nenhum código-fonte proprietário ou de outro repositório foi copiado sem
   atribuição. Entre as ferramentas e bibliotecas identificadas no repositório estão Flutter, SimulIDE, Proteus e SerialLoom.
 
-## Uso de inteligência artificial (transparência total)
+## Uso de inteligência artificial
 
-Parte da implementação, documentação e manutenção deste repositório contou
-com assistentes de IA (Claude e ChatGPT) como ferramentas de
-desenvolvimento, sob supervisão constante dos autores — isso está descrito
-em detalhe no [`README.md`](../README.md#manutenção-e-colaboração) e no
-[protocolo de coordenação entre as IAs](../COORDENACAO-IA.md). O uso de IA
-como ferramenta de apoio ao código não é a mesma coisa que plágio: a ideia,
-os requisitos, as decisões de arquitetura e a validação final do que foi
-produzido são dos autores. Esta declaração documenta esse uso de forma
-aberta, em vez de escondê‑lo, exatamente para que não seja confundido com
-apropriação de trabalho alheio.
+Usei Claude e ChatGPT como apoio para otimizar o trabalho. O histórico do repositório registra assistência em partes da implementação, nos testes, na documentação e na manutenção. A concepção do projeto e a responsabilidade pela simulação são minhas.
+
+[Histórico de contribuições](https://github.com/heittorgomes/VortexGuard/commits/main/) · [Registro de coordenação entre assistentes](../COORDENACAO-IA.md)
 
 ## Verificação feita na internet (02/12/2026)
 
@@ -65,24 +52,34 @@ Entre os resultados examinados, a revisão identificou projetos com objetivos, n
 
 Nos resultados consultados, a revisão não identificou correspondência para as combinações de nomes de arquivos e identificadores pesquisadas.
 
-## Limite desta declaração
+## Comparação complementar com projetos públicos (02/12/2026)
 
-Esta declaração registra o relato dos autores sobre a origem do projeto. A busca manual cobre apenas os resultados consultados. Uma avaliação institucional de similaridade exigiria uma análise própria do código e da documentação.
+O antecedente mais próximo encontrado foi o **Early Cyclone Detector**, que os desenvolvedores datam de 2024. Ele também combina vento, pressão atmosférica, LCD e sirene. A descrição documenta um Arduino Mega com comunicação GSM. No VortexGuard, o circuito simulado se comunica por serial com um gateway em C e um aplicativo Flutter via MQTT. [Descrição e componentes do Early Cyclone Detector](https://www.bagresearch.co.in/early-cyclone-detector.php)
 
-## O que é este projeto: disciplina, TCC ou projeto pessoal?
+No GitHub, a estação **pws-iot** também mede vento e pressão e publica dados por MQTT. No YouTube, o vídeo **TRONIK AVENTUR 210** apresenta um alarme de tempestade com Arduino e sensor de pressão BMP180. [Repositório pws-iot](https://github.com/rkaczorek/pws-iot) · [Demonstração no YouTube](https://www.youtube.com/watch?v=3yuJU6RmgoY)
 
-Para deixar claro o tipo de trabalho que este repositório representa:
+A busca em resultados públicos indexados de redes sociais também encontrou o nome VortexGuard em outro contexto, o de segurança de redes. O acesso ao TikTok foi bloqueado. Publicações privadas e conteúdo sem indexação ficaram fora da revisão. [Ocorrência do nome no LinkedIn](https://ke.linkedin.com/in/stephen-njoroge-83b56b277)
 
-- **Não é um TCC** (Trabalho de Conclusão de Curso). Um TCC, no Brasil, é o
-  trabalho de encerramento de todo o curso de graduação, geralmente no
-  último ano, com banca avaliadora própria. Este projeto não é isso.
-- **É o trabalho final de uma disciplina**: Programação Procedimental
-  (FEELT31201), uma matéria específica do curso de Engenharia Elétrica da
-  UFU, com entrega em 01/12/2026. É "final" no sentido de ser a avaliação
-  de encerramento *dessa disciplina*, não do curso inteiro.
-- **Pode continuar existindo além da disciplina, por escolha dos autores.**
-  Nada impede que o VortexGuard seja mantido, ampliado ou usado como
-  portfólio pessoal depois da entrega e da nota — isso já está acontecendo
-  (app publicado, site, APK, builds assinados), mas é uma continuação
-  voluntária do projeto, não um requisito da disciplina nem parte da
-  entrega avaliada.
+Essas referências mostram que o princípio de monitorar vento e pressão para emitir alertas e o uso de MQTT em estações meteorológicas já eram conhecidos. Nos materiais examinados, não foi identificada evidência de que Heittor tenha extraído sua proposta de um deles. Uma busca pública, por si só, não determina a origem pessoal da ideia nem certifica a originalidade de todo o código.
+
+<a id="revisao-publica-autorizada"></a>
+
+## Revisão de fontes públicas autorizada pelo autor
+
+Em 2 de dezembro de 2026, Heittor Araújo Gomes solicitou e autorizou que o ChatGPT ampliasse a busca. A revisão combinou consultas pelo nome VortexGuard e por identificadores do projeto com buscas em português e inglês por simulação de alertas de vento e pressão com Proteus, SimulIDE, Flutter e MQTT.
+
+Além dos antecedentes citados acima, a estação *MQTT Simple Weather Station with Proteus Simulation* reúne simulação no Proteus, medições de vento e pressão e transmissão por MQTT para um painel em Raspberry Pi. O projeto *WindSense* monitora o vento e emite alertas por SMS. Esses exemplos documentam sobreposições técnicas concretas. [Estação simulada no Proteus](https://projects-raspberry.com/mqtt-simple-weather-station-with-proteus-simulation/) · [WindSense no GitHub](https://github.com/K2Sandy/WindSense)
+
+Nos resultados examinados, a revisão não identificou evidência de cópia do VortexGuard. O selo registra a data e o alcance desta pesquisa comparativa em fontes públicas. Uma certificação institucional de autoria ou uma auditoria linha a linha do código exigiria uma avaliação distinta.
+
+## Alcance da declaração
+
+Esta declaração reúne meu relato de autoria, o histórico de desenvolvimento e a comparação com as fontes públicas citadas. A busca abrangeu páginas e publicações acessíveis à época da revisão. Uma avaliação institucional de similaridade dependeria de uma análise específica do código e da documentação.
+
+## Continuidade e melhorias futuras
+
+O VortexGuard nasceu como trabalho final da disciplina de Programação Procedimental (FEELT31201), com entrega em 1º de dezembro de 2026. A classificação acadêmica corresponde a um projeto de disciplina, distinto de um TCC de graduação.
+
+Após a entrega, pretendo manter o projeto e publicar melhorias neste repositório oficial do VortexGuard. O plano de desenvolvimento reúne as propostas para versões futuras. O histórico de alterações registra o que foi implementado, permitindo distinguir a entrega acadêmica original das contribuições posteriores.
+
+[Plano de desenvolvimento](../ROADMAP.md) · [Histórico de alterações](../CHANGELOG.md)

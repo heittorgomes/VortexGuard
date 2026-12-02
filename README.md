@@ -1,8 +1,13 @@
 # VortexGuard
 
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
-Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury), feito por **Heittor Araujo Gomes** e **Lívia Villares Souza de Paula**.
-Ideia e implementação originais dos autores — ver [declaração de originalidade e ausência de plágio](docs/declaracao-originalidade.md).
+**Autor do projeto e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
+
+[![Revisão de fontes públicas em 02/12/2026](https://img.shields.io/badge/fontes%20p%C3%BAblicas-revisadas%20em%2002%2F12%2F2026-blue)](docs/declaracao-originalidade.md#revisao-publica-autorizada)
+
+A pedido e com autorização de Heittor, o ChatGPT pesquisou referências públicas para comparar o VortexGuard com projetos semelhantes. O selo leva às fontes, às semelhanças encontradas e aos limites da busca.
+
+**Créditos ao reutilizar.** Ao copiar ou distribuir o software, inteiro ou em parte substancial, inclua o aviso de direitos autorais e o aviso de permissão presentes na [licença MIT](LICENSE). Para citar o projeto em um relatório, apresentação ou adaptação, use: *VortexGuard — Heittor Araújo Gomes, 2026. [Repositório oficial](https://github.com/heittorgomes/VortexGuard).*
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
@@ -11,7 +16,6 @@ Ideia e implementação originais dos autores — ver [declaração de originali
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
-[![Originalidade verificada](https://img.shields.io/badge/originalidade-sem%20plágio%20conhecido-brightgreen)](docs/declaracao-originalidade.md)
 
 ## ⬇ Baixar agora
 
