@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:mqtt_client/mqtt_client.dart';
 import 'package:mqtt_client/mqtt_server_client.dart';
+
+import 'mqtt_endpoint.dart';
 
 class HardwareTelemetry {
   const HardwareTelemetry({
@@ -69,10 +72,14 @@ class HardwareTelemetry {
 }
 
 class HardwareTelemetryService {
-  /// Private MQTT endpoint; credentials supplied at runtime only.
+  /// Sem configuração, usa a demonstração pública (`broker.hivemq.com:1883`),
+  /// a mesma do gateway C. Para um broker privado com TLS, defina
+  /// `VG_MQTT_HOST` (compilação ou ambiente) e passe usuário e senha em
+  /// [connect] ou pelas variáveis de ambiente `VG_MQTT_USERNAME` e
+  /// `VG_MQTT_PASSWORD`. Veja [MqttEndpoint].
   HardwareTelemetryService({
     this.host = const String.fromEnvironment('VG_MQTT_HOST'),
-    this.port = const int.fromEnvironment('VG_MQTT_PORT', defaultValue: 8883),
+    this.port = const int.fromEnvironment('VG_MQTT_PORT'),
   });
 
   static const telemetryTopic = 'vortexguard/telemetry';
@@ -107,23 +114,43 @@ class HardwareTelemetryService {
 
   Stream<HardwareTelemetry> get telemetry => _telemetryController.stream;
 
+  /// Endpoint em uso depois de [connect]; `null` antes ou se a configuração
+  /// foi recusada.
+  MqttEndpoint? endpoint;
+
+  static String? _env(String name) {
+    if (kIsWeb) return null;
+    final value = Platform.environment[name];
+    return value == null || value.isEmpty ? null : value;
+  }
+
   Future<bool> connect({String? username, String? password}) async {
     if (kIsWeb) return false;
-    if (host.trim().isEmpty || host.toLowerCase() == 'broker.hivemq.com' ||
-        port != 8883) return false;
     if (_client?.connectionStatus?.state == MqttConnectionState.connected) {
       return true;
     }
-    if (username == null || username.isEmpty ||
-        password == null || password.isEmpty) return false;
+    final resolved = MqttEndpoint.resolve(
+      host: host.isNotEmpty ? host : (_env('VG_MQTT_HOST') ?? ''),
+      port: port,
+      username: username ?? _env('VG_MQTT_USERNAME'),
+      password: password ?? _env('VG_MQTT_PASSWORD'),
+    );
+    endpoint = resolved;
+    if (resolved == null) {
+      debugPrint('Configuração MQTT do VortexGuard recusada.');
+      return false;
+    }
     final client = MqttServerClient.withPort(
-      host,
+      resolved.host,
       'vortexguard-pro-${DateTime.now().millisecondsSinceEpoch}',
-      port,
+      resolved.port,
     );
     client.logging(on: false);
-    client.secure = true;
-    client.onBadCertificate = (_) => false;
+    if (resolved.isSecure) {
+      client.secure = true;
+      // Certificado inválido ou nome de servidor diferente: recusa.
+      client.onBadCertificate = (_) => false;
+    }
     // MQTT 3.1.1: o padrão da biblioteca (3.1) não é aceito por brokers em nuvem.
     client.setProtocolV311();
     client.keepAlivePeriod = 30;
@@ -135,7 +162,7 @@ class HardwareTelemetryService {
         .withClientIdentifier(client.clientIdentifier)
         .startClean();
     try {
-      await client.connect(username, password);
+      await client.connect(resolved.username, resolved.password);
     } on Object {
       debugPrint('MQTT do VortexGuard indisponível.');
       client.disconnect();

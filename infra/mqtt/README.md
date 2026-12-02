@@ -1,9 +1,29 @@
-# Private MQTT deployment (proposal, not deployed)
+# Broker MQTT privado (proposta, não implantado)
 
-Use a dedicated maintained Mosquitto instance on an authorized cloud host, preferably reachable only via private VPN. Do not expose port 1883. Install the example configuration as the sole listener configuration after reviewing the host defaults. Keep real password files, ACL identities, host details and private keys outside Git, readable only by the service and authorized administrators. Provision distinct accounts using interactive mosquitto_passwd and substitute the example identities in the private ACL. Use valid server certificates matching the hostname. Revoke accounts and disconnect existing sessions (restart if necessary); password reload alone does not revoke active connections.
+Modelo para o **modo seguro** descrito em [docs/seguranca-mqtt.md](../../docs/seguranca-mqtt.md).
+A apresentação da disciplina continua no modo de demonstração pública e não
+depende destes arquivos.
 
-Gateway C requires VG_MQTT_HOST, VG_MQTT_USERNAME, VG_MQTT_PASSWORD and VG_MQTT_CA_FILE; inject from a protected service environment, not command history or committed scripts. Never disable hostname verification. Do not ship shared credentials in Flutter packages. Public demo must use synthetic data without operational command access.
+- Use uma instância Mosquitto dedicada e atualizada, de preferência acessível só
+  por VPN. Não exponha a porta 1883.
+- `mosquitto.conf.example` escuta em `127.0.0.1:8883` por padrão; para clientes
+  remotos, troque pelo IP da interface da VPN.
+- Guarde senhas, identidades da ACL, endereço do servidor e chaves privadas fora
+  do Git, legíveis só pelo serviço e por administradores.
+- Crie contas distintas com `mosquitto_passwd` (interativo) e substitua as
+  identidades de exemplo em `acl.example`.
+- Use certificado de servidor válido para o nome do host. Revogar uma conta exige
+  desconectar as sessões ativas (reiniciar, se preciso).
 
-Acceptance gates (pending): reject anonymous and wrong credentials, wrong CA and hostname; verify viewer cannot publish commands, operator cannot publish telemetry, gateway cannot publish commands, authorized telemetry and commands round-trip, invalid and retained replay commands rejected, reconnection and revocation verified. Test Flutter, Windows launcher, Proteus serial and audio before merging. Keep SimulIDE independent. Rotate operational credentials after testing. No cloud host or deployment is claimed by this template.
+O gateway em C exige `VG_MQTT_HOST`, `VG_MQTT_USERNAME`, `VG_MQTT_PASSWORD` e
+`VG_MQTT_CA_FILE`, injetados pelo ambiente do serviço. Nunca desative a
+verificação do nome do servidor e não distribua credenciais compartilhadas no app.
 
-Reference: https://mosquitto.org/man/mosquitto-conf-5.html (configuration and ACL semantics). Project attribution and license remain unchanged.
+**Critérios de aceite pendentes:** recusar acesso anônimo, credenciais erradas,
+CA e nome de servidor errados; confirmar que o leitor não publica comandos, o
+operador não publica telemetria e o gateway não publica comandos; telemetria e
+comandos autorizados chegam ao destino; comandos inválidos e retidos são
+recusados; reconexão e revogação verificadas. Depois dos testes, troque as
+credenciais usadas.
+
+Referência: <https://mosquitto.org/man/mosquitto-conf-5.html>.
