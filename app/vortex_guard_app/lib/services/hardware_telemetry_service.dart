@@ -69,14 +69,10 @@ class HardwareTelemetry {
 }
 
 class HardwareTelemetryService {
-  /// Broker MQTT em nuvem por padrão (o mesmo do gateway C). Para um broker
-  /// local, compile com `--dart-define=VG_MQTT_HOST=127.0.0.1`.
+  /// Private MQTT endpoint; credentials supplied at runtime only.
   HardwareTelemetryService({
-    this.host = const String.fromEnvironment(
-      'VG_MQTT_HOST',
-      defaultValue: 'broker.hivemq.com',
-    ),
-    this.port = const int.fromEnvironment('VG_MQTT_PORT', defaultValue: 1883),
+    this.host = const String.fromEnvironment('VG_MQTT_HOST'),
+    this.port = const int.fromEnvironment('VG_MQTT_PORT', defaultValue: 8883),
   });
 
   static const telemetryTopic = 'vortexguard/telemetry';
@@ -111,17 +107,23 @@ class HardwareTelemetryService {
 
   Stream<HardwareTelemetry> get telemetry => _telemetryController.stream;
 
-  Future<bool> connect() async {
+  Future<bool> connect({String? username, String? password}) async {
     if (kIsWeb) return false;
+    if (host.trim().isEmpty || host.toLowerCase() == 'broker.hivemq.com' ||
+        port != 8883) return false;
     if (_client?.connectionStatus?.state == MqttConnectionState.connected) {
       return true;
     }
+    if (username == null || username.isEmpty ||
+        password == null || password.isEmpty) return false;
     final client = MqttServerClient.withPort(
       host,
       'vortexguard-pro-${DateTime.now().millisecondsSinceEpoch}',
       port,
     );
     client.logging(on: false);
+    client.secure = true;
+    client.onBadCertificate = (_) => false;
     // MQTT 3.1.1: o padrão da biblioteca (3.1) não é aceito por brokers em nuvem.
     client.setProtocolV311();
     client.keepAlivePeriod = 30;
@@ -133,9 +135,9 @@ class HardwareTelemetryService {
         .withClientIdentifier(client.clientIdentifier)
         .startClean();
     try {
-      await client.connect();
-    } on Object catch (error) {
-      debugPrint('MQTT do VortexGuard indisponível: $error');
+      await client.connect(username, password);
+    } on Object {
+      debugPrint('MQTT do VortexGuard indisponível.');
       client.disconnect();
       return false;
     }
@@ -151,6 +153,7 @@ class HardwareTelemetryService {
 
   void _handleUpdates(List<MqttReceivedMessage<MqttMessage>> messages) {
     for (final message in messages) {
+      if (message.topic != telemetryTopic || message.payload is! MqttPublishMessage) continue;
       final publishMessage = message.payload as MqttPublishMessage;
       final text = MqttPublishPayload.bytesToStringAsString(
         publishMessage.payload.message,
