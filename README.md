@@ -5,6 +5,7 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
+[![Release Android](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Android%20%28apk%29)](https://github.com/heittorgomes/VortexGuard/releases/latest)
 [![Issues](https://img.shields.io/github/issues/heittorgomes/VortexGuard)](https://github.com/heittorgomes/VortexGuard/issues)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
@@ -35,6 +36,15 @@ A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **
 | **Projeto SimulIDE** (perfil manual) | [`VortexGuard_RXD_4LED_FINAL.sim1`](VortexGuard_RXD_4LED_FINAL.sim1) + [`firmware/atmega328p/main_simulide.c`](firmware/atmega328p/main_simulide.c) | Potenciômetros ajustados à mão, LCD, 4 LEDs, buzzer e botão E-STOP. Funciona sozinho. |
 | **App VortexGuard** | Código: [`app/vortex_guard_app/`](app/vortex_guard_app/) · **Download:** [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest) (Windows e Android) | Mostra a telemetria do circuito, envia comandos (Buzzer/Demo) e tem o **Simulador → Proteus**, que envia vento e pressão ao ATmega. |
 | Gateway em C | [`firmware/pc_gateway/main.c`](firmware/pc_gateway/main.c) | Ponte COM6 ↔ MQTT (`broker.hivemq.com`), grava CSV e repassa comandos ao ATmega. |
+
+**Quem baixa o APK Android** encontra, na mesma página de
+[Releases](https://github.com/heittorgomes/VortexGuard/releases/latest), o
+pacote `VortexGuard-Projetos-Completos.zip` com o projeto Proteus, o projeto
+SimulIDE, o firmware e o gateway + guia do SerialLoom juntos numa pasta só —
+para rodar no PC Windows enquanto acompanha pelo celular. Resumindo o
+controle de cada simulador: o **Proteus** é comandado automaticamente pelo
+app (cartão **Simulador → Proteus**); o **SimulIDE** continua manual,
+ajustado nos próprios potenciômetros/E-STOP da tela do simulador.
 
 ## Quero entender rápido / quero chegar direto a algo
 
@@ -220,7 +230,17 @@ configurados.
 > telemetria desse circuito por MQTT pela internet e envia comandos de
 > volta. Sem um PC Windows rodando a cadeia completa em algum lugar, o app
 > Android abre e funciona normalmente (login, interface), mas não mostra
-> dados reais de nenhum circuito.
+> dados reais de nenhum circuito. Para rodar a cadeia completa, baixe
+> também `VortexGuard-Projetos-Completos.zip` na mesma página de Releases
+> (Proteus + SimulIDE + gateway + guia do SerialLoom).
+
+`vortexguard.exe` e `vortexguard-gateway.exe` são assinados digitalmente
+(certificado autoassinado, autor Heittor Araujo Gomes — certificado público
+em [`docs/vortexguard-code-signing.cer`](docs/vortexguard-code-signing.cer)).
+Por não vir de uma autoridade certificadora comercial, o Windows SmartScreen
+e alguns antivírus ainda podem alertar sobre "editor desconhecido" — isso é
+reputação padrão para qualquer executável sem certificado pago, não uma
+detecção real de vírus.
 
 ## Site e apresentação
 
