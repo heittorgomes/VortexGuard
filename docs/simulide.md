@@ -24,6 +24,15 @@ O E-STOP existe apenas no perfil SimulIDE; o perfil Proteus não o contém.
 
 ## Estado da validação
 
+Validado em 30/11/2026: o arquivo atual foi reaberto, o log mostrou
+`Firmware successfully loaded` e a simulação ficou em `Running`. Girando
+RV1 e RV2 durante a execução, os quatro estados responderam como previsto —
+`NORMAL` (LED verde), `ATENÇÃO` (LED amarelo), `PERIGO` (LED vermelho) e o
+E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul). Detalhes, horários e
+capturas de tela em [status-validacao.md](status-validacao.md).
+
+### Medição adicional dos estados e da saída de áudio
+
 O circuito atual foi reaberto no SimulIDE 1.1.0-SR2 no Windows. O log confirmou
 o carregamento do firmware. Com os ajustes salvos, o LCD indicou vento de
 67 km/h, pressão 989 e estado NORMAL, com o LED verde aceso.

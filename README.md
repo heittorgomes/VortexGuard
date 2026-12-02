@@ -1,41 +1,52 @@
 # VortexGuard
 
+[![Integridade autoral - revisao documental](https://img.shields.io/badge/Integridade%20autoral-revis%C3%A3o%20documental-183B56)](docs/integridade-autoral.md)
+[Politica de integridade autoral](docs/integridade-autoral.md)
+
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
-Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury), feito por **Heittor Araujo Gomes** e **Lívia Villares Souza de Paula**.
+**Autor do projeto, criador do aplicativo VortexGuard e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
+
+**Que tipo de projeto é o VortexGuard?** Na UFU, foi o trabalho final da disciplina de Programação Procedimental (FEELT31201). Um TCC seria uma etapa acadêmica futura, ainda sem formalização. Depois da graduação, Heittor pretende continuar desenvolvendo o VortexGuard voluntariamente como projeto pessoal e profissional ao longo da carreira. Os ensaios com sensores físicos em áreas abertas fazem parte desse plano.
+
+[Baixar o PDF sobre autoria, pesquisa de plágio e continuidade](docs/VortexGuard-autoria-e-continuidade.pdf)
+
+[![Revisão de fontes públicas em 02/12/2026](https://img.shields.io/badge/fontes%20p%C3%BAblicas-revisadas%20em%2002%2F12%2F2026-blue)](docs/declaracao-originalidade.md#revisao-publica-autorizada)
+
+A pedido e com autorização de Heittor, o ChatGPT pesquisou referências públicas para comparar o VortexGuard com projetos semelhantes. O selo leva às fontes, às semelhanças encontradas e aos limites da busca.
+
+**Créditos ao reutilizar.** Ao copiar ou distribuir o software, inteiro ou em parte substancial, inclua o aviso de direitos autorais e o aviso de permissão presentes na [licença MIT](LICENSE). Para citar o projeto em um relatório, apresentação ou adaptação, use: *VortexGuard — Heittor Araújo Gomes, 2026. [Repositório oficial](https://github.com/heittorgomes/VortexGuard).*
 
 [![Validação](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Windows)](https://github.com/heittorgomes/VortexGuard/releases/latest)
+[![Release Android](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?label=app%20Android%20%28apk%29)](https://github.com/heittorgomes/VortexGuard/releases/latest)
 [![Issues](https://img.shields.io/github/issues/heittorgomes/VortexGuard)](https://github.com/heittorgomes/VortexGuard/issues)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
-## Equipe responsável pela manutenção
+O circuito no **Proteus** troca dados e comandos com o aplicativo. O circuito no **SimulIDE** é uma demonstração manual independente. Heittor estuda uma etapa futura com sensores físicos em áreas abertas. [Plano de evolução](ROADMAP.md) · [Certificado declaratório de autoria](docs/certificado-declaratorio.md)
 
-| Responsável | Função |
+## ⬇ Baixar agora
+
+| Arquivo | Link direto |
 |---|---|
-| [heittorgomes](https://github.com/heittorgomes) | Proprietário do repositório, coordenação e aprovação final das alterações. |
-| ChatGPT (OpenAI) | Assistente de revisão técnica, documentação, testes e propostas de manutenção. |
-| Claude (Anthropic) | Assistente de pesquisa, sugestões, revisão e manutenção técnica autorizada. |
+| **App Android** (.apk) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/app-arm64-v8a-release.apk) |
+| **App Windows** (.zip, assinado) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-App-Windows.zip) |
+| **Proteus + SimulIDE + SerialLoom** (.zip) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-Projetos-Completos.zip) |
 
-Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md). A autoria acadêmica indicada no início deste README permanece inalterada.
+Com medo de baixar executáveis direto do repositório? Use o
+**[site do projeto](https://heittorgomes.github.io/VortexGuard/#downloads)** —
+mesmos arquivos, com explicação de cada um antes de baixar. Todo o código é
+público e pode ser conferido antes.
 
-## Cronograma permanente de evolução e melhorias
+## Sobre o projeto
 
-- **Todo dia 5 — Claude:** pesquisa e publicação de sugestões em `claude/sugestao-AAAA-MM`, condicionadas ao acesso autorizado.
-- **Todo dia 6, às 9h (Brasília) — ChatGPT:** revisão técnica, validação e propostas de melhoria.
-- **Após aprovação de heittorgomes:** implementação por uma única IA, em branch separada, com testes e documentação.
-- **Preservação permanente:** manter este cronograma, os relatórios mensais, o histórico das melhorias e as funcionalidades aprovadas. Não remover, cancelar ou reverter melhorias ou agendamentos sem autorização explícita do proprietário; corrigir regressões mediante revisão e aprovação.
-- Atualizar a próxima data sem apagar o histórico. Seguir sempre o [protocolo de coordenação](COORDENACAO-IA.md) e o [plano de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md). A execução efetiva depende das automações externas e das permissões disponíveis.
-
-## Próxima manutenção mensal — dezembro de 2026
-
-- **05/12/2026 — Claude:** pesquisa e sugestões, condicionadas à integração autorizada.
-- **06/12/2026, às 9h (Brasília) — ChatGPT:** revisão das sugestões disponíveis e proposta técnica.
-- **Via nuvem:** revisão do repositório e GitHub Actions sem necessidade de manter o PC ligado. Testes locais de Proteus, SimulIDE e áudio dependem de ambiente autorizado disponível.
-- Alterações de código somente após aprovação explícita do proprietário.
-
-[Consultar cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md)
+Sistema embarcado didático em C (trabalho final de Programação Procedimental):
+um ATmega328P lê vento e pressão (potenciômetros), classifica o risco de
+tempestade e aciona LCD, quatro LEDs e buzzer. No Proteus, o circuito se
+comunica com o PC pela serial (COMPIM + SerialLoom), um gateway em C publica os
+dados em um broker MQTT na nuvem e o **app VortexGuard** mostra as leituras e
+controla o circuito pela Internet.
 
 ## ▶ Assista à apresentação (6 min 11 s, com legendas)
 
@@ -45,7 +56,28 @@ Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md). A autor
 
 A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **app VortexGuard** —, a lógica de classificação em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos. O vídeo é uma animação feita com o código e as capturas reais dos simuladores (30/11/2026); Vee é uma personagem original com voz sintetizada.
 
-## Para o professor e a turma
+**[▶ Gravação real da tela, narrada (83s)](docs/media/vortexguard-demo-ao-vivo.mp4)** — ao vivo neste PC (01/12/2026), com narração em voz sintetizada (pt-BR) explicando cada passo: o app e o Proteus lado a lado, o SerialLoom mencionado em segundo plano, o alerta subindo de NORMAL para ATENÇÃO e PERIGO conforme o vento aumenta pelo app, o Proteus confirmando cada estado no LCD, o retorno ao normal, e por fim o SimulIDE operado manualmente e ao vivo — o potenciômetro é girado na tela, sem app nem nuvem, e o LCD responde em tempo real até o estado PERIGO.
+
+## Componentes do projeto e ferramentas de conexão
+
+| Componente | Arquivo | O que faz |
+|---|---|---|
+| **Projeto Proteus** | [`VortexGuard_RXD_4LED.pdsprj`](VortexGuard_RXD_4LED.pdsprj) + [`firmware/atmega328p/main_proteus.c`](firmware/atmega328p/main_proteus.c) | Leitura automática dos potenciômetros, LCD, 4 LEDs, buzzer e COMPIM em COM5. Integra com o app. |
+| **Projeto SimulIDE** (perfil manual) | [`VortexGuard_RXD_4LED_FINAL.sim1`](VortexGuard_RXD_4LED_FINAL.sim1) + [`firmware/atmega328p/main_simulide.c`](firmware/atmega328p/main_simulide.c) | Potenciômetros ajustados à mão, LCD, 4 LEDs, buzzer e botão E-STOP. Funciona sozinho. |
+| **App VortexGuard** | Código: [`app/vortex_guard_app/`](app/vortex_guard_app/) · **Download:** [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest) (Windows e Android) | Mostra a telemetria do circuito, envia comandos (Buzzer/Demo) e tem o **Simulador → Proteus**, que envia vento e pressão ao ATmega. |
+| SerialLoom | [Configuração da ponte](docs/serialloom.md) | Cria o par de portas virtuais COM5 e COM6 entre o Proteus e o gateway. |
+| Gateway em C | [`firmware/pc_gateway/main.c`](firmware/pc_gateway/main.c) | Ponte COM6 ↔ MQTT (`broker.hivemq.com`), grava CSV e repassa comandos ao ATmega. |
+
+**Quem baixa o APK Android** encontra, na mesma página de
+[Releases](https://github.com/heittorgomes/VortexGuard/releases/latest), o
+pacote `VortexGuard-Projetos-Completos.zip` com o projeto Proteus, o projeto
+SimulIDE, o firmware e o gateway + guia do SerialLoom juntos numa pasta só —
+para rodar no PC Windows enquanto acompanha pelo celular. Resumindo o
+controle de cada simulador: o **Proteus** é comandado automaticamente pelo
+app (cartão **Simulador → Proteus**); o **SimulIDE** continua manual,
+ajustado nos próprios potenciômetros/E-STOP da tela do simulador.
+
+## Quero entender rápido / quero chegar direto a algo
 
 | Quero… | Onde |
 |---|---|
@@ -57,24 +89,6 @@ A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **
 | Conferir os requisitos da disciplina | [Requisitos e evidências](docs/requisitos.md) |
 | Apresentar o trabalho | [Roteiro com falas do Heittor e da Lívia](docs/roteiro-video.md#parte-2--apresentação-ao-vivo-heittor-e-lívia) |
 | Perguntar ou sugerir | [Abrir uma Issue](https://github.com/heittorgomes/VortexGuard/issues/new/choose) |
-
-## Sobre o projeto
-
-Sistema embarcado didático em C (trabalho final de Programação Procedimental):
-um ATmega328P lê vento e pressão (potenciômetros), classifica o risco de
-tempestade e aciona LCD, quatro LEDs e buzzer. No Proteus, o circuito se
-comunica com o PC pela serial (COMPIM + SerialLoom), um gateway em C publica os
-dados em um broker MQTT na nuvem e o **app VortexGuard** mostra as leituras e
-controla o circuito pela Internet.
-
-## Os três componentes
-
-| Componente | Arquivo | O que faz |
-|---|---|---|
-| **Projeto Proteus** | [`VortexGuard_RXD_4LED.pdsprj`](VortexGuard_RXD_4LED.pdsprj) + [`firmware/atmega328p/main_proteus.c`](firmware/atmega328p/main_proteus.c) | Leitura automática dos potenciômetros, LCD, 4 LEDs, buzzer e COMPIM em COM5. Integra com o app. |
-| **Projeto SimulIDE** (perfil manual) | [`VortexGuard_RXD_4LED_FINAL.sim1`](VortexGuard_RXD_4LED_FINAL.sim1) + [`firmware/atmega328p/main_simulide.c`](firmware/atmega328p/main_simulide.c) | Potenciômetros ajustados à mão, LCD, 4 LEDs, buzzer e botão E-STOP. Funciona sozinho. |
-| **App VortexGuard** | Código: [`app/vortex_guard_app/`](app/vortex_guard_app/) · **Download Windows:** [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest) | Mostra a telemetria do circuito, envia comandos (Buzzer/Demo) e tem o **Simulador → Proteus**, que envia vento e pressão ao ATmega. |
-| Gateway em C | [`firmware/pc_gateway/main.c`](firmware/pc_gateway/main.c) | Ponte COM6 ↔ MQTT (`broker.hivemq.com`), grava CSV e repassa comandos ao ATmega. |
 
 ## Como colocar tudo para funcionar (Proteus + app)
 
@@ -125,7 +139,7 @@ O mesmo script aceita `-Profile SimulIDE` ou `-Profile All`. O perfil Proteus in
 | [Issues](https://github.com/heittorgomes/VortexGuard/issues?q=is%3Aissue) | Bugs encontrados e corrigidos (fechados) e o roadmap: sensores reais, ESP32, MQTT seguro, rede de detecção, integração INMET/Cemaden |
 | [Pull Requests](https://github.com/heittorgomes/VortexGuard/pulls?q=is%3Apr) | Mudanças revisadas antes de entrar em `main` |
 | [Actions](https://github.com/heittorgomes/VortexGuard/actions) | A cada envio: compila os firmwares AVR e o gateway com `-Werror`, roda `flutter analyze`/`flutter test` e gera o app Windows |
-| [Releases](https://github.com/heittorgomes/VortexGuard/releases) | App VortexGuard para Windows pronto para baixar |
+| [Releases](https://github.com/heittorgomes/VortexGuard/releases) | App VortexGuard para Windows e Android pronto para baixar |
 | [CHANGELOG](CHANGELOG.md) · [Como contribuir](CONTRIBUTING.md) | Histórico de versões e fluxo de trabalho |
 
 ## Evolução contínua
@@ -168,6 +182,7 @@ Essas evidências confirmam a configuração e a lógica do áudio nos dois proj
   UART↔COMPIM, potenciômetros e LED azul. Detalhes em
   [status-validacao.md](docs/status-validacao.md); requisitos da disciplina em
   [requisitos.md](docs/requisitos.md).
+
 ## O que está no repositório
 
 - `VortexGuard_RXD_4LED_FINAL.sim1` — circuito do SimulIDE.
@@ -225,12 +240,38 @@ Instruções detalhadas:
 - [Validação e limitações](docs/status-validacao.md)
 - [Arquitetura e função das pastas](docs/arquitetura.md)
 
-## Aplicativo Windows
+## Aplicativo Windows e Android
 
 O workflow do GitHub Actions compila o aplicativo para Windows e, na branch
 `main`, publica o diretório de execução como artefato baixável da execução.
 O pacote inclui `vortexguard.exe` e as DLLs/arquivos necessários; não copie
 somente o executável. O binário não é versionado no Git.
+
+Um pacote Android (`.apk`, arquitetura arm64) também está disponível em
+[Releases](https://github.com/heittorgomes/VortexGuard/releases/latest), com
+login/criação de conta via Firebase (projeto `vortexguard-pro`) já
+configurado e funcionando. Uma versão iOS depende de build em Mac/Xcode ou
+serviço de build em nuvem com conta de desenvolvedor Apple, ainda não
+configurados.
+
+> **Importante para quem instala o APK:** o app, sozinho, não roda o
+> circuito. Proteus, SimulIDE, SerialLoom e o gateway em C existem só para
+> Windows e continuam rodando no PC de quem está demonstrando o projeto. O
+> app (Windows ou Android) é apenas o painel remoto: ele assina a
+> telemetria desse circuito por MQTT pela internet e envia comandos de
+> volta. Sem um PC Windows rodando a cadeia completa em algum lugar, o app
+> Android abre e funciona normalmente (login, interface), mas não mostra
+> dados reais de nenhum circuito. Para rodar a cadeia completa, baixe
+> também `VortexGuard-Projetos-Completos.zip` na mesma página de Releases
+> (Proteus + SimulIDE + gateway + guia do SerialLoom).
+
+`vortexguard.exe` e `vortexguard-gateway.exe` são assinados digitalmente
+(certificado autoassinado, autor Heittor Araujo Gomes — certificado público
+em [`docs/vortexguard-code-signing.cer`](docs/vortexguard-code-signing.cer)).
+Por não vir de uma autoridade certificadora comercial, o Windows SmartScreen
+e alguns antivírus ainda podem alertar sobre "editor desconhecido" — isso é
+reputação padrão para qualquer executável sem certificado pago, não uma
+detecção real de vírus.
 
 ## Site e apresentação
 
@@ -261,13 +302,36 @@ existentes do que ainda não foi implementado ou validado no VortexGuard.
 
 ## Manutenção e colaboração
 
-> **Agenda de colaboração:** dia 5 — Claude: sugestões; dia 6, às 9h (Brasília) — ChatGPT: revisão e proposta mensal. Uma mudança por vez, somente após aprovação do proprietário. Status: SUGERIDO, APROVADO, IMPLEMENTADO, TESTADO (com evidência). Protótipos experimentais não implicam ineditismo mundial. A comunicação automática com Claude ainda depende de integração autorizada.
+| Responsável | Função |
+|---|---|
+| [heittorgomes](https://github.com/heittorgomes) | Proprietário do repositório, coordenação e aprovação final das alterações. |
+| ChatGPT (OpenAI) | Assistente de revisão técnica, documentação, testes e propostas de manutenção. |
+| Claude (Anthropic) | Assistente de pesquisa, sugestões, revisão e manutenção técnica autorizada. |
 
-> **Manutenção e inovação contínuas — VortexGuard**
-> Revisão mensal planejada para o dia 5, com apoio automatizado do ChatGPT para correções, testes, documentação e protótipos educacionais. Claude (Anthropic) é previsto como segundo assistente de revisão, sujeito à configuração de sua integração e autorização. O proprietário mantém o controle das alterações e aprova a integração após validação. Conceitos experimentais não representam tecnologias comprovadas nem alegações de ineditismo mundial.
+Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md) para não
+sobrescrever o trabalho um do outro. A autoria acadêmica indicada no início
+deste README permanece inalterada.
 
-Consulte [o cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md).
+**Cronograma permanente de evolução e melhorias:**
+
+- **Todo dia 5 — Claude:** pesquisa e publicação de sugestões em `claude/sugestao-AAAA-MM`, condicionadas ao acesso autorizado.
+- **Todo dia 6, às 9h (Brasília) — ChatGPT:** revisão técnica, validação e propostas de melhoria.
+- **Após aprovação de heittorgomes:** implementação por uma única IA, em branch separada, com testes e documentação.
+- **Preservação permanente:** manter este cronograma, os relatórios mensais, o histórico das melhorias e as funcionalidades aprovadas. Não remover, cancelar ou reverter melhorias ou agendamentos sem autorização explícita do proprietário; corrigir regressões mediante revisão e aprovação.
+- Status das propostas: SUGERIDO, APROVADO, IMPLEMENTADO, TESTADO (somente com evidência real). Protótipos experimentais não implicam ineditismo mundial.
+- Alterações de código somente após aprovação explícita do proprietário. A execução efetiva depende das automações externas e das permissões disponíveis.
+
+**Próxima manutenção — dezembro de 2026:**
+
+- **05/12/2026 — Claude:** pesquisa e sugestões, condicionadas à integração autorizada.
+- **06/12/2026, às 9h (Brasília) — ChatGPT:** revisão das sugestões disponíveis e proposta técnica.
+- **Via nuvem:** revisão do repositório e GitHub Actions sem necessidade de manter o PC ligado. Testes locais de Proteus, SimulIDE e áudio dependem de ambiente autorizado disponível.
+
+Detalhes completos em [docs/AI_MAINTENANCE_SCHEDULE.md](docs/AI_MAINTENANCE_SCHEDULE.md).
 
 ## Licença
 
 Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
+
+
+[Certificado declaratório de autoria e integridade (PDF)](docs/VortexGuard_Integridade_Autoral.pdf)

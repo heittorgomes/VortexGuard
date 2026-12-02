@@ -225,6 +225,7 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#inicio">VORTEXGUARD</a>
       <nav aria-label="Navegação principal">
+        <a href="#downloads"><strong>⬇ Downloads</strong></a>
         <a href="#demonstracao">Vídeo e demonstração</a>
         <a href="#quiz">Quiz</a>
         <a href="#turma">Para a turma</a>
@@ -247,7 +248,7 @@
         <p class="lead">
           O VortexGuard demonstra como um ATmega328P pode ler entradas
           analógicas simuladas e apresentar estados em um LCD, LEDs e buzzer.
-          O projeto reúne versões para SimulIDE e Proteus.
+          Heittor Araújo Gomes criou o aplicativo VortexGuard. O circuito no Proteus troca dados com o app por meio do SerialLoom, do gateway em C e de MQTT. A versão do SimulIDE funciona de forma independente, com ajustes manuais.
         </p>
         <div class="notice">
           <strong>Não é um sistema de alerta certificado.</strong> O app pode
@@ -257,9 +258,36 @@
           validada neste projeto.
         </div>
         <div class="showcase-links">
+          <a class="button-link" href="#downloads">⬇ Baixar agora</a>
           <a class="button-link" href="#demonstracao">▶ Ver apresentação e explorar</a>
           <a href="https://github.com/heittorgomes/VortexGuard">Abrir repositório e código-fonte</a>
         </div>
+      </section>
+
+      <section id="downloads" aria-labelledby="downloads-title">
+        <p class="eyebrow">Downloads diretos</p>
+        <h2 id="downloads-title">Baixar o VortexGuard</h2>
+        <p class="section-intro">
+          Os arquivos ficam hospedados nas <strong>Releases do GitHub</strong>
+          (não em outro site) — o botão abaixo baixa o arquivo direto, sem
+          precisar navegar pelos arquivos do repositório. Se preferir
+          conferir antes, o repositório inteiro é público e pode ser
+          revisado em <a href="https://github.com/heittorgomes/VortexGuard">github.com/heittorgomes/VortexGuard</a>.
+        </p>
+        <div class="turma-grid">
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/releases/latest/download/app-arm64-v8a-release.apk"><strong>📱 App VortexGuard — Android</strong><span>.apk, pronto para instalar (ative "fontes desconhecidas" se o Android pedir)</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-App-Windows.zip"><strong>🖥 App VortexGuard — Windows</strong><span>.zip assinado digitalmente, extraia tudo e rode vortexguard.exe</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-Projetos-Completos.zip"><strong>🔧 Proteus + SimulIDE + SerialLoom</strong><span>Os projetos dos simuladores e o gateway, prontos para rodar no PC junto com o app</span></a>
+          <a class="turma-card" href="#demonstracao"><strong>🎬 Vídeo: tudo funcionando ao vivo, narrado</strong><span>83s, com narração em voz sintetizada: app + Proteus lado a lado, alerta escalando até PERIGO e voltando ao normal, SimulIDE independente — assista na seção de demonstração</span></a>
+        </div>
+        <p class="demo-footnote">
+          Com medo de baixar executáveis? O código de tudo é público e
+          revisável antes de baixar. O app e o gateway são assinados
+          digitalmente (certificado em
+          <a href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/vortexguard-code-signing.cer">docs/vortexguard-code-signing.cer</a>) —
+          veja também a <a href="https://github.com/heittorgomes/VortexGuard/releases/latest">página de Releases</a>
+          completa, com a descrição de cada arquivo.
+        </p>
       </section>
 
       <section id="demonstracao" aria-labelledby="demo-title">
@@ -323,6 +351,19 @@
             <p class="demo-footnote">O firmware também calcula a queda de pressão ao longo do tempo. A entrada de queda deste painel é uma forma didática de explorar essa regra. O estado “TORNADO” no código é experimental; não detecta nem confirma tornados reais.</p>
           </article>
         </div>
+
+        <article class="video-card" style="margin-top:1rem">
+          <video controls playsinline preload="metadata" aria-label="Gravação real da tela: Proteus, SimulIDE e o app rodando juntos, sem edição">
+            <source src="media/vortexguard-demo-ao-vivo.mp4" type="video/mp4">
+            Seu navegador não reproduziu o vídeo. <a href="media/vortexguard-demo-ao-vivo.mp4">Abrir o arquivo MP4</a>.
+          </video>
+          <div class="video-copy">
+            <h3>▶ Gravação real da tela, narrada · 83 s</h3>
+            <p>Ao vivo neste PC (01/12/2026), com narração em voz sintetizada (pt-BR): o app e o Proteus lado a lado, o SerialLoom mencionado em segundo plano, o alerta subindo de NORMAL para ATENÇÃO e PERIGO conforme o vento aumenta pelo app, o Proteus confirmando cada estado no LCD, o retorno ao normal, e por fim o SimulIDE operado manualmente e ao vivo — o potenciômetro é girado na tela, sem app nem nuvem, e o LCD responde em tempo real até o estado PERIGO.</p>
+            <p class="demo-footnote">Captura de tela direta e sem edição de conteúdo — a narração foi adicionada por cima para explicar o que está acontecendo, mas a interação com o app, o Proteus e o SimulIDE é real.</p>
+          </div>
+        </article>
+
         <div class="showcase-links">
           <a href="images/painel-evidencias-proteus.png">Evidências do Proteus e integração com o app</a>
           <a href="images/painel-evidencias-simulide.png">Evidências do SimulIDE</a>
@@ -346,6 +387,7 @@
         <div class="turma-grid">
           <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/desafios.md"><strong>🧩 Desafios em C</strong><span>Histerese, média móvel, contador de alertas e um comando serial novo, testados no SimulIDE.</span></a>
           <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/execucao-local.md"><strong>▶ Rodar no seu PC</strong><span>Passo a passo para abrir Proteus, SimulIDE, gateway e app no Windows.</span></a>
+          <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/releases/latest"><strong>📱 Baixar o app</strong><span>Windows (.zip) e Android (.apk) na página de Releases. iOS ainda não disponível.</span></a>
           <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/blob/main/docs/requisitos.md"><strong>✅ Requisitos atendidos</strong><span>Serial, nuvem MQTT e acionamento remoto, com as evidências de cada um.</span></a>
           <a class="turma-card" href="https://github.com/heittorgomes/VortexGuard/issues/new/choose"><strong>💬 Dúvidas e sugestões</strong><span>Abra uma Issue no GitHub: perguntas, ideias e erros encontrados são bem-vindos.</span></a>
         </div>
