@@ -267,7 +267,7 @@ Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md) para nã
 sobrescrever o trabalho um do outro. A autoria acadêmica indicada no início
 deste README permanece inalterada.
 
-**Cronograma permanente:**
+**Cronograma permanente de evolução e melhorias:**
 
 - **Todo dia 5 — Claude:** pesquisa e publicação de sugestões em `claude/sugestao-AAAA-MM`, condicionadas ao acesso autorizado.
 - **Todo dia 6, às 9h (Brasília) — ChatGPT:** revisão técnica, validação e propostas de melhoria.
