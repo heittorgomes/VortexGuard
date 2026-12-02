@@ -5,6 +5,10 @@ A manutenção assistida por IA está programada externamente para o dia 5 de ca
 
 O ciclo inclui revisão de código, correções, melhorias educacionais, testes Flutter, compilação AVR e MQTT, pacote Windows, documentação e changelog. Alterações são propostas em branches separadas e pull requests; a integração exige validação e aprovação do mantenedor.
 
+## Pesquisa para uso em áreas abertas
+
+Heittor considera levar o protótipo a áreas abertas como projeto independente ou futuro TCC. A proposta é começar em bancada com sensores reais de vento e pressão, comparar as leituras com uma referência e registrar as condições do ensaio. Um piloto em campo dependerá desses resultados. Ao estudar cada recurso, registrar soluções semelhantes e explicar qual diferença poderá ser testada no VortexGuard. [Visão de aplicação física](docs/visao-vida-real.md) · [Guia de instrumentos e métodos de observação da OMM](https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/instruments-and-methods-of-observation-programme-imop/guide-instruments-and-methods-of-observation-wmo-no-8-0)
+
 ## Laboratório experimental
 Possíveis linhas de pesquisa, ainda não implementadas nem comprovadas como inéditas mundialmente:
 - Gêmeo digital educacional com cenários reproduzíveis de falhas.

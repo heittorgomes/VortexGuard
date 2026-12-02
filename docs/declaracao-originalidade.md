@@ -9,14 +9,14 @@ Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury).
 
 ## Declaração de Heittor Araújo Gomes
 
-Declaro que concebi o VortexGuard e fui responsável pela simulação do circuito. Minha contribuição foi integrar a leitura de vento e pressão, a classificação de risco em C e a comunicação do circuito com o aplicativo Flutter por meio de uma conexão serial, de um gateway em C e de MQTT. Desenvolvi essa proposta para o trabalho final da disciplina de Programação Procedimental da UFU, entregue em dupla com Lívia Villares Souza de Paula.
+Declaro que concebi o VortexGuard e fui responsável pela simulação do circuito. Criei o aplicativo VortexGuard em Flutter para acompanhar as leituras e enviar comandos. No perfil conectado, o circuito roda no Proteus. O SerialLoom cria o par de portas virtuais COM5 e COM6 no PC. O gateway em C liga essa conexão serial ao broker MQTT, por onde passam os dados e comandos do aplicativo. Em uma segunda versão, o circuito roda de forma independente no SimulIDE. Nela, ajusto os potenciômetros do próprio simulador e observo a resposta do LCD, dos LEDs e da buzina. Desenvolvi essa proposta para o trabalho final da disciplina de Programação Procedimental da UFU, entregue em dupla com Lívia Villares Souza de Paula.
 
 Declaro, de boa-fé, que não apresentei trabalho de terceiros como meu. A pesquisa documentada abaixo não identificou indícios de plágio nos materiais públicos examinados.
 
 Sobre a implementação do projeto:
 
 - A lógica de classificação de risco, a máquina de estados, o protocolo
-  serial entre o Proteus/SimulIDE e o PC, o gateway em C e o app Flutter
+  serial entre o Proteus e o PC, o gateway em C e o app Flutter
   foram escritos especificamente para este projeto.
 - Onde o firmware usa técnicas padrão de programação de registradores do
   ATmega328P (UART, ADC, temporizadores, LCD HD44780) — comuns em qualquer
@@ -80,6 +80,6 @@ Esta declaração reúne meu relato de autoria, o histórico de desenvolvimento 
 
 O VortexGuard nasceu como trabalho final da disciplina de Programação Procedimental (FEELT31201), com entrega em 1º de dezembro de 2026. A classificação acadêmica corresponde a um projeto de disciplina, distinto de um TCC de graduação.
 
-Após a entrega, pretendo manter o projeto e publicar melhorias neste repositório oficial do VortexGuard. O plano de desenvolvimento reúne as propostas para versões futuras. O histórico de alterações registra o que foi implementado, permitindo distinguir a entrega acadêmica original das contribuições posteriores.
+Após a entrega, pretendo estudar o uso de sensores físicos em áreas abertas. Considero a possibilidade de desenvolver essa pesquisa em um futuro TCC ou projeto independente. Quero investigar recursos novos para o VortexGuard, comparar cada proposta com soluções existentes e documentar o resultado de cada teste antes de anunciar uma capacidade de campo. O plano de desenvolvimento reúne as propostas para versões futuras. O histórico de alterações registra o que foi implementado, permitindo distinguir a entrega acadêmica original das contribuições posteriores.
 
-[Plano de desenvolvimento](../ROADMAP.md) · [Histórico de alterações](../CHANGELOG.md)
+[Certificado declaratório de autoria](certificado-declaratorio.md) · [Plano de desenvolvimento](../ROADMAP.md) · [Histórico de alterações](../CHANGELOG.md)

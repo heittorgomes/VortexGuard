@@ -9,6 +9,8 @@ Este arquivo existe só para isso: evitar que um assistente sobrescreva o
 trabalho do outro. Não faz parte da entrega do projeto nem é avaliado pela
 disciplina — é só um "quadro de avisos" entre as IAs.
 
+Antes de corrigir ou acrescentar recursos, Claude e ChatGPT devem seguir a [orientação de pesquisa autorizada por Heittor](docs/AI_MAINTENANCE_SCHEDULE.md), inclusive em tarefas avulsas.
+
 ## Regra simples
 
 **Antes de editar e dar push no `main`:**
