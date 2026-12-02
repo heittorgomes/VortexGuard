@@ -83,3 +83,7 @@ O VortexGuard nasceu como trabalho final da disciplina de Programação Procedim
 Após a entrega, pretendo estudar o uso de sensores físicos em áreas abertas. Considero a possibilidade de desenvolver essa pesquisa em um futuro TCC ou projeto independente. Quero investigar recursos novos para o VortexGuard, comparar cada proposta com soluções existentes e documentar o resultado de cada teste antes de anunciar uma capacidade de campo. O plano de desenvolvimento reúne as propostas para versões futuras. O histórico de alterações registra o que foi implementado, permitindo distinguir a entrega acadêmica original das contribuições posteriores.
 
 [Certificado declaratório de autoria](certificado-declaratorio.md) · [Plano de desenvolvimento](../ROADMAP.md) · [Histórico de alterações](../CHANGELOG.md)
+
+## Pesquisa comparativa complementar
+
+[Relatório de 02/12/2026](revisoes-integridade/2026-12-02-pesquisa-comparativa.md).
