@@ -61,17 +61,18 @@ typedef struct {
 typedef struct {
     const char *topic;
     const char *on_payload;
+    const char *off_payload;
     const char *on_command;
     const char *off_command;
 } command_route_t;
 
 /* Tabela de comandos remotos aceitos: tópico MQTT -> comando UART. */
 static const command_route_t command_routes[] = {
-    {"vortexguard/command/buzzer", "ON", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
-    {"vortexguard/command/mode", "AUTO", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
-    {"vortexguard/command/demo", "ON", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
+    {"vortexguard/command/buzzer", "ON", "OFF", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
+    {"vortexguard/command/mode", "AUTO", "SILENT", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
+    {"vortexguard/command/demo", "ON", "OFF", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
     /* Devolve o circuito aos potenciômetros depois do simulador do app. */
-    {"vortexguard/command/sensor", "LOCAL", "CMD,SENSOR,LOCAL",
+    {"vortexguard/command/sensor", "LOCAL", "LOCAL", "CMD,SENSOR,LOCAL",
      "CMD,SENSOR,LOCAL"},
 };
 
@@ -218,7 +219,12 @@ static const char *route_command(const char *topic, const void *payload,
             const size_t on_length = strlen(route->on_payload);
             const int is_on = payload_length == (int)on_length &&
                               memcmp(payload, route->on_payload, on_length) == 0;
-            return is_on ? route->on_command : route->off_command;
+            const size_t off_length = strlen(route->off_payload);
+            if (is_on) return route->on_command;
+            if (payload_length == (int)off_length &&
+                memcmp(payload, route->off_payload, off_length) == 0)
+                return route->off_command;
+            return NULL;
         }
     }
     return NULL;
@@ -289,7 +295,8 @@ static void on_message(struct mosquitto *client, void *userdata,
                        const struct mosquitto_message *message) {
     (void)client;
     (void)userdata;
-    if (message->payload == NULL) {
+    if (message->payload == NULL || message->payloadlen <= 0 ||
+        message->payloadlen > LINE_CAPACITY || message->retain) {
         return;
     }
     fprintf(stdout, "Comando remoto em %s: %.*s\n", message->topic,
@@ -309,7 +316,7 @@ static void on_message(struct mosquitto *client, void *userdata,
     const char *command =
         route_command(message->topic, message->payload, message->payloadlen);
     if (command == NULL) {
-        fprintf(stderr, "Topico de comando desconhecido: %s\n", message->topic);
+        fprintf(stderr, "Topico ou payload de comando invalido: %s\n", message->topic);
         return;
     }
     send_to_atmega(command);
