@@ -1,5 +1,8 @@
 # VortexGuard
 
+[![Integridade autoral - revisao documental](https://img.shields.io/badge/Integridade%20autoral-revis%C3%A3o%20documental-183B56)](docs/integridade-autoral.md)
+[Politica de integridade autoral](docs/integridade-autoral.md)
+
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
 **Autor do projeto, criador do aplicativo VortexGuard e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
 
