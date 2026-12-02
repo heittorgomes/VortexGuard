@@ -1,0 +1,21 @@
+# Example identities only; assign unique accounts on private server.
+user gateway-example
+topic write vortexguard/telemetry
+topic write vortexguard/alert
+topic write vortexguard/status
+topic read vortexguard/command/#
+
+user operator-example
+topic read vortexguard/telemetry
+topic read vortexguard/alert
+topic read vortexguard/status
+topic write vortexguard/command/buzzer
+topic write vortexguard/command/mode
+topic write vortexguard/command/demo
+topic write vortexguard/command/sensor
+topic write vortexguard/command/data
+
+user viewer-example
+topic read vortexguard/telemetry
+topic read vortexguard/alert
+topic read vortexguard/status
