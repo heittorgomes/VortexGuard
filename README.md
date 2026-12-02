@@ -3,6 +3,10 @@
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
 **Autor do projeto, criador do aplicativo VortexGuard e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
 
+**Que tipo de projeto é o VortexGuard?** Na UFU, foi o trabalho final da disciplina de Programação Procedimental (FEELT31201). Um TCC seria uma etapa acadêmica futura, ainda sem formalização. Depois da graduação, Heittor pretende continuar desenvolvendo o VortexGuard voluntariamente como projeto pessoal e profissional ao longo da carreira. Os ensaios com sensores físicos em áreas abertas fazem parte desse plano.
+
+[Baixar o PDF sobre autoria, pesquisa de plágio e continuidade](docs/VortexGuard-autoria-e-continuidade.pdf)
+
 [![Revisão de fontes públicas em 02/12/2026](https://img.shields.io/badge/fontes%20p%C3%BAblicas-revisadas%20em%2002%2F12%2F2026-blue)](docs/declaracao-originalidade.md#revisao-publica-autorizada)
 
 A pedido e com autorização de Heittor, o ChatGPT pesquisou referências públicas para comparar o VortexGuard com projetos semelhantes. O selo leva às fontes, às semelhanças encontradas e aos limites da busca.
