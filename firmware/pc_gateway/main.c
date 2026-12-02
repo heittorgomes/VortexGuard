@@ -11,9 +11,17 @@
  * Uso:
  *   vortexguard_gateway [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]
  *
- * Exemplos:
- *   vortexguard_gateway                      (COM6, broker.hivemq.com:1883)
- *   vortexguard_gateway COM6 127.0.0.1 1883  (broker Mosquitto local)
+ * Dois modos:
+ *   Demonstracao publica (padrao, sem credenciais): broker.hivemq.com:1883,
+ *   sem TLS, ou um broker local em 127.0.0.1/localhost. Dados de simulacao;
+ *   qualquer pessoa pode ler os topicos.
+ *     vortexguard_gateway                      (COM6, broker.hivemq.com:1883)
+ *     vortexguard_gateway COM6 127.0.0.1 1883  (broker Mosquitto local)
+ *   Seguro (broker privado): defina VG_MQTT_HOST, VG_MQTT_USERNAME,
+ *   VG_MQTT_PASSWORD e VG_MQTT_CA_FILE no ambiente. Exige TLS 1.2+ na porta
+ *   8883 com verificacao do certificado e do nome do servidor; configuracao
+ *   parcial e recusada, sem voltar ao broker publico.
+ *   Veja infra/mqtt/README.md e docs/seguranca-mqtt.md.
  *
  * Cada quadro "VG,..." recebido é publicado em vortexguard/telemetry com a
  * flag retain (o broker guarda a última leitura) e também gravado em um
@@ -40,8 +48,11 @@ static HANDLE serial_handle;
 static int serial_handle;
 #endif
 
-#define DEFAULT_MQTT_HOST "broker.hivemq.com"
-#define DEFAULT_MQTT_PORT 1883
+#define PUBLIC_DEMO_HOST "broker.hivemq.com"
+#define PUBLIC_DEMO_PORT 1883
+#define SECURE_PORT 8883
+#define DEFAULT_MQTT_HOST ""
+#define DEFAULT_MQTT_PORT 0 /* 0 = porta padrao do modo */
 #define DEFAULT_LOG_FILE "vortexguard_log.csv"
 #define LINE_CAPACITY 256
 
@@ -61,17 +72,18 @@ typedef struct {
 typedef struct {
     const char *topic;
     const char *on_payload;
+    const char *off_payload;
     const char *on_command;
     const char *off_command;
 } command_route_t;
 
 /* Tabela de comandos remotos aceitos: tópico MQTT -> comando UART. */
 static const command_route_t command_routes[] = {
-    {"vortexguard/command/buzzer", "ON", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
-    {"vortexguard/command/mode", "AUTO", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
-    {"vortexguard/command/demo", "ON", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
+    {"vortexguard/command/buzzer", "ON", "OFF", "CMD,BUZZER,ON", "CMD,BUZZER,OFF"},
+    {"vortexguard/command/mode", "AUTO", "SILENT", "CMD,MODE,AUTO", "CMD,MODE,SILENT"},
+    {"vortexguard/command/demo", "ON", "OFF", "CMD,DEMO,ON", "CMD,DEMO,OFF"},
     /* Devolve o circuito aos potenciômetros depois do simulador do app. */
-    {"vortexguard/command/sensor", "LOCAL", "CMD,SENSOR,LOCAL",
+    {"vortexguard/command/sensor", "LOCAL", "LOCAL", "CMD,SENSOR,LOCAL",
      "CMD,SENSOR,LOCAL"},
 };
 
@@ -218,7 +230,12 @@ static const char *route_command(const char *topic, const void *payload,
             const size_t on_length = strlen(route->on_payload);
             const int is_on = payload_length == (int)on_length &&
                               memcmp(payload, route->on_payload, on_length) == 0;
-            return is_on ? route->on_command : route->off_command;
+            const size_t off_length = strlen(route->off_payload);
+            if (is_on) return route->on_command;
+            if (payload_length == (int)off_length &&
+                memcmp(payload, route->off_payload, off_length) == 0)
+                return route->off_command;
+            return NULL;
         }
     }
     return NULL;
@@ -289,7 +306,8 @@ static void on_message(struct mosquitto *client, void *userdata,
                        const struct mosquitto_message *message) {
     (void)client;
     (void)userdata;
-    if (message->payload == NULL) {
+    if (message->payload == NULL || message->payloadlen <= 0 ||
+        message->payloadlen > LINE_CAPACITY || message->retain) {
         return;
     }
     fprintf(stdout, "Comando remoto em %s: %.*s\n", message->topic,
@@ -309,7 +327,7 @@ static void on_message(struct mosquitto *client, void *userdata,
     const char *command =
         route_command(message->topic, message->payload, message->payloadlen);
     if (command == NULL) {
-        fprintf(stderr, "Topico de comando desconhecido: %s\n", message->topic);
+        fprintf(stderr, "Topico ou payload de comando invalido: %s\n", message->topic);
         return;
     }
     send_to_atmega(command);
@@ -365,6 +383,8 @@ static gateway_config_t parse_arguments(int argc, char **argv) {
     gateway_config_t config = {DEFAULT_SERIAL_PORT, DEFAULT_MQTT_HOST,
                                DEFAULT_MQTT_PORT, DEFAULT_LOG_FILE};
 
+    const char *host = getenv("VG_MQTT_HOST");
+    if (host != NULL) config.mqtt_host = host;
     if (argc > 1) {
         config.serial_port = argv[1];
     }
@@ -383,17 +403,50 @@ static gateway_config_t parse_arguments(int argc, char **argv) {
     return config;
 }
 
+static int env_set(const char *value) { return value != NULL && *value != '\0'; }
+
+static int is_loopback(const char *host) {
+    return strcmp(host, "127.0.0.1") == 0 || strcmp(host, "localhost") == 0 ||
+           strcmp(host, "::1") == 0;
+}
+
 int main(int argc, char **argv) {
     char line[LINE_CAPACITY];
     char client_id[48];
     struct mosquitto *client;
-    const gateway_config_t config = parse_arguments(argc, argv);
+    gateway_config_t config = parse_arguments(argc, argv);
 
     if (argc > 1 && (strcmp(argv[1], "-h") == 0 ||
                      strcmp(argv[1], "--help") == 0)) {
         printf("Uso: %s [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]\n",
                argv[0]);
         return EXIT_SUCCESS;
+    }
+    const char *username = getenv("VG_MQTT_USERNAME");
+    const char *password = getenv("VG_MQTT_PASSWORD");
+    const char *ca = getenv("VG_MQTT_CA_FILE");
+    const int secure = env_set(username) || env_set(password) || env_set(ca);
+    if (secure) {
+        if (config.mqtt_port == 0) config.mqtt_port = SECURE_PORT;
+        if (!config.mqtt_host[0] || config.mqtt_port != SECURE_PORT ||
+            strcmp(config.mqtt_host, PUBLIC_DEMO_HOST) == 0 ||
+            !env_set(username) || !env_set(password) || !env_set(ca)) {
+            fprintf(stderr, "Modo seguro incompleto: defina VG_MQTT_HOST (broker privado), "
+                            "VG_MQTT_USERNAME, VG_MQTT_PASSWORD e VG_MQTT_CA_FILE; porta 8883.\n");
+            return EXIT_FAILURE;
+        }
+    } else {
+        if (!config.mqtt_host[0]) config.mqtt_host = PUBLIC_DEMO_HOST;
+        if (config.mqtt_port == 0) config.mqtt_port = PUBLIC_DEMO_PORT;
+        if (strcmp(config.mqtt_host, PUBLIC_DEMO_HOST) != 0 &&
+            !is_loopback(config.mqtt_host)) {
+            fprintf(stderr, "Sem TLS, so o broker publico de demonstracao ou um broker local "
+                            "(127.0.0.1) sao aceitos. Para outro host, use o modo seguro.\n");
+            return EXIT_FAILURE;
+        }
+        fprintf(stderr, "Aviso: modo demonstracao publica, sem TLS nem senha "
+                        "(%s:%d). Use apenas com dados de simulacao.\n",
+                config.mqtt_host, config.mqtt_port);
     }
     if (!serial_open(config.serial_port)) {
         fprintf(stderr, "Nao foi possivel abrir %s\n", config.serial_port);
@@ -416,6 +469,17 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Nao foi possivel criar o cliente MQTT\n");
         return EXIT_FAILURE;
     }
+    if (secure &&
+        (mosquitto_username_pw_set(client, username, password) != MOSQ_ERR_SUCCESS ||
+         mosquitto_tls_set(client, ca, NULL, NULL, NULL, NULL) != MOSQ_ERR_SUCCESS ||
+         mosquitto_tls_opts_set(client, 1, "tlsv1.2", NULL) != MOSQ_ERR_SUCCESS ||
+         mosquitto_tls_insecure_set(client, false) != MOSQ_ERR_SUCCESS)) {
+        fprintf(stderr, "Configuracao MQTT TLS recusada\n");
+        mosquitto_destroy(client);
+        mosquitto_lib_cleanup();
+        if (log_file != NULL) fclose(log_file);
+        return EXIT_FAILURE;
+    }
     mosquitto_will_set(client, TOPIC_STATUS, 7, "OFFLINE", 1, true);
     mosquitto_connect_callback_set(client, on_connect);
     mosquitto_message_callback_set(client, on_message);
@@ -426,8 +490,8 @@ int main(int argc, char **argv) {
         return EXIT_FAILURE;
     }
     mosquitto_loop_start(client);
-    printf("Gateway: %s <-> mqtt://%s:%d, registro em %s\n",
-           config.serial_port, config.mqtt_host, config.mqtt_port,
+    printf("Gateway: %s <-> %s://%s:%d, registro em %s\n",
+           config.serial_port, secure ? "mqtts" : "mqtt", config.mqtt_host, config.mqtt_port,
            config.log_path);
 
     while (serial_read_line(line, sizeof(line))) {

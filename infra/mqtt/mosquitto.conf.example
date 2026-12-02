@@ -1,0 +1,19 @@
+# Deployment template for a dedicated Mosquitto broker; no secrets.
+# Para clientes remotos, configure explicitamente o IP da interface da VPN.
+listener 8883 127.0.0.1
+allow_anonymous false
+password_file /etc/mosquitto/private/passwd
+acl_file /etc/mosquitto/private/acl
+certfile /etc/mosquitto/private/server-fullchain.pem
+keyfile /etc/mosquitto/private/server-key.pem
+tls_version tlsv1.2
+connection_messages true
+log_dest stderr
+log_type error
+log_type warning
+log_type notice
+log_type information
+max_connections 32
+message_size_limit 1024
+max_queued_messages 100
+persistence false

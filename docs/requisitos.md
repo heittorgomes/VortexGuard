@@ -47,4 +47,4 @@ GitHub e entregar relatório técnico ABNT com links do vídeo e do repositório
 O broker `broker.hivemq.com` é público e sem autenticação: serve para a
 demonstração acadêmica, não para um sistema real. Uma versão de campo exigiria
 broker com TLS e usuário/senha, sensores calibrados e um microcontrolador com
-Wi‑Fi (ex.: ESP32) no lugar do caminho via PC.
+Wi‑Fi (ex.: ESP32) no lugar do caminho via PC. Para dados reais, há um modo seguro com broker privado, TLS e senha: veja [seguranca-mqtt.md](seguranca-mqtt.md).
