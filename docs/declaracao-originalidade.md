@@ -9,11 +9,14 @@ Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury).
 A ideia do VortexGuard — um sistema embarcado de alerta local para condições
 climáticas severas, lendo vento e pressão, classificando o risco em C,
 comunicando por serial com o PC e disponibilizando os dados e o comando
-remoto por um app via nuvem MQTT — foi concebida pelos próprios autores para
-atender aos requisitos deste trabalho final (serial com o PC, dados na
-nuvem, acionamento remoto por Wi‑Fi/Bluetooth, documentação no GitHub). Não é
-a cópia de um projeto, artigo ou repositório de terceiros, nem a reentrega de
-um trabalho de outra turma ou de um colega.
+remoto por um app via nuvem MQTT — foi concebida por **Heittor Araujo
+Gomes**, para atender aos requisitos deste trabalho final (serial com o PC,
+dados na nuvem, acionamento remoto por Wi‑Fi/Bluetooth, documentação no
+GitHub). Lívia Villares Souza de Paula é coautora do trabalho entregue em
+dupla, conforme exigido pela disciplina, e concordou com a ideia e com o que
+já havia sido feito, mas não foi quem concebeu o conceito original do
+projeto. Não é a cópia de um projeto, artigo ou repositório de terceiros,
+nem a reentrega de um trabalho de outra turma ou de um colega.
 
 O projeto **não contém plágio de código, documentação ou trabalho de
 terceiros**:
