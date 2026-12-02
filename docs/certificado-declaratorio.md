@@ -13,3 +13,5 @@ O projeto documenta o circuito conectado ao aplicativo pelo Proteus, SerialLoom,
 Este documento registra minha declaração pessoal. Sua finalidade é identificar a autoria declarada e permitir a consulta ao histórico público do projeto. A eventual certificação por uma instituição depende de avaliação própria.
 
 [Declaração e pesquisa de referências](declaracao-originalidade.md) · [Histórico público](https://github.com/heittorgomes/VortexGuard/commits/main/)
+
+[Versão PDF](VortexGuard_Integridade_Autoral.pdf)

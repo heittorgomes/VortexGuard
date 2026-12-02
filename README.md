@@ -332,3 +332,6 @@ Detalhes completos em [docs/AI_MAINTENANCE_SCHEDULE.md](docs/AI_MAINTENANCE_SCHE
 ## Licença
 
 Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
+
+
+[Certificado declaratório de autoria e integridade (PDF)](docs/VortexGuard_Integridade_Autoral.pdf)
