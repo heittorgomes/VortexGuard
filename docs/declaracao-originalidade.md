@@ -62,6 +62,16 @@ A busca em resultados públicos indexados de redes sociais também encontrou o n
 
 Essas referências mostram que o princípio de monitorar vento e pressão para emitir alertas e o uso de MQTT em estações meteorológicas já eram conhecidos. Nos materiais examinados, não foi identificada evidência de que Heittor tenha extraído sua proposta de um deles. Uma busca pública, por si só, não determina a origem pessoal da ideia nem certifica a originalidade de todo o código.
 
+<a id="revisao-publica-autorizada"></a>
+
+## Revisão de fontes públicas autorizada pelo autor
+
+Em 2 de dezembro de 2026, Heittor Araújo Gomes solicitou e autorizou que o ChatGPT ampliasse a busca. A revisão combinou consultas pelo nome VortexGuard e por identificadores do projeto com buscas em português e inglês por simulação de alertas de vento e pressão com Proteus, SimulIDE, Flutter e MQTT.
+
+Além dos antecedentes citados acima, a estação *MQTT Simple Weather Station with Proteus Simulation* reúne simulação no Proteus, medições de vento e pressão e transmissão por MQTT para um painel em Raspberry Pi. O projeto *WindSense* monitora o vento e emite alertas por SMS. Esses exemplos documentam sobreposições técnicas concretas. [Estação simulada no Proteus](https://projects-raspberry.com/mqtt-simple-weather-station-with-proteus-simulation/) · [WindSense no GitHub](https://github.com/K2Sandy/WindSense)
+
+Nos resultados examinados, a revisão não identificou evidência de cópia do VortexGuard. O selo registra a data e o alcance desta pesquisa comparativa em fontes públicas. Uma certificação institucional de autoria ou uma auditoria linha a linha do código exigiria uma avaliação distinta.
+
 ## Alcance da declaração
 
 Esta declaração reúne meu relato de autoria, o histórico de desenvolvimento e a comparação com as fontes públicas citadas. A busca abrangeu páginas e publicações acessíveis à época da revisão. Uma avaliação institucional de similaridade dependeria de uma análise específica do código e da documentação.
