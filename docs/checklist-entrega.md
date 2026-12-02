@@ -30,7 +30,7 @@
 
 1. Confirmar que o commit da atualização documental/vídeo está publicado na branch `main`; a cópia local deve estar sincronizada com o GitHub.
 2. Abrir o repositório, a página interativa e os dois vídeos sem login para confirmar que professor e alunos conseguem visualizar os materiais.
-3. Usar a apresentação narrada, os painéis de evidências e a demonstração web para explicar o funcionamento. Não descrever os vídeos como gravações ao vivo: eles são animações e capturas do projeto.
+3. Usar a apresentação narrada, os painéis de evidências e a demonstração web para explicar o funcionamento. A apresentação narrada (Vee) e a montagem dos três projetos são animações com capturas do projeto, não gravações ao vivo — diga isso se perguntarem. Já `docs/media/vortexguard-demo-ao-vivo.mp4` é diferente: é uma captura de tela direta e sem edição (01/12/2026), essa sim pode ser descrita como gravação ao vivo.
 4. Anexar o PDF v16 ao Teams e abrir o arquivo enviado para confirmar que é a versão final. Se o relatório for revisado novamente, atualizar o número da versão e conferir DOCX/PDF antes do envio.
 5. Manter no relatório privado os links públicos do repositório e da apresentação. Não adicionar o relatório ao GitHub.
 

@@ -1,7 +1,8 @@
 # Inventário do repositório
 
 O repositório contém projetos Proteus e SimulIDE, firmwares AVR e HEXs,
-aplicativo Flutter sem credenciais Firebase, gateway serial/MQTT e
+aplicativo Flutter (com Firebase Authentication configurado e funcionando,
+mas sem as credenciais Firebase versionadas no Git), gateway serial/MQTT e
 documentação técnica. Os binários e caches de build não são versionados.
 
 ## Componentes principais
