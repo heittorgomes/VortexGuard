@@ -30,9 +30,7 @@ terceiros**:
   microcontrolador — isso é a aplicação do conteúdo da disciplina, não a
   cópia de uma solução pronta de um terceiro para este trabalho.
 - Nenhum código-fonte proprietário ou de outro repositório foi copiado sem
-  attribuição. Bibliotecas e ferramentas de terceiros usadas no projeto são
-  de código aberto e estão identificadas no próprio repositório (Flutter,
-  SimulIDE, Proteus, SerialLoom).
+  atribuição. Entre as ferramentas e bibliotecas identificadas no repositório estão Flutter, SimulIDE, Proteus e SerialLoom.
 
 ## Uso de inteligência artificial (transparência total)
 
@@ -49,21 +47,15 @@ apropriação de trabalho alheio.
 
 ## Verificação feita na internet (02/12/2026)
 
-Antes de publicar esta declaração, foi feita uma busca na internet para
-tentar encontrar um projeto já existente com a mesma ideia ou o mesmo nome,
-com três buscas separadas:
+A revisão registrou cinco consultas sobre o nome do projeto, as ferramentas utilizadas e os identificadores do firmware.
 
 1. `"VortexGuard" wind storm alert Arduino Proteus GitHub`
 2. `VortexGuard embedded weather alert system Flutter MQTT`
 3. `"VortexGuard" github.com repository`
+4. `"VortexGuard_RXD_4LED" OR "VortexGuard_SimulIDE" OR "vortexguard-gateway"` (nomes exatos de arquivos e binários deste projeto)
+5. `"classify_risk" "wind_kmh" "pressure_hpa" atmega328p` (nomes exatos de função e variáveis do firmware)
 
-**Resultado: nenhum projeto chamado "VortexGuard" foi encontrado**, e nenhum
-projeto combinando as mesmas peças (Proteus + SimulIDE + SerialLoom +
-gateway em C + app Flutter + MQTT, para um alerta de vento/pressão) apareceu
-nas buscas. Os resultados mais próximos foram projetos de terceiros com
-objetivo parecido (estações meteorológicas e alertas de tempestade em
-Arduino/ESP32), mas nenhum usa o mesmo conjunto de ferramentas, nem o mesmo
-nome, nem o mesmo código:
+Entre os resultados examinados, a revisão identificou projetos com objetivos, nomes ou ferramentas semelhantes. Nenhum dos exemplos listados apresentou a mesma combinação de monitoramento de vento e pressão, simulação em Proteus e SimulIDE, gateway em C e aplicativo Flutter com MQTT.
 
 - [Smart Wind Turbine Monitor (Hackster)](https://www.hackster.io/25qdatttt/smart-wind-turbine-monitor-with-arduino-raspberry-pi-2bca69)
 - [Weather is Happening (GitHub)](https://github.com/nicolasweninger/Weather-is-Happening)
@@ -71,19 +63,11 @@ nome, nem o mesmo código:
 - [FallWatcher — ESP8266 + MQTT + Flutter (GitHub)](https://github.com/pcamposu/FallWatcher) — arquitetura parecida (MQTT + Flutter), mas é um detector de quedas, não um sistema de clima
 - [VectorGuard (GitHub)](https://github.com/aadiltajani/VectorGuard) — nome parecido, mas é um projeto de defesa de LLMs contra prompts adversariais, sem relação nenhuma com este
 
-Essa verificação não encontrou indício de plágio.
+Nos resultados consultados, a revisão não identificou correspondência para as combinações de nomes de arquivos e identificadores pesquisadas.
 
 ## Limite desta declaração
 
-Esta é uma declaração de boa‑fé dos autores sobre a origem do projeto,
-reforçada por uma busca manual na internet (acima), e não o resultado de uma
-ferramenta institucional de detecção de plágio (como Turnitin ou similar)
-rodada contra todo o conteúdo já publicado — não existe nenhuma entidade
-"oficial" fora da universidade que possa emitir esse tipo de certificado
-para um trabalho acadêmico. Qualquer revisor (professor, colega ou
-ferramenta institucional de verificação) é bem‑vindo a comparar este
-repositório com outras fontes; os autores não têm conhecimento de nenhuma
-fonte da qual o projeto tenha sido copiado.
+Esta declaração registra o relato dos autores sobre a origem do projeto. A busca manual cobre apenas os resultados consultados. Uma avaliação institucional de similaridade exigiria uma análise própria do código e da documentação.
 
 ## O que é este projeto: disciplina, TCC ou projeto pessoal?
 
