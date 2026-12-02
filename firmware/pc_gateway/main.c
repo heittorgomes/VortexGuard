@@ -12,8 +12,8 @@
  *   vortexguard_gateway [porta_serial] [host_mqtt] [porta_mqtt] [arquivo_csv]
  *
  * Exemplos:
- *   vortexguard_gateway                      (COM6, broker.hivemq.com:1883)
- *   vortexguard_gateway COM6 127.0.0.1 1883  (broker Mosquitto local)
+ *   Configure VG_MQTT_HOST, VG_MQTT_USERNAME, VG_MQTT_PASSWORD e VG_MQTT_CA_FILE.
+ *   O gateway exige TLS na porta 8883; nao ha fallback publico.
  *
  * Cada quadro "VG,..." recebido é publicado em vortexguard/telemetry com a
  * flag retain (o broker guarda a última leitura) e também gravado em um
@@ -40,8 +40,8 @@ static HANDLE serial_handle;
 static int serial_handle;
 #endif
 
-#define DEFAULT_MQTT_HOST "broker.hivemq.com"
-#define DEFAULT_MQTT_PORT 1883
+#define DEFAULT_MQTT_HOST ""
+#define DEFAULT_MQTT_PORT 8883
 #define DEFAULT_LOG_FILE "vortexguard_log.csv"
 #define LINE_CAPACITY 256
 
@@ -372,6 +372,8 @@ static gateway_config_t parse_arguments(int argc, char **argv) {
     gateway_config_t config = {DEFAULT_SERIAL_PORT, DEFAULT_MQTT_HOST,
                                DEFAULT_MQTT_PORT, DEFAULT_LOG_FILE};
 
+    const char *host = getenv("VG_MQTT_HOST");
+    if (host != NULL) config.mqtt_host = host;
     if (argc > 1) {
         config.serial_port = argv[1];
     }
@@ -402,6 +404,15 @@ int main(int argc, char **argv) {
                argv[0]);
         return EXIT_SUCCESS;
     }
+    const char *username = getenv("VG_MQTT_USERNAME");
+    const char *password = getenv("VG_MQTT_PASSWORD");
+    const char *ca = getenv("VG_MQTT_CA_FILE");
+    if (!config.mqtt_host[0] || config.mqtt_port != 8883 ||
+        strcmp(config.mqtt_host, "broker.hivemq.com") == 0 ||
+        !username || !*username || !password || !*password || !ca || !*ca) {
+        fprintf(stderr, "Configure broker privado TLS na porta 8883 e VG_MQTT_USERNAME, VG_MQTT_PASSWORD, VG_MQTT_CA_FILE\n");
+        return EXIT_FAILURE;
+    }
     if (!serial_open(config.serial_port)) {
         fprintf(stderr, "Nao foi possivel abrir %s\n", config.serial_port);
         return EXIT_FAILURE;
@@ -423,6 +434,16 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Nao foi possivel criar o cliente MQTT\n");
         return EXIT_FAILURE;
     }
+    if (mosquitto_username_pw_set(client, username, password) != MOSQ_ERR_SUCCESS ||
+        mosquitto_tls_set(client, ca, NULL, NULL, NULL, NULL) != MOSQ_ERR_SUCCESS ||
+        mosquitto_tls_opts_set(client, 1, "tlsv1.2", NULL) != MOSQ_ERR_SUCCESS ||
+        mosquitto_tls_insecure_set(client, false) != MOSQ_ERR_SUCCESS) {
+        fprintf(stderr, "Configuracao MQTT TLS recusada\n");
+        mosquitto_destroy(client);
+        mosquitto_lib_cleanup();
+        if (log_file != NULL) fclose(log_file);
+        return EXIT_FAILURE;
+    }
     mosquitto_will_set(client, TOPIC_STATUS, 7, "OFFLINE", 1, true);
     mosquitto_connect_callback_set(client, on_connect);
     mosquitto_message_callback_set(client, on_message);
@@ -433,7 +454,7 @@ int main(int argc, char **argv) {
         return EXIT_FAILURE;
     }
     mosquitto_loop_start(client);
-    printf("Gateway: %s <-> mqtt://%s:%d, registro em %s\n",
+    printf("Gateway: %s <-> mqtts://%s:%d, registro em %s\n",
            config.serial_port, config.mqtt_host, config.mqtt_port,
            config.log_path);
 
