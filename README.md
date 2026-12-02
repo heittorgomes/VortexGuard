@@ -335,3 +335,5 @@ Distribuído sob a licença MIT. Consulte [LICENSE](LICENSE).
 
 
 [Certificado declaratório de autoria e integridade (PDF)](docs/VortexGuard_Integridade_Autoral.pdf)
+
+[Certificado declaratório de originalidade e verificação contínua](docs/certificado-originalidade-continuada.md)
