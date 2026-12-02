@@ -9,7 +9,9 @@ Faculdade de Engenharia Elétrica · Prof. Augusto Wohlgemuth Fleury).
 
 ## Declaração de Heittor Araújo Gomes
 
-Concebi o VortexGuard para o trabalho final de Programação Procedimental e fui o responsável pela simulação do circuito. Minha proposta foi integrar a leitura de vento e pressão, a classificação do risco em C e a comunicação serial com o aplicativo via gateway e MQTT. Desenvolvi essa proposta para a disciplina. A entrega acadêmica foi realizada em dupla com Lívia Villares Souza de Paula.
+Declaro que concebi o VortexGuard e fui responsável pela simulação do circuito. Minha contribuição foi integrar a leitura de vento e pressão, a classificação de risco em C e a comunicação do circuito com o aplicativo Flutter por meio de uma conexão serial, de um gateway em C e de MQTT. Desenvolvi essa proposta para o trabalho final da disciplina de Programação Procedimental da UFU, entregue em dupla com Lívia Villares Souza de Paula.
+
+Declaro, de boa-fé, que não apresentei trabalho de terceiros como meu. A pesquisa documentada abaixo não identificou indícios de plágio nos materiais públicos examinados.
 
 Sobre a implementação do projeto:
 
@@ -60,24 +62,14 @@ A busca em resultados públicos indexados de redes sociais também encontrou o n
 
 Essas referências mostram que o princípio de monitorar vento e pressão para emitir alertas e o uso de MQTT em estações meteorológicas já eram conhecidos. Nos materiais examinados, não foi identificada evidência de que Heittor tenha extraído sua proposta de um deles. Uma busca pública, por si só, não determina a origem pessoal da ideia nem certifica a originalidade de todo o código.
 
-## Limite desta declaração
+## Alcance da declaração
 
-Esta declaração registra o relato dos autores sobre a origem do projeto. A busca manual cobre apenas os resultados consultados. Uma avaliação institucional de similaridade exigiria uma análise própria do código e da documentação.
+Esta declaração reúne meu relato de autoria, o histórico de desenvolvimento e a comparação com as fontes públicas citadas. A busca abrangeu páginas e publicações acessíveis à época da revisão. Uma avaliação institucional de similaridade dependeria de uma análise específica do código e da documentação.
 
-## O que é este projeto: disciplina, TCC ou projeto pessoal?
+## Continuidade e melhorias futuras
 
-Para deixar claro o tipo de trabalho que este repositório representa:
+O VortexGuard nasceu como trabalho final da disciplina de Programação Procedimental (FEELT31201), com entrega em 1º de dezembro de 2026. A classificação acadêmica corresponde a um projeto de disciplina, distinto de um TCC de graduação.
 
-- **Não é um TCC** (Trabalho de Conclusão de Curso). Um TCC, no Brasil, é o
-  trabalho de encerramento de todo o curso de graduação, geralmente no
-  último ano, com banca avaliadora própria. Este projeto não é isso.
-- **É o trabalho final de uma disciplina**: Programação Procedimental
-  (FEELT31201), uma matéria específica do curso de Engenharia Elétrica da
-  UFU, com entrega em 01/12/2026. É "final" no sentido de ser a avaliação
-  de encerramento *dessa disciplina*, não do curso inteiro.
-- **Pode continuar existindo além da disciplina, por escolha dos autores.**
-  Nada impede que o VortexGuard seja mantido, ampliado ou usado como
-  portfólio pessoal depois da entrega e da nota — isso já está acontecendo
-  (app publicado, site, APK, builds assinados), mas é uma continuação
-  voluntária do projeto, não um requisito da disciplina nem parte da
-  entrega avaliada.
+Após a entrega, pretendo manter o projeto e publicar melhorias neste repositório oficial do VortexGuard. O plano de desenvolvimento reúne as propostas para versões futuras. O histórico de alterações registra o que foi implementado, permitindo distinguir a entrega acadêmica original das contribuições posteriores.
+
+[Plano de desenvolvimento](../ROADMAP.md) · [Histórico de alterações](../CHANGELOG.md)
