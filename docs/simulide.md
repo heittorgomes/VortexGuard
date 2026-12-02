@@ -24,10 +24,11 @@ O E-STOP existe apenas no perfil SimulIDE; o perfil Proteus não o contém.
 
 ## Estado da validação
 
-A versão anterior foi observada em execução e o log do SimulIDE registrou o
-carregamento do firmware. A versão salva mais recentemente ainda precisa ser
-reaberta. Não há evidência atual de que cada potenciômetro altere o valor
-mostrado no LCD nem de que todos os LEDs e o E-STOP respondam como previsto;
-grave esses resultados somente depois de repetir o teste no arquivo atual.
+Validado em 30/11/2026: o arquivo atual foi reaberto, o log mostrou
+`Firmware successfully loaded` e a simulação ficou em `Running`. Girando
+RV1 e RV2 durante a execução, os quatro estados responderam como previsto —
+`NORMAL` (LED verde), `ATENÇÃO` (LED amarelo), `PERIGO` (LED vermelho) e o
+E-STOP (`SISTEMA PARADO`, LEDs vermelho e azul). Detalhes, horários e
+capturas de tela em [status-validacao.md](status-validacao.md).
 
 Para recompilar após mudanças, consulte [build.md](build.md).

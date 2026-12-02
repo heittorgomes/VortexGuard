@@ -20,14 +20,19 @@ firmwares HEX continuem válidos.
    git diff --check
    ```
 
-2. Adicione os arquivos revisados, crie um commit e envie:
+2. Adicione os arquivos revisados, crie um commit e envie por um branch —
+   o `main` exige Pull Request, push direto é recusado pelo GitHub:
 
    ```sh
    git add .
    git diff --cached --check
    git commit -m "Update VortexGuard deliverables"
-   git push -u origin main
+   git checkout -b minha-mudanca
+   git push -u origin minha-mudanca
    ```
+
+   Depois abra o Pull Request pela interface do GitHub (ou `gh pr create`)
+   e faça o merge por lá.
 
 Não adicione `google-services.json`, credenciais, builds ou configurações
 Firebase privadas. Verifique o `.gitignore` e o resultado de `git status`

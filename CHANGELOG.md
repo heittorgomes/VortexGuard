@@ -6,8 +6,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Corrigido
 - Vídeo recodificado em 720p (H.264 Main 3.1, cores BT.709, AAC 44,1 kHz) porque no iPhone o áudio tocava, mas a imagem ficava parada.
+- `tools/start-demo.ps1 -Profile All` falhava com `ParameterBindingValidationException` ao abrir um app sem argumentos; corrigido.
+- Frase exigida pelo workflow `monitor-ia.yml` ("Cronograma permanente de evolução e melhorias") restaurada no README após reorganização.
 
 ### Adicionado
+- App Android (`.apk`, arm64) compilado e publicado na Release v1.1, com login/criação de conta via Firebase Authentication (projeto `vortexguard-pro`) funcionando de verdade.
+- `vortexguard.exe` e `vortexguard-gateway.exe` assinados digitalmente (certificado autoassinado, `docs/vortexguard-code-signing.cer`) para reduzir alertas de "editor desconhecido".
+- Pacote `VortexGuard-Projetos-Completos.zip` na Release v1.1: Proteus + SimulIDE + firmware + gateway + guia do SerialLoom numa pasta só.
+- Vídeo `docs/media/vortexguard-demo-ao-vivo.mp4`: gravação de tela real e sem edição mostrando o vento/pressão sendo alterados ao vivo pelo app, o Proteus confirmando os valores e o SimulIDE rodando de forma independente. Embutido com player no site, igual ao vídeo narrado.
+- Seção `#downloads` no site e tabela de downloads no topo do README: links diretos para Android, Windows e o pacote de projetos, para quem prefere não navegar pelos arquivos do repositório.
+- Preparação para iOS via Codemagic (`codemagic.yaml`, `docs/build-ios.md`) e bundle id corrigido de `com.example.vortexGuardApp` para `com.vortexguard.app`.
+- Preparação para Google Play: política de privacidade atualizada e hospedada publicamente, rascunho da ficha de segurança dos dados (`docs/play-store-data-safety.md`), capturas de tela reais do Android.
+- `COORDENACAO-IA.md`: protocolo para Claude e ChatGPT não sobrescreverem mudanças um do outro no mesmo repositório.
 - Vídeo refeito com a Vee redesenhada em estilo anime 2D (contorno e cel-shading, cabelo com movimento, piscadas, expressões e gestos), cartões de capítulo, linhas de velocidade e arquivo mais leve para tocar liso no celular.
 - Nova apresentação em vídeo (6 min 11 s, 720p, legendas na imagem): narradora Vee explica os três projetos, a lógica em C, serial, MQTT, comando remoto, requisitos e próximos passos. Substitui o vídeo anterior no mesmo endereço (`docs/media/vortexguard-explicacao.mp4`).
 - Quiz de 8 perguntas e seção “Para o professor e a turma” no site do GitHub Pages.

@@ -84,7 +84,11 @@ function Start-VisibleApp([string] $ProcessName, [string] $Executable, [string[]
         Write-Host "WhatIf: abriria $Executable $($Arguments -join ' ')"
         return
     }
-    Start-Process -FilePath $Executable -ArgumentList $Arguments
+    if ($Arguments.Count -gt 0) {
+        Start-Process -FilePath $Executable -ArgumentList $Arguments
+    } else {
+        Start-Process -FilePath $Executable
+    }
     Write-Host "Iniciado: $Executable"
 }
 

@@ -22,6 +22,10 @@
 - Pacote de teste (`.apk`, arm64) já compilado e anexado à
   [Release v1.1](https://github.com/heittorgomes/VortexGuard/releases/tag/v1.1)
   para instalação local — não é o formato de envio à Play Store (ver abaixo).
+- Duas capturas de tela reais do app Android (emulador, 01/12/2026), já no
+  repositório:
+  [login](../../docs/images/app-android-login-2026-12-01.png) e
+  [criar conta](../../docs/images/app-android-criar-conta-2026-12-01.png).
 
 ## Bloqueios que exigem dados/decisão do responsável
 
@@ -32,9 +36,10 @@
 - Preencher a ficha de segurança dos dados e a classificação indicativa
   dentro do próprio formulário do Console (rascunho pronto, ver acima).
 - Decidir e criar a identidade visual: ícone do app (hoje usa o ícone padrão
-  do Flutter), ícone promocional de 512×512, imagem de destaque de 1024×500 e
-  pelo menos duas capturas de tela reais do aplicativo em uso. Isso depende
-  de uma decisão visual do responsável, não só de automação.
+  do Flutter), ícone promocional de 512×512 e imagem de destaque de 1024×500.
+  As capturas de tela mínimas já existem (ver acima), mas mais telas do app
+  em uso ajudam a listagem. Isso depende de uma decisão visual do
+  responsável, não só de automação.
 - Confirmar se a conta pessoal está sujeita ao teste fechado exigido pela
   Google antes da produção.
 
