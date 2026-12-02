@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "680054399486",
+    "project_id": "vortexguard-pro",
+    "storage_bucket": "vortexguard-pro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680054399486:android:58a346e2249f0b4c6b20af",
+        "android_client_info": {
+          "package_name": "com.vortexguard.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHhTH8w-F3i3DXbAeNatMxilr1an7BGuw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

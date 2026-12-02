@@ -15,6 +15,7 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart' as ll;
 
 import 'native/telemetry_native.dart';
+import 'screens/live_circuit_screen.dart';
 import 'services/hardware_telemetry_service.dart';
 import 'services/notification_service.dart';
 import 'services/monitoring_quality.dart';
@@ -3226,6 +3227,16 @@ class _DashboardScreenState extends State<DashboardScreen>
                   setState(() => _simPressureHpa = value.round()),
             ),
           ],
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.monitor_heart_outlined),
+            label: const Text('Abrir circuito ao vivo'),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const LiveCircuitScreen(),
+              ),
+            ),
+          ),
           _readinessRow(
             icon: Icons.memory,
             title: 'Circuito',
