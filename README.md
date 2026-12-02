@@ -213,6 +213,15 @@ configurado e funcionando. Uma versão iOS depende de build em Mac/Xcode ou
 serviço de build em nuvem com conta de desenvolvedor Apple, ainda não
 configurados.
 
+> **Importante para quem instala o APK:** o app, sozinho, não roda o
+> circuito. Proteus, SimulIDE, SerialLoom e o gateway em C existem só para
+> Windows e continuam rodando no PC de quem está demonstrando o projeto. O
+> app (Windows ou Android) é apenas o painel remoto: ele assina a
+> telemetria desse circuito por MQTT pela internet e envia comandos de
+> volta. Sem um PC Windows rodando a cadeia completa em algum lugar, o app
+> Android abre e funciona normalmente (login, interface), mas não mostra
+> dados reais de nenhum circuito.
+
 ## Site e apresentação
 
 O repositório remoto é [heittorgomes/VortexGuard](https://github.com/heittorgomes/VortexGuard)
@@ -252,7 +261,7 @@ Os assistentes seguem o [protocolo de coordenação](COORDENACAO-IA.md) para nã
 sobrescrever o trabalho um do outro. A autoria acadêmica indicada no início
 deste README permanece inalterada.
 
-**Cronograma permanente:**
+**Cronograma permanente de evolução e melhorias:**
 
 - **Todo dia 5 — Claude:** pesquisa e publicação de sugestões em `claude/sugestao-AAAA-MM`, condicionadas ao acesso autorizado.
 - **Todo dia 6, às 9h (Brasília) — ChatGPT:** revisão técnica, validação e propostas de melhoria.
