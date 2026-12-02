@@ -27,6 +27,8 @@ controla o circuito pela Internet.
 
 A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **app VortexGuard** —, a lógica de classificação em C, a comunicação serial, a nuvem MQTT, o comando remoto, os requisitos e os próximos passos. O vídeo é uma animação feita com o código e as capturas reais dos simuladores (30/11/2026); Vee é uma personagem original com voz sintetizada.
 
+**[▶ Gravação real da tela (29s, sem edição)](docs/media/vortexguard-demo-ao-vivo.mp4)** — Proteus, SimulIDE e o app Windows rodando e se comunicando ao mesmo tempo neste PC (01/12/2026), com legendas identificando cada tela.
+
 ## Os três componentes
 
 | Componente | Arquivo | O que faz |
