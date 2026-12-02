@@ -4,7 +4,7 @@ Base examinada: documentação da main, commit 4ee1def783d31a7173b679d5229d254f5
 
 Consultas: ESP32 Ethernet Wind Monitor Proteus wind alert WX Station Flutter Firebase weather station wind pressure; Early Cyclone Detector bagresearch pws-iot MQTT Simple Weather Station Proteus Simulation.
 
-Fontes:
+Fontes: projetos e referências listados abaixo.
 - https://github.com/Sa3d-99/weather-station — WX Station: ESP32, vento, pressão, Flutter e Firebase; difere do gateway serial C/MQTT.
 - https://www.theengineeringprojects.com/2026/11/esp32-ethernet-wind-monitor-wt32-eth01-proteus-simulation.html — Proteus, alertas de vento, ESP32 e Ethernet; não descreve a mesma cadeia serial/Flutter.
 - https://github.com/rkaczorek/pws-iot — vento, pressão e MQTT, integração Home Assistant.
