@@ -1,7 +1,11 @@
 # VortexGuard
 
 **Sistema embarcado de alerta local para condições climáticas severas, em linguagem C.**
-**Autor do projeto e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
+**Autor do projeto, criador do aplicativo VortexGuard e responsável pela simulação:** Heittor Araújo Gomes. O VortexGuard foi o trabalho final de Programação Procedimental da UFU (Faculdade de Engenharia Elétrica, Prof. Augusto Wohlgemuth Fleury), entregue por Heittor Araújo Gomes e Lívia Villares Souza de Paula.
+
+**Que tipo de projeto é o VortexGuard?** Na UFU, foi o trabalho final da disciplina de Programação Procedimental (FEELT31201). Um TCC seria uma etapa acadêmica futura, ainda sem formalização. Depois da graduação, Heittor pretende continuar desenvolvendo o VortexGuard voluntariamente como projeto pessoal e profissional ao longo da carreira. Os ensaios com sensores físicos em áreas abertas fazem parte desse plano.
+
+[Baixar o PDF sobre autoria, pesquisa de plágio e continuidade](docs/VortexGuard-autoria-e-continuidade.pdf)
 
 [![Revisão de fontes públicas em 02/12/2026](https://img.shields.io/badge/fontes%20p%C3%BAblicas-revisadas%20em%2002%2F12%2F2026-blue)](docs/declaracao-originalidade.md#revisao-publica-autorizada)
 
@@ -16,6 +20,8 @@ A pedido e com autorização de Heittor, o ChatGPT pesquisou referências públi
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
+
+O circuito no **Proteus** troca dados e comandos com o aplicativo. O circuito no **SimulIDE** é uma demonstração manual independente. Heittor estuda uma etapa futura com sensores físicos em áreas abertas. [Plano de evolução](ROADMAP.md) · [Certificado declaratório de autoria](docs/certificado-declaratorio.md)
 
 ## ⬇ Baixar agora
 
@@ -49,13 +55,14 @@ A narradora **Vee** explica os três projetos — **Proteus**, **SimulIDE** e **
 
 **[▶ Gravação real da tela, narrada (83s)](docs/media/vortexguard-demo-ao-vivo.mp4)** — ao vivo neste PC (01/12/2026), com narração em voz sintetizada (pt-BR) explicando cada passo: o app e o Proteus lado a lado, o SerialLoom mencionado em segundo plano, o alerta subindo de NORMAL para ATENÇÃO e PERIGO conforme o vento aumenta pelo app, o Proteus confirmando cada estado no LCD, o retorno ao normal, e por fim o SimulIDE operado manualmente e ao vivo — o potenciômetro é girado na tela, sem app nem nuvem, e o LCD responde em tempo real até o estado PERIGO.
 
-## Os três componentes
+## Componentes do projeto e ferramentas de conexão
 
 | Componente | Arquivo | O que faz |
 |---|---|---|
 | **Projeto Proteus** | [`VortexGuard_RXD_4LED.pdsprj`](VortexGuard_RXD_4LED.pdsprj) + [`firmware/atmega328p/main_proteus.c`](firmware/atmega328p/main_proteus.c) | Leitura automática dos potenciômetros, LCD, 4 LEDs, buzzer e COMPIM em COM5. Integra com o app. |
 | **Projeto SimulIDE** (perfil manual) | [`VortexGuard_RXD_4LED_FINAL.sim1`](VortexGuard_RXD_4LED_FINAL.sim1) + [`firmware/atmega328p/main_simulide.c`](firmware/atmega328p/main_simulide.c) | Potenciômetros ajustados à mão, LCD, 4 LEDs, buzzer e botão E-STOP. Funciona sozinho. |
 | **App VortexGuard** | Código: [`app/vortex_guard_app/`](app/vortex_guard_app/) · **Download:** [Releases](https://github.com/heittorgomes/VortexGuard/releases/latest) (Windows e Android) | Mostra a telemetria do circuito, envia comandos (Buzzer/Demo) e tem o **Simulador → Proteus**, que envia vento e pressão ao ATmega. |
+| SerialLoom | [Configuração da ponte](docs/serialloom.md) | Cria o par de portas virtuais COM5 e COM6 entre o Proteus e o gateway. |
 | Gateway em C | [`firmware/pc_gateway/main.c`](firmware/pc_gateway/main.c) | Ponte COM6 ↔ MQTT (`broker.hivemq.com`), grava CSV e repassa comandos ao ATmega. |
 
 **Quem baixa o APK Android** encontra, na mesma página de
