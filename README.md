@@ -10,6 +10,19 @@ Trabalho final de Programação Procedimental (UFU · Faculdade de Engenharia El
 ![Linguagem C](https://img.shields.io/badge/firmware-C%20(AVR)-1F6FEB)
 ![Flutter](https://img.shields.io/badge/app-Flutter-02569B)
 
+## ⬇ Baixar agora
+
+| Arquivo | Link direto |
+|---|---|
+| **App Android** (.apk) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/app-arm64-v8a-release.apk) |
+| **App Windows** (.zip, assinado) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-App-Windows.zip) |
+| **Proteus + SimulIDE + SerialLoom** (.zip) | [Baixar](https://github.com/heittorgomes/VortexGuard/releases/latest/download/VortexGuard-Projetos-Completos.zip) |
+
+Com medo de baixar executáveis direto do repositório? Use o
+**[site do projeto](https://heittorgomes.github.io/VortexGuard/#downloads)** —
+mesmos arquivos, com explicação de cada um antes de baixar. Todo o código é
+público e pode ser conferido antes.
+
 ## Sobre o projeto
 
 Sistema embarcado didático em C (trabalho final de Programação Procedimental):
