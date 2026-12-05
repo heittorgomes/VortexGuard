@@ -1,4 +1,65 @@
+<div align="center">
+
 # VortexGuard
+
+**Engenharia embarcada · Monitoramento meteorológico · Internet das Coisas**
+
+[![Apresentação do VortexGuard](docs/media/vortexguard-capa.png)](https://heittorgomes.github.io/VortexGuard/)
+
+[**Site oficial**](https://heittorgomes.github.io/VortexGuard/) · [**Downloads**](#-baixar-agora) · [**Vídeos**](#galeria-oficial-de-vídeos) · [**Documentação**](#documentação-técnica) · [**Roadmap**](ROADMAP.md)
+
+[![Versão](https://img.shields.io/github/v/release/heittorgomes/VortexGuard?style=flat-square)](https://github.com/heittorgomes/VortexGuard/releases/latest)
+[![CI](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/heittorgomes/VortexGuard/actions/workflows/validate.yml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-2563eb?style=flat-square)](LICENSE)
+
+**Protótipo acadêmico de alerta local — desenvolvido em C (AVR), com aplicativo Flutter e telemetria MQTT experimental.**
+
+</div>
+
+## Galeria oficial de vídeos
+
+Assista aos três arquivos publicados diretamente no [site oficial](https://heittorgomes.github.io/VortexGuard/#videos-oficiais) ou abra os MP4 abaixo.
+
+| Vídeo | Assistir / baixar |
+|---|---|
+| Apresentação narrada com Vee | [MP4](docs/media/vortexguard-explicacao.mp4) |
+| Demonstração real da tela | [MP4](docs/media/vortexguard-demo-ao-vivo.mp4) |
+| Montagem visual dos três componentes | [MP4](docs/media/vortexguard-tres-projetos.mp4) |
+| Demonstração distribuída com a versão 1.1 (28 s) | [MP4 da release](https://github.com/heittorgomes/VortexGuard/releases/download/v1.1/VortexGuard-Demo-Ao-Vivo.mp4) |
+
+O anime 2D profissional é uma produção separada, ainda sem arquivo final publicado. A existência dos MP4 não equivale a uma nova validação audiovisual integral.
+
+
+## Visão geral
+
+| Sistema embarcado | Conectividade | Interface |
+|---|---|---|
+| ATmega328P, LCD, LEDs e buzzer | SerialLoom, gateway C e MQTT | Flutter para Windows e Android |
+
+O VortexGuard integra simulação eletrônica, classificação de risco e monitoramento remoto. Não é um sistema meteorológico certificado.
+
+### Arquitetura resumida
+
+```mermaid
+flowchart LR
+  A["Proteus · ATmega328P"] <-->|Serial| B["SerialLoom"]
+  B <-->|COM| C["Gateway em C"]
+  C <-->|MQTT| D["Broker"]
+  D <-->|Telemetria e comandos| E["App Flutter"]
+  F["SimulIDE"] --> G["Demonstração manual independente"]
+```
+
+## Documentação técnica
+
+| Para começar | Para aprofundar |
+|---|---|
+| [Execução local](docs/execucao-local.md) | [Arquitetura](docs/arquitetura.md) |
+| [Proteus](docs/proteus.md) · [SimulIDE](docs/simulide.md) | [Firmware e compilação](docs/build.md) |
+| [Configuração SerialLoom](docs/serialloom.md) | [Segurança MQTT](docs/seguranca-mqtt.md) |
+| [Requisitos acadêmicos](docs/requisitos.md) | [Validação e limitações](docs/status-validacao.md) |
+| [Galeria de vídeos](#galeria-oficial-de-vídeos) | [Integridade autoral](docs/integridade-autoral.md) |
+
+## Autoria e contexto acadêmico
 
 [![Integridade autoral - revisao documental](https://img.shields.io/badge/Integridade%20autoral-revis%C3%A3o%20documental-183B56)](docs/integridade-autoral.md)
 [Politica de integridade autoral](docs/integridade-autoral.md)
@@ -47,6 +108,7 @@ tempestade e aciona LCD, quatro LEDs e buzzer. No Proteus, o circuito se
 comunica com o PC pela serial (COMPIM + SerialLoom), um gateway em C publica os
 dados em um broker MQTT na nuvem e o **app VortexGuard** mostra as leituras e
 controla o circuito pela Internet.
+
 
 ## ▶ Assista à apresentação (6 min 11 s, com legendas)
 
