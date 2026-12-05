@@ -16,6 +16,20 @@
 
 </div>
 
+## Galeria oficial de vídeos
+
+Assista aos três arquivos publicados diretamente no [site oficial](https://heittorgomes.github.io/VortexGuard/#videos-oficiais) ou abra os MP4 abaixo.
+
+| Vídeo | Assistir / baixar |
+|---|---|
+| Apresentação narrada com Vee | [MP4](docs/media/vortexguard-explicacao.mp4) |
+| Demonstração real da tela | [MP4](docs/media/vortexguard-demo-ao-vivo.mp4) |
+| Montagem visual dos três componentes | [MP4](docs/media/vortexguard-tres-projetos.mp4) |
+| Demonstração distribuída com a versão 1.1 (28 s) | [MP4 da release](https://github.com/heittorgomes/VortexGuard/releases/download/v1.1/VortexGuard-Demo-Ao-Vivo.mp4) |
+
+O anime 2D profissional é uma produção separada, ainda sem arquivo final publicado. A existência dos MP4 não equivale a uma nova validação audiovisual integral.
+
+
 ## Visão geral
 
 | Sistema embarcado | Conectividade | Interface |
@@ -95,18 +109,6 @@ comunica com o PC pela serial (COMPIM + SerialLoom), um gateway em C publica os
 dados em um broker MQTT na nuvem e o **app VortexGuard** mostra as leituras e
 controla o circuito pela Internet.
 
-## Galeria oficial de vídeos
-
-Assista aos três arquivos publicados diretamente no [site oficial](https://heittorgomes.github.io/VortexGuard/#videos-oficiais) ou abra os MP4 abaixo.
-
-| Vídeo | Assistir / baixar |
-|---|---|
-| Apresentação narrada com Vee | [MP4](docs/media/vortexguard-explicacao.mp4) |
-| Demonstração real da tela | [MP4](docs/media/vortexguard-demo-ao-vivo.mp4) |
-| Montagem visual dos três componentes | [MP4](docs/media/vortexguard-tres-projetos.mp4) |
-| Demonstração distribuída com a versão 1.1 (28 s) | [MP4 da release](https://github.com/heittorgomes/VortexGuard/releases/download/v1.1/VortexGuard-Demo-Ao-Vivo.mp4) |
-
-O anime 2D profissional é uma produção separada, ainda sem arquivo final publicado. A existência dos MP4 não equivale a uma nova validação audiovisual integral.
 
 ## ▶ Assista à apresentação (6 min 11 s, com legendas)
 
