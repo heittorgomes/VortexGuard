@@ -18,7 +18,9 @@
 
 ## Galeria oficial de vídeos
 
-Assista aos três arquivos publicados diretamente no [site oficial](https://heittorgomes.github.io/VortexGuard/#videos-oficiais) ou abra os MP4 abaixo.
+[![Prévia animada da apresentação — assistir na galeria](docs/media/vortexguard-preview-animado.gif)](https://heittorgomes.github.io/VortexGuard/#videos-oficiais)
+
+**[Assistir aos vídeos com player no site oficial](https://heittorgomes.github.io/VortexGuard/#videos-oficiais)** — a prévia acima é um GIF; a galeria do site possui reprodução de MP4 com áudio.
 
 | Vídeo | Assistir / baixar |
 |---|---|
