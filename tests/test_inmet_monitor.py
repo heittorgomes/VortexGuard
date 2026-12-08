@@ -2,6 +2,9 @@ import contextlib
 import io
 import os
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from datetime import datetime, timezone
 from unittest.mock import patch
 
@@ -89,6 +92,41 @@ class InmetMonitorTest(unittest.TestCase):
             self.assertEqual(monitor.main(), 1)
         self.assertNotIn(MUNICIPALITY, output.getvalue())
         self.assertIn("FONTE_INDISPONIVEL", output.getvalue())
+
+
+    def test_official_wind_range_is_not_a_sensor_reading(self):
+        data = {"hoje": [notice(aviso="Tempestade", severidade="Amarelo",
+                                riscos="Chuva de 20-30 mm/h, ventos intensos (40–60 km/h).")],
+                "futuro": []}
+        record, = monitor.active_notices(data, MUNICIPALITY, NOW)
+        self.assertEqual(record["faixa_vento_kmh"], [40, 60])
+        self.assertEqual(record["aviso"], "Tempestade")
+        self.assertNotIn(MUNICIPALITY, str(record))
+        self.assertIsNone(monitor._wind_range("Chuva de 20 a 30 mm/h."))
+
+    def test_private_file_distinguishes_unavailable_from_clear(self):
+        with TemporaryDirectory() as d:
+            dest = Path(d) / "private" / "inmet" / "latest.json"
+            with patch.object(monitor, "_private_path", return_value=dest), \
+                 patch.dict(os.environ, {"VORTEXGUARD_INMET_IBGE": MUNICIPALITY}, clear=True), \
+                 patch.object(monitor, "fetch_index", side_effect=[
+                     {"hoje": [], "futuro": []}, OSError(MUNICIPALITY)
+                 ]), contextlib.redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(monitor.main(["--registro-local"]), 0)
+                self.assertEqual(json.loads(dest.read_text())["estado"], "sem_avisos_ativos_na_fonte")
+                self.assertEqual(monitor.main(["--registro-local"]), 1)
+                result = json.loads(dest.read_text())
+                self.assertEqual(result["estado"], "nao_verificado")
+                self.assertNotIn("avisos", result)
+                self.assertNotIn(MUNICIPALITY, dest.read_text() + output.getvalue())
+
+    def test_ci_cannot_write_private_file(self):
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), \
+             patch.object(monitor, "fetch_index") as fetch, \
+             patch.object(monitor, "_save_private") as save, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(monitor.main(["--registro-local"]), 2)
+            fetch.assert_not_called()
+            save.assert_not_called()
 
 
 if __name__ == "__main__":
