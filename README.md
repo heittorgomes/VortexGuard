@@ -1,7 +1,7 @@
 <div align="center">
 
 **Autoria do projeto:** Heittor Araújo Gomes  
-**Assistência técnica com IA:** Yuttita (ChatGPT, OpenAI) e Claude (Anthropic)
+**Assistência técnica com IA:** Yuttita Chat e Claude
 
 # VortexGuard
 
