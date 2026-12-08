@@ -26,7 +26,7 @@
 
 ## Créditos de contribuição assistida por IA
 
-- **ChatGPT (OpenAI):** contribuição técnica assistida em documentação, planejamento de manutenção, revisão de validações e criação do monitoramento independente no GitHub Actions (PRs #21, #23, #24 e #26).
+- **Yuttita (ChatGPT, OpenAI):** assistência técnica em documentação, planejamento de manutenção, revisão de validações e monitoramento independente no GitHub Actions (PRs #21, #23, #24 e #26). Também preparou a validação e o registro local dos avisos oficiais do INMET em uma branch de testes; essa integração ainda não faz parte da versão principal.
 - **Claude (Anthropic):** colaboração técnica assistida, pesquisa e sugestões de manutenção.
 
 As contribuições de IA não substituem a autoria acadêmica nem a responsabilidade do proprietário. Siga o [protocolo de coordenação](COORDENACAO-IA.md) e preserve o [cronograma de manutenção](docs/AI_MAINTENANCE_SCHEDULE.md).
