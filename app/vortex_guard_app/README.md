@@ -56,3 +56,9 @@ Para gerar o pacote de publicação Android:
 ```powershell
 flutter build appbundle --release
 ```
+
+## Cobertura regional experimental
+
+Em Local de monitoramento, selecione **Todos os municípios de MG, PR, SC e RS**. O cadastro do IBGE é consultado por UF, sem lista fixa de cidades. A cidade selecionada é qualificada pelo estado e geocodificada antes de iniciar a análise existente. Falhas de catálogo ou de geocodificação não devem ser interpretadas como ausência de risco.
+
+O monitoramento é de um município por vez; não há varredura contínua simultânea de todos os municípios. A disponibilidade de dados meteorológicos e radar varia por localidade. O radar de precipitação não basta para detectar rotação Doppler e nenhum nível experimental confirma tornado. Consulte os avisos oficiais do INMET e a Defesa Civil. Não há nova integração Doppler, visão computacional ou serviço pago nesta etapa.
