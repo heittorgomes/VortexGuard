@@ -536,7 +536,8 @@ class _DashboardScreenState extends State<DashboardScreen>
   String regionScope = "LOCALIZAÇÃO PENDENTE";
   List<_OfficialAlert> officialAlerts = [];
   bool officialAlertsLoading = false;
-  bool officialAlertsUnavailable = false;
+  bool officialAlertsUnavailable = true;
+  int _officialAlertRequestId = 0;
   NotificationPreferences _notificationPreferences =
       const NotificationPreferences();
   // ---- Localização GPS real ----
@@ -1078,6 +1079,12 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
     if (!mounted || deviceLatitude == null || deviceLongitude == null) return;
     setState(() {
+      ++_weatherRequestId;
+      ++_officialAlertRequestId;
+      officialAlerts = [];
+      officialAlertsUnavailable = true;
+      hasLiveWeatherData = false;
+      lastWeatherUpdate = null;
       latitude = deviceLatitude!;
       longitude = deviceLongitude!;
       if (deviceLocationName.isNotEmpty &&
@@ -1102,13 +1109,15 @@ class _DashboardScreenState extends State<DashboardScreen>
     try {
       double lat = latitude ?? -23.55;
       double lon = longitude ?? -46.63;
+      var resolvedName = locationName;
 
       // Sem GPS: geocodifica a cidade digitada
       if (latitude == null) {
         final result = await _geocodeCity(city);
+        if (!mounted || !useRealApi || requestId != _weatherRequestId) return;
         lat = result.$1;
         lon = result.$2;
-        locationName = result.$3;
+        resolvedName = result.$3;
       }
 
       final result = await _weatherSources.fetch(latitude: lat, longitude: lon);
@@ -1121,6 +1130,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             hasPressureTrend = false;
           }
 
+          locationName = resolvedName;
           hasLiveWeatherData = true;
           weatherDataSource = result.source;
           pressureReference = result.pressureReference;
@@ -1166,17 +1176,14 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   Future<(double, double, String)> _geocodeCity(String query) async {
-    final parts = query.split(',').map((part) => part.trim()).toList();
-    final regional = parts.length == 3 &&
-        _normalizePlace(parts.last) == 'brasil' &&
-        RegionalMunicipality.states.values.any(
-          (state) => _normalizePlace(state) == _normalizePlace(parts[1]),
-        );
+    final regional = RegionalMunicipality.qualifiedPlace(query);
     final geoUri = Uri.https('geocoding-api.open-meteo.com', '/v1/search', {
-      'name': regional ? parts.first : query.trim(),
-      'count': regional ? '100' : '1',
+      'name': regional != null
+          ? '${regional.$1}, ${RegionalMunicipality.states[regional.$2]}'
+          : query.trim(),
+      'count': regional != null ? '100' : '1',
       'language': 'pt',
-      if (regional) 'countryCode': 'BR',
+      if (regional != null) 'countryCode': 'BR',
     });
     final response = await http
         .get(geoUri)
@@ -1189,21 +1196,13 @@ class _DashboardScreenState extends State<DashboardScreen>
       throw const FormatException('Resposta de localização inválida');
     }
     final results = payload['results'] as List;
+    if (regional != null) {
+      return RegionalMunicipality.resolveGeocode(results, query);
+    }
     if (results.isEmpty || results.first is! Map<String, dynamic>) {
       throw StateError('Cidade ou localidade não encontrada');
     }
-    final candidates = results.whereType<Map<String, dynamic>>().where((item) {
-      if (!regional) return true;
-      return item['country_code'] == 'BR' &&
-          _normalizePlace(item['name']?.toString() ?? '') ==
-              _normalizePlace(parts.first) &&
-          _normalizePlace(item['admin1']?.toString() ?? '') ==
-              _normalizePlace(parts[1]);
-    });
-    if (candidates.isEmpty) {
-      throw StateError('Não foi possível verificar a cidade e a UF');
-    }
-    final result = candidates.first;
+    final result = results.first as Map<String, dynamic>;
     final latitude = result['latitude'];
     final longitude = result['longitude'];
     if (latitude is! num || longitude is! num) {
@@ -1211,16 +1210,18 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
     final name = result['name'] as String? ?? query.trim();
     final country = result['country'] as String?;
-    final displayName = regional ? query.trim() : (country == null ? name : '$name, $country');
+    final displayName = country == null ? name : '$name, $country';
     return (latitude.toDouble(), longitude.toDouble(), displayName);
   }
 
   Future<void> _fetchOfficialAlerts() async {
     if (!useRealApi || !mounted) return;
-    final locationRequestId = _locationRequestId;
+    final requestId = ++_officialAlertRequestId;
+    final monitoredCity = city;
+    final monitoredName = locationName;
     setState(() {
       officialAlertsLoading = true;
-      officialAlertsUnavailable = false;
+      officialAlertsUnavailable = true;
     });
     try {
       final response = await http
@@ -1228,29 +1229,41 @@ class _DashboardScreenState extends State<DashboardScreen>
           .timeout(const Duration(seconds: 12));
       if (response.statusCode != 200) throw StateError("INMET indisponível");
       final payload = jsonDecode(response.body) as Map<String, dynamic>;
-      final entries = payload['hoje'] as List? ?? const [];
+      final entries = payload['hoje'];
+      if (entries is! List) {
+        throw const FormatException('Lista de avisos oficiais indisponível');
+      }
       final parsedAlerts = entries
           .whereType<Map<String, dynamic>>()
           .map(_OfficialAlert.fromJson)
           .whereType<_OfficialAlert>()
           .toList();
       final locationTerms = {
-        _normalizePlace(city.split(',').first),
-        if (locationName.isNotEmpty)
-          _normalizePlace(locationName.split(',').first),
+        _normalizePlace(monitoredCity.split(',').first),
+        if (monitoredName.isNotEmpty)
+          _normalizePlace(monitoredName.split(',').first),
       };
-      final alerts = parsedAlerts
-          .where(
-            (alert) => locationTerms.any(
-              (term) => term.isNotEmpty && alert.municipalities.contains(term),
-            ),
-          )
-          .take(6)
-          .toList();
-      if (!mounted || !useRealApi || locationRequestId != _locationRequestId) return;
+      var associationUnavailable = parsedAlerts.length != entries.length;
+      final regional = RegionalMunicipality.qualifiedPlace(monitoredCity);
+      final alerts = <_OfficialAlert>[];
+      for (final alert in parsedAlerts) {
+        final matches = regional == null
+            ? locationTerms.any(
+                (term) => term.isNotEmpty && alert.municipalities.contains(term),
+              )
+            : RegionalMunicipality.matchesOfficialMunicipality(
+                monitoredCity,
+                alert.municipalities,
+              );
+        if (matches == null) associationUnavailable = true;
+        if (matches == true && alerts.length < 6) alerts.add(alert);
+      }
+      if (!mounted || !useRealApi || requestId != _officialAlertRequestId ||
+          monitoredCity != city) return;
       setState(() {
         officialAlerts = alerts;
         officialAlertsLoading = false;
+        officialAlertsUnavailable = associationUnavailable;
         _updateMonitoringQuality();
         _tornadoAssessment = TornadoIntelligence.assess(
           environmentalPotential: rotationPotential,
@@ -1318,7 +1331,8 @@ class _DashboardScreenState extends State<DashboardScreen>
         );
       }
     } catch (_) {
-      if (!mounted || !useRealApi || locationRequestId != _locationRequestId) return;
+      if (!mounted || !useRealApi || requestId != _officialAlertRequestId ||
+          monitoredCity != city) return;
       setState(() {
         officialAlertsLoading = false;
         officialAlertsUnavailable = true;
@@ -1761,6 +1775,10 @@ class _DashboardScreenState extends State<DashboardScreen>
     if (hardwareTelemetry?.alert == 'EMERGENCIA') {
       return 'E-STOP ATIVO: SISTEMA PARADO ATÉ REINICIALIZAÇÃO';
     }
+    if (alertLevel == 0 && useRealApi && (!hasLiveWeatherData || lastWeatherUpdate == null ||
+        DateTime.now().difference(lastWeatherUpdate!) > _maxWeatherDataAge)) {
+      return 'SEM LEITURA ATUAL CONFIRMADA • CONSULTE ALERTAS OFICIAIS';
+    }
     switch (alertLevel) {
       case 3:
         if (rotationPotential >= 75) {
@@ -1786,6 +1804,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
     setState(() {
       useRealApi = real;
+      ++_weatherRequestId;
+      ++_officialAlertRequestId;
+      officialAlerts = [];
+      officialAlertsLoading = false;
+      officialAlertsUnavailable = true;
       apiStatus = real ? "CONECTANDO..." : "SIMULAÇÃO • CENÁRIO CALMO";
       apiLoading = false;
       lastWeatherUpdate = null;
@@ -1876,6 +1899,8 @@ class _DashboardScreenState extends State<DashboardScreen>
     var citySuggestions = <_LocationSuggestion>[];
     var citySearchLoading = false;
     Timer? citySearchTimer;
+    var citySearchRequestId = 0;
+    var savingLocation = false;
 
     showDialog(
       context: context,
@@ -1883,6 +1908,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         builder: (ctx, dialogSetState) {
           Future<void> searchCities(String value) async {
             citySearchTimer?.cancel();
+            final requestId = ++citySearchRequestId;
             final query = value.trim();
             if (query.length < 2) {
               dialogSetState(() {
@@ -1898,13 +1924,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                 dialogSetState(() => citySearchLoading = true);
                 try {
                   final suggestions = await _searchCitySuggestions(query);
-                  if (!ctx.mounted) return;
+                  if (!ctx.mounted || requestId != citySearchRequestId) return;
                   dialogSetState(() {
                     citySuggestions = suggestions;
                     citySearchLoading = false;
                   });
                 } catch (_) {
-                  if (ctx.mounted) {
+                  if (ctx.mounted && requestId == citySearchRequestId) {
                     dialogSetState(() {
                       citySuggestions = [];
                       citySearchLoading = false;
@@ -2238,6 +2264,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         );
                         if (selected == null || !ctx.mounted) return;
                         citySearchTimer?.cancel();
+                        ++citySearchRequestId;
                         cityCtrl.text = selected;
                         dialogSetState(() {
                           citySuggestions = [];
@@ -2245,6 +2272,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                         });
                       },
                     ),
+                    const WeatherSourceCredits(),
                     if (citySearchLoading)
                       const Padding(
                         padding: EdgeInsets.only(top: 8),
@@ -2263,6 +2291,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   title: Text(suggestion.name),
                                   subtitle: Text(suggestion.subtitle),
                                   onTap: () {
+                                    citySearchTimer?.cancel();
+                                    ++citySearchRequestId;
                                     cityCtrl.text = suggestion.query;
                                     cityCtrl.selection =
                                         TextSelection.collapsed(
@@ -2270,6 +2300,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         );
                                     dialogSetState(() {
                                       citySuggestions = [];
+                                      citySearchLoading = false;
                                     });
                                   },
                                 ),
@@ -2352,23 +2383,29 @@ class _DashboardScreenState extends State<DashboardScreen>
                 child: const Text("CANCELAR"),
               ),
               FilledButton(
-                onPressed: () async {
+                onPressed: savingLocation ? null : () async {
                   final selected = cityCtrl.text.trim();
                   if (selected.isEmpty) return;
+                  dialogSetState(() => savingLocation = true);
                   (double, double, String)? resolvedLocation;
                   if (useRealApi) {
                     try {
                       resolvedLocation = await _geocodeCity(selected);
                     } catch (error) {
-                      if (!mounted) return;
+                      if (!mounted || !ctx.mounted) return;
+                      dialogSetState(() => savingLocation = false);
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Localidade inválida: $error')),
                       );
                       return;
                     }
                   }
-                  if (!mounted) return;
-                  Navigator.pop(context);
+                  if (!mounted || !ctx.mounted) return;
+                  if (cityCtrl.text.trim() != selected) {
+                    dialogSetState(() => savingLocation = false);
+                    return;
+                  }
+                  Navigator.pop(ctx);
                   setState(() {
                     if (city != selected || latitude != resolvedLocation?.$1 ||
                         longitude != resolvedLocation?.$2) {
@@ -2380,7 +2417,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                       _temperatureHistory.clear();
                       _pressureHistory.clear();
                       officialAlerts = [];
+                      officialAlertsLoading = false;
                       officialAlertsUnavailable = true;
+                      weatherDataSource = 'Nenhuma fonte confirmada';
+                      comparisonStatus = 'SEM COMPARAÇÃO';
+                      comparisonSource = '';
+                      isFallbackWeatherSource = false;
+                      regionScope = 'LOCALIZAÇÃO PENDENTE';
                       hasPhysicalInputs = false;
                       hasLiveWeatherData = false;
                       lastWeatherUpdate = null;
@@ -2413,6 +2456,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     locationName = resolvedLocation?.$3 ?? '';
                     ++_locationRequestId;
                     ++_weatherRequestId;
+                    ++_officialAlertRequestId;
                     _notificationPreferences = notificationPreferences;
                   });
                   unawaited(
@@ -2951,16 +2995,16 @@ class _DashboardScreenState extends State<DashboardScreen>
           ),
           if (officialAlertsUnavailable)
             Text(
-              "Fonte oficial temporariamente indisponível.",
-              style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
-            )
-          else if (officialAlerts.isEmpty && !officialAlertsLoading)
-            Text(
-              "Nenhum alerta ativo para a cidade monitorada.",
+              "Avisos oficiais não verificados integralmente. Consulte o INMET.",
               style: TextStyle(color: Colors.grey.shade400, fontSize: 11),
-            )
-          else
-            ...officialAlerts.take(3).map(_buildOfficialAlertRow),
+            ),
+          if (officialAlerts.isEmpty && !officialAlertsLoading &&
+              !officialAlertsUnavailable)
+            Text(
+              "Nenhum aviso localizado nesta consulta; isso não significa ausência de risco.",
+              style: TextStyle(color: Colors.grey.shade400, fontSize: 11),
+            ),
+          ...officialAlerts.take(3).map(_buildOfficialAlertRow),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -3062,6 +3106,7 @@ class _DashboardScreenState extends State<DashboardScreen>
             value: weatherDataSource,
             color: qualityColor,
           ),
+          if (useRealApi) const WeatherSourceCredits(),
           _readinessRow(
             icon: Icons.radar,
             title: 'Radar e rastreamento',

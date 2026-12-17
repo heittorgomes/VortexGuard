@@ -17,6 +17,91 @@ class RegionalMunicipality {
     43: 'Rio Grande do Sul',
   };
 
+  static const stateAbbreviations = {31: 'MG', 41: 'PR', 42: 'SC', 43: 'RS'};
+
+  static String normalized(String value) {
+    const accents = 'áâãàéêíóôõúüç';
+    const plain = 'aaaaeeiooouuc';
+    var result = value.trim().toLowerCase();
+    for (var i = 0; i < accents.length; i++) {
+      result = result.replaceAll(accents[i], plain[i]);
+    }
+    return result.replaceAll(RegExp(r'\s+'), ' ');
+  }
+
+  /// A regional query includes an explicit Brazilian state, not just a name.
+  static (String, int)? qualifiedPlace(String query) {
+    final parts = query.split(',').map((part) => part.trim()).toList();
+    if (parts.length != 3 || parts.first.isEmpty ||
+        normalized(parts.last) != 'brasil') {
+      return null;
+    }
+    for (final entry in states.entries) {
+      if (normalized(parts[1]) == normalized(entry.value)) {
+        return (parts.first, entry.key);
+      }
+    }
+    return null;
+  }
+
+  /// Accept a unique, exact municipality-name/UF/country match with
+  /// usable coordinates. A point is not coverage of an entire municipality.
+  static (double, double, String) resolveGeocode(
+    List<dynamic> results,
+    String query,
+  ) {
+    final place = qualifiedPlace(query);
+    if (place == null) throw ArgumentError.value(query);
+    final coordinates = <(double, double)>{};
+    for (final row in results.whereType<Map<String, dynamic>>()) {
+      if (row['country_code'] != 'BR' ||
+          normalized(row['name']?.toString() ?? '') != normalized(place.$1) ||
+          normalized(row['admin1']?.toString() ?? '') !=
+              normalized(states[place.$2]!)) {
+        continue;
+      }
+      // The selected location is a settlement, not an administrative centroid.
+      final feature = row['feature_code'];
+      if (feature is! String || !feature.startsWith('PPL')) continue;
+      final lat = row['latitude'];
+      final lon = row['longitude'];
+      if (lat is! num || lon is! num || !lat.isFinite || !lon.isFinite ||
+          lat.abs() > 90 || lon.abs() > 180) {
+        continue;
+      }
+      coordinates.add((lat.toDouble(), lon.toDouble()));
+    }
+    if (coordinates.length != 1) {
+      throw StateError('Localidade sem coordenada única verificada');
+    }
+    final point = coordinates.single;
+    return (point.$1, point.$2, query.trim());
+  }
+
+  /// True: exact name and UF backed by a municipal code with the right prefix.
+  /// False: all entries were understood, but none matched.
+  /// Null: association cannot be established from the supplied text.
+  static bool? matchesOfficialMunicipality(String query, String entries) {
+    final place = qualifiedPlace(query);
+    if (place == null) return null;
+    final record = RegExp(r'^(.+?)\s*-\s*([a-zA-Z]{2})\s*\(([0-9]{7})\)$');
+    var unknown = false;
+    for (final item in entries.split(',')) {
+      final match = record.firstMatch(item.trim());
+      if (match == null) {
+        unknown = true;
+        continue;
+      }
+      final code = int.parse(match.group(3)!);
+      if (normalized(match.group(1)!) == normalized(place.$1) &&
+          match.group(2)!.toUpperCase() == stateAbbreviations[place.$2]) {
+        if (code ~/ 100000 == place.$2) return true;
+        unknown = true;
+      }
+    }
+    return unknown ? null : false;
+  }
+
   String get query => '$name, ${states[state]}, Brasil';
 
   static List<RegionalMunicipality> parse(Object? data, int state) {
@@ -95,7 +180,7 @@ class _RegionalMunicipalityDialogState extends State<RegionalMunicipalityDialog>
           ),
           TextField(
             decoration: const InputDecoration(labelText: 'Buscar município'),
-            onChanged: (value) => setState(() => _query = value.trim().toLowerCase()),
+            onChanged: (value) => setState(() => _query = RegionalMunicipality.normalized(value)),
           ),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
@@ -116,7 +201,7 @@ class _RegionalMunicipalityDialogState extends State<RegionalMunicipalityDialog>
                   ));
                 }
                 final all = snapshot.data!;
-                final visible = all.where((m) => m.name.toLowerCase().contains(_query)).toList();
+                final visible = all.where((m) => RegionalMunicipality.normalized(m.name).contains(_query)).toList();
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -145,5 +230,42 @@ class _RegionalMunicipalityDialogState extends State<RegionalMunicipalityDialog>
       ),
     ),
     actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('CANCELAR'))],
+  );
+}
+
+/// Credits shown at the point of use; no extra dependency or external action.
+class WeatherSourceCredits extends StatelessWidget {
+  const WeatherSourceCredits({super.key});
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    icon: const Icon(Icons.info_outline, size: 16),
+    label: const Text('Fontes: IBGE · Open-Meteo · GeoNames'),
+    onPressed: () => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Fontes e licenças dos dados'),
+        content: const SingleChildScrollView(
+          child: SelectableText(
+            'Cadastro municipal: IBGE — '
+            'https://servicodados.ibge.gov.br/api/docs/localidades\n\n'
+            'Geocodificação: GeoNames (https://www.geonames.org/) via '
+            'Open-Meteo (https://open-meteo.com/). '
+            'Dados sob CC BY 4.0: https://creativecommons.org/licenses/by/4.0/\n\n'
+            'O VortexGuard filtra, ordena e associa os dados às suas análises '
+            'experimentais. A API gratuita do Open-Meteo é reservada ao '
+            'uso não comercial: https://open-meteo.com/en/terms\n\n'
+            'Nenhuma fonte endossa o VortexGuard. Cadastro e previsão não '
+            'comprovam detecção de tornado. Consulte o INMET e a Defesa Civil.',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('FECHAR'),
+          ),
+        ],
+      ),
+    ),
   );
 }
