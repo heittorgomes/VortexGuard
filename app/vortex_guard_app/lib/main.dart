@@ -26,6 +26,7 @@ import 'services/weather_persistence.dart';
 import 'services/weather_aggregation.dart';
 import 'services/weather_source_service.dart';
 import 'services/climate_monitor_service.dart';
+import 'services/regional_municipalities.dart';
 import 'firebase_options.dart';
 
 bool _firebaseReady = false;
@@ -1147,7 +1148,11 @@ class _DashboardScreenState extends State<DashboardScreen>
           apiStatus =
               "MONITORANDO • ${locationName.isNotEmpty ? locationName : city}";
           lastWeatherUpdate = DateTime.now();
-          regionScope = _getRegionalScope(lat, lon);
+          final selectedState = locationName.split(',').map((part) => part.trim()).toList();
+          regionScope = selectedState.length == 3 &&
+                  RegionalMunicipality.states.values.contains(selectedState[1])
+              ? 'BRASIL • ${selectedState[1].toUpperCase()}'
+              : _getRegionalScope(lat, lon);
           apiLoading = false;
           _afterDataUpdate();
         });
@@ -1161,10 +1166,18 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   Future<(double, double, String)> _geocodeCity(String query) async {
-    final geoUri = Uri.parse(
-      "https://geocoding-api.open-meteo.com/v1/search"
-      "?name=${Uri.encodeComponent(query.trim())}&count=1&language=pt",
-    );
+    final parts = query.split(',').map((part) => part.trim()).toList();
+    final regional = parts.length == 3 &&
+        _normalizePlace(parts.last) == 'brasil' &&
+        RegionalMunicipality.states.values.any(
+          (state) => _normalizePlace(state) == _normalizePlace(parts[1]),
+        );
+    final geoUri = Uri.https('geocoding-api.open-meteo.com', '/v1/search', {
+      'name': regional ? parts.first : query.trim(),
+      'count': regional ? '100' : '1',
+      'language': 'pt',
+      if (regional) 'countryCode': 'BR',
+    });
     final response = await http
         .get(geoUri)
         .timeout(const Duration(seconds: 10));
@@ -1179,7 +1192,18 @@ class _DashboardScreenState extends State<DashboardScreen>
     if (results.isEmpty || results.first is! Map<String, dynamic>) {
       throw StateError('Cidade ou localidade não encontrada');
     }
-    final result = results.first as Map<String, dynamic>;
+    final candidates = results.whereType<Map<String, dynamic>>().where((item) {
+      if (!regional) return true;
+      return item['country_code'] == 'BR' &&
+          _normalizePlace(item['name']?.toString() ?? '') ==
+              _normalizePlace(parts.first) &&
+          _normalizePlace(item['admin1']?.toString() ?? '') ==
+              _normalizePlace(parts[1]);
+    });
+    if (candidates.isEmpty) {
+      throw StateError('Não foi possível verificar a cidade e a UF');
+    }
+    final result = candidates.first;
     final latitude = result['latitude'];
     final longitude = result['longitude'];
     if (latitude is! num || longitude is! num) {
@@ -1187,12 +1211,13 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
     final name = result['name'] as String? ?? query.trim();
     final country = result['country'] as String?;
-    final displayName = country == null ? name : '$name, $country';
+    final displayName = regional ? query.trim() : (country == null ? name : '$name, $country');
     return (latitude.toDouble(), longitude.toDouble(), displayName);
   }
 
   Future<void> _fetchOfficialAlerts() async {
     if (!useRealApi || !mounted) return;
+    final locationRequestId = _locationRequestId;
     setState(() {
       officialAlertsLoading = true;
       officialAlertsUnavailable = false;
@@ -1222,7 +1247,7 @@ class _DashboardScreenState extends State<DashboardScreen>
           )
           .take(6)
           .toList();
-      if (!mounted || !useRealApi) return;
+      if (!mounted || !useRealApi || locationRequestId != _locationRequestId) return;
       setState(() {
         officialAlerts = alerts;
         officialAlertsLoading = false;
@@ -1293,7 +1318,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         );
       }
     } catch (_) {
-      if (!mounted || !useRealApi) return;
+      if (!mounted || !useRealApi || locationRequestId != _locationRequestId) return;
       setState(() {
         officialAlertsLoading = false;
         officialAlertsUnavailable = true;
@@ -2203,6 +2228,23 @@ class _DashboardScreenState extends State<DashboardScreen>
                         label: const Text('Monitorar onde estou agora'),
                       ),
                     ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.map_outlined),
+                      label: const Text('Todos os municípios de MG, PR, SC e RS'),
+                      onPressed: () async {
+                        final selected = await showDialog<String>(
+                          context: ctx,
+                          builder: (_) => const RegionalMunicipalityDialog(),
+                        );
+                        if (selected == null || !ctx.mounted) return;
+                        citySearchTimer?.cancel();
+                        cityCtrl.text = selected;
+                        dialogSetState(() {
+                          citySuggestions = [];
+                          citySearchLoading = false;
+                        });
+                      },
+                    ),
                     if (citySearchLoading)
                       const Padding(
                         padding: EdgeInsets.only(top: 8),
@@ -2328,6 +2370,42 @@ class _DashboardScreenState extends State<DashboardScreen>
                   if (!mounted) return;
                   Navigator.pop(context);
                   setState(() {
+                    if (city != selected || latitude != resolvedLocation?.$1 ||
+                        longitude != resolvedLocation?.$2) {
+                      _pressureSamples.clear();
+                      _tornadoSamples.clear();
+                      _climateSamples24h.clear();
+                      _windHistory.clear();
+                      _rainHistory.clear();
+                      _temperatureHistory.clear();
+                      _pressureHistory.clear();
+                      officialAlerts = [];
+                      officialAlertsUnavailable = true;
+                      hasPhysicalInputs = false;
+                      hasLiveWeatherData = false;
+                      lastWeatherUpdate = null;
+                      hasPressureTrend = false;
+                      pressureTrend3h = 0;
+                      severeStormRisk = 0;
+                      rotationPotential = 0;
+                      alertLevel = 0;
+                      apiStatus = 'AGUARDANDO DADOS DO NOVO LOCAL';
+                      _tornadoAssessment = TornadoIntelligence.assess(
+                        environmentalPotential: 0,
+                        severeStormRisk: 0,
+                        gustSpeed: 0,
+                        hasPhysicalInputs: false,
+                        comparisonStatus: 'SEM COMPARAÇÃO',
+                        officialTornadoAlert: false,
+                        samples: [],
+                      );
+                      _tornadoEvidence = const TornadoEvidenceAssessment(
+                        score: 0,
+                        level: 'SEM CONFIRMAÇÃO',
+                        summary: 'Aguardando dados do novo município.',
+                      );
+                      _updateMonitoringQuality();
+                    }
                     city = selected;
                     ecowittGatewayHost = ecowittHostCtrl.text.trim();
                     latitude = resolvedLocation?.$1;
