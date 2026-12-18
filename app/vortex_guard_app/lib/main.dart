@@ -27,6 +27,7 @@ import 'services/weather_aggregation.dart';
 import 'services/weather_source_service.dart';
 import 'services/climate_monitor_service.dart';
 import 'firebase_options.dart';
+import 'map_evidence_panel.dart';
 
 bool _firebaseReady = false;
 
@@ -6224,6 +6225,13 @@ class _RadarScreenState extends State<RadarScreen> {
               title: const Text("RADAR METEOROLÓGICO"),
               actions: [
                 IconButton(
+                  tooltip: 'Abrir Mapa de Evidências',
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const MapEvidencePanel()),
+                  ),
+                  icon: const Icon(Icons.fact_check_outlined),
+                ),
+                IconButton(
                   tooltip: "Modo imersivo",
                   onPressed: _toggleImmersiveMode,
                   icon: const Icon(Icons.fullscreen),
@@ -6311,8 +6319,7 @@ class _RadarScreenState extends State<RadarScreen> {
                     ),
                   fmap.MarkerLayer(
                     markers: [
-                      if ((_selectedLayer == _MapLayer.anomalies ||
-                              widget.rotationPotential >= 50) &&
+                      if (_selectedLayer == _MapLayer.anomalies &&
                           widget.rotationPotential >= 25)
                         fmap.Marker(
                           point: _center,
@@ -6341,7 +6348,7 @@ class _RadarScreenState extends State<RadarScreen> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    'ANOMALIA INDICATIVA • SUPERCÉLULA NÃO CONFIRMADA • '
+                                    'ESTIMATIVA AMBIENTAL • NÃO É OBSERVAÇÃO • '
                                     '${widget.rotationPotential.toStringAsFixed(0)}%',
                                     style: TextStyle(
                                       color: _trackingColor,
@@ -6365,7 +6372,8 @@ class _RadarScreenState extends State<RadarScreen> {
                           shadows: [Shadow(blurRadius: 8)],
                         ),
                       ),
-                      if (widget.rotationPotential >= 25)
+                      if (_selectedLayer == _MapLayer.anomalies &&
+                          widget.rotationPotential >= 25)
                         fmap.Marker(
                           point: _center,
                           width: 150,
