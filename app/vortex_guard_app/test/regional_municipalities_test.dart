@@ -100,6 +100,7 @@ void main() {
     expect(find.text('Fontes e licenças dos dados'), findsOneWidget);
     final credits = tester.widget<SelectableText>(find.byType(SelectableText));
     expect(credits.data, contains('https://creativecommons.org/licenses/by/4.0/'));
+    expect(credits.data, contains('https://creativecommons.org/licenses/by-nc/4.0/'));
     expect(credits.data, contains('uso não comercial'));
     expect(credits.data, contains('https://www.geonames.org/'));
     await tester.tap(find.text('FECHAR'));

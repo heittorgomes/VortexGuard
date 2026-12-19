@@ -35,3 +35,7 @@ Resultado dessa revisão de origem: faltavam créditos explícitos de GeoNames/O
 - A main está protegida; consulta detalhada da proteção retornou HTTP 403 pelo conector. Não ignorar, desabilitar ou contornar proteção. Nenhum sistema pessoal ou Claude foi acessado.
 
 O código original permanece sob sua licença e créditos. Este registro não altera certificação, autoria ou selo do projeto e não é uma autorização para publicação de uma nova release.
+
+## Manutenção de 19/12/2026
+
+Revisão documental separada do head f8c4345cf29a8555ead46d59e0e24ef060dfd9b1: os READMEs oficiais https://github.com/open-meteo/geocoding-api/blob/main/README.md e https://github.com/open-meteo/open-meteo/blob/main/README.md declaram respectivamente CC BY-NC 4.0 e CC BY 4.0 para dados das APIs; https://www.geonames.org/export/ declara atribuição para os dados de origem. A descrição anterior agrupava licenças distintas. Correção técnica separada: distinguir as licenças no README e na interface e acrescentar verificação do segundo URL no teste de créditos. Nenhum código externo incorporado. Não é revisão autoral integral nem aprovação humana. Aguardar CI do novo head; resultados anteriores não se transferem. Não integrar antes das verificações e proteções pertinentes.
