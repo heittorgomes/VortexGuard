@@ -28,6 +28,7 @@ import 'services/weather_source_service.dart';
 import 'services/climate_monitor_service.dart';
 import 'firebase_options.dart';
 import 'map_evidence_panel.dart';
+import 'radar_evidence_reading.dart';
 
 bool _firebaseReady = false;
 
@@ -519,6 +520,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   int _weatherRequestId = 0;
   DateTime? lastWeatherUpdate;
   bool hasLiveWeatherData = false;
+  RadarEvidenceReading? _radarEvidence;
   bool isFallbackWeatherSource = false;
   static const _maxWeatherDataAge = Duration(minutes: 10);
   String weatherDataSource = "Nenhuma fonte confirmada";
@@ -685,6 +687,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       return;
     }
     setState(() {
+      _radarEvidence = null;
       hardwareTelemetry = telemetry;
       hardwareConnectionStatus = 'VortexGuard RXD conectado';
       windSpeed = telemetry.windKmh;
@@ -1078,6 +1081,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
     if (!mounted || deviceLatitude == null || deviceLongitude == null) return;
     setState(() {
+      _radarEvidence = null;
       latitude = deviceLatitude!;
       longitude = deviceLongitude!;
       if (deviceLocationName.isNotEmpty &&
@@ -1098,7 +1102,10 @@ class _DashboardScreenState extends State<DashboardScreen>
   Future<void> _fetchRealWeather() async {
     if (!useRealApi || !mounted) return;
     final requestId = ++_weatherRequestId;
-    setState(() => apiLoading = true);
+    setState(() {
+      apiLoading = true;
+      _radarEvidence = null;
+    });
     try {
       double lat = latitude ?? -23.55;
       double lon = longitude ?? -46.63;
@@ -1151,6 +1158,15 @@ class _DashboardScreenState extends State<DashboardScreen>
           regionScope = _getRegionalScope(lat, lon);
           apiLoading = false;
           _afterDataUpdate();
+          if (hasPhysicalInputs) {
+            _radarEvidence = RadarEvidenceReading(
+              latitude: lat,
+              longitude: lon,
+              source: result.source,
+              receivedAt: lastWeatherUpdate!,
+              score: rotationPotential,
+            );
+          }
         });
         unawaited(_persistWeatherState());
         unawaited(_recordWeatherHistory());
@@ -1306,6 +1322,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   void _applyOfflineWeather(String reason) {
     if (!mounted || !useRealApi) return;
     setState(() {
+      _radarEvidence = null;
       hasPhysicalInputs = false;
       hasPressureTrend = false;
       regionScope = "SEM LOCALIZAÇÃO REGIONAL";
@@ -1761,6 +1778,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       return;
     }
     setState(() {
+      _radarEvidence = null;
       useRealApi = real;
       apiStatus = real ? "CONECTANDO..." : "SIMULAÇÃO • CENÁRIO CALMO";
       apiLoading = false;
@@ -2329,6 +2347,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                   if (!mounted) return;
                   Navigator.pop(context);
                   setState(() {
+                    _radarEvidence = null;
                     city = selected;
                     ecowittGatewayHost = ecowittHostCtrl.text.trim();
                     latitude = resolvedLocation?.$1;
@@ -3720,11 +3739,13 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   void _openRadarScreen() {
+    final evidence = useRealApi ? _radarEvidence : null;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => RadarScreen(
-          latitude: latitude,
-          longitude: longitude,
+          latitude: evidence?.latitude ?? latitude,
+          longitude: evidence?.longitude ?? longitude,
+          evidence: evidence,
           locationName: locationName.isNotEmpty ? locationName : city,
           severeStormRisk: severeStormRisk,
           rotationPotential: rotationPotential,
@@ -5709,8 +5730,10 @@ class RadarScreen extends StatefulWidget {
     required this.severeStormRisk,
     required this.rotationPotential,
     required this.tornadoState,
+    this.evidence,
   });
 
+  final RadarEvidenceReading? evidence;
   final double? latitude;
   final double? longitude;
   final String locationName;
@@ -5726,6 +5749,7 @@ class _RadarScreenState extends State<RadarScreen> {
   late Future<_RadarTimeline> _radarFuture;
   Timer? _refreshTimer;
   Timer? _animationTimer;
+  Timer? _evidenceExpiryTimer;
   final ValueNotifier<int> _frameIndex = ValueNotifier<int>(0);
   final fmap.MapController _mapController = fmap.MapController();
   late final http.Client _baseMapHttpClient;
@@ -5752,12 +5776,6 @@ class _RadarScreenState extends State<RadarScreen> {
   String? _weatherErrorMessage;
   int _radarRequestId = 0;
   int _weatherRequestId = 0;
-
-  Color get _trackingColor {
-    if (widget.tornadoState == 'AÇÃO IMEDIATA') return Colors.redAccent;
-    if (widget.rotationPotential >= 50) return Colors.orangeAccent;
-    return Colors.cyanAccent;
-  }
 
   static const _monitoredCities = <(String, double, double)>[
     // Brasil - Sul
@@ -5840,10 +5858,21 @@ class _RadarScreenState extends State<RadarScreen> {
       (_) => _refreshRadar(),
     );
     _startAnimationTimer();
+    final received = widget.evidence?.receivedAt;
+    if (received != null) {
+      final remaining = received.add(RadarEvidenceReading.maxAge)
+          .difference(DateTime.now());
+      if (remaining > Duration.zero) {
+        _evidenceExpiryTimer = Timer(remaining, () {
+          if (mounted) setState(() {});
+        });
+      }
+    }
   }
 
   @override
   void dispose() {
+    _evidenceExpiryTimer?.cancel();
     _refreshTimer?.cancel();
     _animationTimer?.cancel();
     _frameIndex.dispose();
@@ -6319,42 +6348,37 @@ class _RadarScreenState extends State<RadarScreen> {
                     ),
                   fmap.MarkerLayer(
                     markers: [
-                      if (_selectedLayer == _MapLayer.anomalies &&
-                          widget.rotationPotential >= 25)
+                      if ((_selectedLayer == _MapLayer.radar ||
+                              _selectedLayer == _MapLayer.anomalies) &&
+                          (widget.evidence?.shouldMark(DateTime.now()) ?? false))
                         fmap.Marker(
                           point: _center,
-                          width: 220,
-                          height: 220,
-                          child: IgnorePointer(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: _trackingColor.withValues(alpha: 0.10),
-                                border: Border.all(
-                                  color: _trackingColor.withValues(alpha: 0.75),
-                                  width: 2,
+                          width: 238,
+                          height: 132,
+                          child: Align(
+                            alignment: Alignment.topCenter,
+                            child: InkWell(
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => const MapEvidencePanel(),
                                 ),
                               ),
-                              child: Align(
-                                alignment: Alignment.topCenter,
-                                child: Container(
-                                  margin: const EdgeInsets.only(top: 12),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xEE141B33),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Text(
-                                    'ESTIMATIVA AMBIENTAL • NÃO É OBSERVAÇÃO • '
-                                    '${widget.rotationPotential.toStringAsFixed(0)}%',
-                                    style: TextStyle(
-                                      color: _trackingColor,
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w900,
-                                    ),
+                              child: Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xEE141B33),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: Colors.amber),
+                                ),
+                                child: Text(
+                                  'ÍNDICE AMBIENTAL LOCAL: '
+                                  '${widget.evidence!.score.round()}/100\n'
+                                  'Não é a posição de um funil.',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.amberAccent,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
                               ),
@@ -6372,47 +6396,6 @@ class _RadarScreenState extends State<RadarScreen> {
                           shadows: [Shadow(blurRadius: 8)],
                         ),
                       ),
-                      if (_selectedLayer == _MapLayer.anomalies &&
-                          widget.rotationPotential >= 25)
-                        fmap.Marker(
-                          point: _center,
-                          width: 150,
-                          height: 36,
-                          child: Tooltip(
-                            message:
-                                'Sentinela ambiental local: ${widget.tornadoState}',
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: const Color(0xDD141B33),
-                                borderRadius: BorderRadius.circular(9),
-                                border: Border.all(color: _trackingColor),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.track_changes,
-                                    color: _trackingColor,
-                                    size: 15,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                    'SENTINELA ${widget.rotationPotential.toStringAsFixed(0)}%',
-                                    style: TextStyle(
-                                      color: _trackingColor,
-                                      fontSize: 9,
-                                      fontWeight: FontWeight.w800,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
                       if (_citiesVisible)
                         ..._monitoredCities.map(
                           (city) => fmap.Marker(
@@ -7062,43 +7045,31 @@ class _RadarScreenState extends State<RadarScreen> {
   }
 
   Widget _buildCellTrackingCard() {
-    final hasSignal = widget.rotationPotential >= 25;
+    final reading = widget.evidence;
+    final detail = reading != null && reading.isCurrent(DateTime.now())
+        ? '${reading.score.round()}/100 • ${reading.source}\n'
+          'Leitura recebida às ${_formatTime(reading.receivedAt)}. '
+          'Estimativa separada da imagem de chuva.'
+        : 'Sem leitura ambiental válida ou atual. '
+          'Reabra o radar após atualizar a localidade.';
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+      padding: const EdgeInsets.all(9),
       decoration: BoxDecoration(
-        color: _trackingColor.withValues(alpha: hasSignal ? 0.10 : 0.05),
+        color: const Color(0xFF141B33),
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: _trackingColor.withValues(alpha: 0.28)),
+        border: Border.all(color: Colors.white24),
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            hasSignal ? Icons.track_changes : Icons.info_outline,
-            color: _trackingColor,
-            size: 17,
+          const Text(
+            'EVIDÊNCIAS NO RADAR',
+            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
           ),
-          const SizedBox(width: 7),
-          Expanded(
-            child: Text(
-              hasSignal
-                  ? 'SENTINELA DE CÉLULA • ${widget.tornadoState} • '
-                        'trajetória não calculada'
-                  : 'RASTREAMENTO DE CÉLULA INATIVO • sem sinal ambiental suficiente',
-              style: TextStyle(
-                color: _trackingColor,
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-          Text(
-            '${widget.severeStormRisk.toStringAsFixed(0)}%',
-            style: TextStyle(
-              color: _trackingColor,
-              fontSize: 12,
-              fontWeight: FontWeight.w900,
-            ),
+          Text(detail, style: const TextStyle(fontSize: 11)),
+          const Text(
+            'Doppler não integrado • funil não confirmado pelo app.',
+            style: TextStyle(fontSize: 11, color: Colors.amberAccent),
           ),
         ],
       ),
@@ -7143,11 +7114,15 @@ class _RadarScreenState extends State<RadarScreen> {
       _MapLayer.anomalies => [
         _weatherMetric(
           'Potencial',
-          '${widget.rotationPotential.toStringAsFixed(0)}%',
+          (widget.evidence?.isCurrent(DateTime.now()) ?? false)
+              ? '${widget.evidence!.score.round()}/100 (índice)'
+              : 'indisponível',
         ),
         _weatherMetric(
           'Risco severo',
-          '${widget.severeStormRisk.toStringAsFixed(0)}%',
+          (widget.evidence?.isCurrent(DateTime.now()) ?? false)
+              ? '${widget.severeStormRisk.round()}/100 (índice)'
+              : 'indisponível',
         ),
         _weatherMetric(
           'Rajada',
