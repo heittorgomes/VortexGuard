@@ -5777,12 +5777,6 @@ class _RadarScreenState extends State<RadarScreen> {
   int _radarRequestId = 0;
   int _weatherRequestId = 0;
 
-  Color get _trackingColor {
-    if (widget.tornadoState == 'AÇÃO IMEDIATA') return Colors.redAccent;
-    if (widget.rotationPotential >= 50) return Colors.orangeAccent;
-    return Colors.cyanAccent;
-  }
-
   static const _monitoredCities = <(String, double, double)>[
     // Brasil - Sul
     ('Porto Alegre', -30.0346, -51.2177),
