@@ -10,6 +10,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Frase exigida pelo workflow `monitor-ia.yml` ("Cronograma permanente de evolução e melhorias") restaurada no README após reorganização.
 
 ### Adicionado
+- Mapa de Evidências consulta radar Doppler NEXRAD (TVS e mesociclone) e avisos oficiais de tornado do NWS e da JMA, separando condições favoráveis, rotação indicada e tornado confirmado. No Sul do Brasil declara que não há fonte pública atual de velocidade radial. [Fontes testadas e limitações](docs/fontes-radar-doppler.md).
 - App Android (`.apk`, arm64) compilado e publicado na Release v1.1, com login/criação de conta via Firebase Authentication (projeto `vortexguard-pro`) funcionando de verdade.
 - `vortexguard.exe` e `vortexguard-gateway.exe` assinados digitalmente (certificado autoassinado, `docs/vortexguard-code-signing.cer`) para reduzir alertas de "editor desconhecido".
 - Pacote `VortexGuard-Projetos-Completos.zip` na Release v1.1: Proteus + SimulIDE + firmware + gateway + guia do SerialLoom numa pasta só.

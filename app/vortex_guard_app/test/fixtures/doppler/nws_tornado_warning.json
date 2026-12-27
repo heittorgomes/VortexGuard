@@ -1,0 +1,124 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -122.52,
+       37.52
+      ],
+      [
+       -122.48,
+       37.56
+      ],
+      [
+       -122.41,
+       37.55
+      ],
+      [
+       -122.4,
+       37.5
+      ],
+      [
+       -122.37,
+       37.49
+      ],
+      [
+       -122.44,
+       37.43
+      ],
+      [
+       -122.44,
+       37.44
+      ],
+      [
+       -122.45,
+       37.46
+      ],
+      [
+       -122.45,
+       37.48
+      ],
+      [
+       -122.47,
+       37.5
+      ],
+      [
+       -122.49,
+       37.49
+      ],
+      [
+       -122.48,
+       37.5
+      ],
+      [
+       -122.5,
+       37.5
+      ],
+      [
+       -122.52,
+       37.52
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "urn:oid:2.49.0.1.840.0.1b10dc76f97470c1f52d63fd7dd9ee41ceb2118d.001.1",
+    "areaDesc": "San Mateo, CA",
+    "sent": "2026-12-26T11:48:00-08:00",
+    "effective": "2026-12-26T11:48:00-08:00",
+    "expires": "2026-12-26T12:30:00-08:00",
+    "ends": "2026-12-26T12:30:00-08:00",
+    "status": "Actual",
+    "messageType": "Alert",
+    "event": "Tornado Warning",
+    "certainty": "Observed",
+    "senderName": "NWS San Francisco CA",
+    "headline": "Tornado Warning issued December 26 at 11:48AM PST until December 26 at 12:30PM PST by NWS San Francisco CA",
+    "parameters": {
+     "AWIPSidentifier": [
+      "TORMTR"
+     ],
+     "WMOidentifier": [
+      "WFUS56 KMTR 261948"
+     ],
+     "eventMotionDescription": [
+      "2026-12-26T19:47:00-00:00...storm...220DEG...38KT...37.46,-122.5"
+     ],
+     "maxHailSize": [
+      "0.00"
+     ],
+     "tornadoDetection": [
+      "RADAR INDICATED"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.NEW.KMTR.TO.W.0005.261226T1948Z-261226T2030Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-26T12:30:00-08:00"
+     ],
+     "WEAHandling": [
+      "Imminent Threat"
+     ],
+     "CMAMtext": [
+      "NWS: TORNADO WARNING in this area til 12:30 PM PST. Take shelter now. Check media."
+     ],
+     "CMAMlongtext": [
+      "National Weather Service: TORNADO WARNING in this area until 12:30 PM PST. Take shelter now in a basement or an interior room on the lowest floor of a sturdy building. If you are outdoors, in a mobile home, or in a vehicle, move to the closest substantial shelter and protect yourself from flying debris. Check media."
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -6256,7 +6256,12 @@ class _RadarScreenState extends State<RadarScreen> {
                 IconButton(
                   tooltip: 'Abrir Mapa de Evidências',
                   onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const MapEvidencePanel()),
+                    MaterialPageRoute(
+                      builder: (_) => MapEvidencePanel(
+                        latitude: widget.latitude,
+                        longitude: widget.longitude,
+                      ),
+                    ),
                   ),
                   icon: const Icon(Icons.fact_check_outlined),
                 ),
@@ -6360,7 +6365,10 @@ class _RadarScreenState extends State<RadarScreen> {
                             child: InkWell(
                               onTap: () => Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (_) => const MapEvidencePanel(),
+                                  builder: (_) => MapEvidencePanel(
+                                    latitude: widget.latitude,
+                                    longitude: widget.longitude,
+                                  ),
                                 ),
                               ),
                               child: Container(
