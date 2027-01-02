@@ -4,9 +4,15 @@ import java.util.Properties
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") apply false
     // END: FlutterFire Configuration
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Firebase initializes explicitly with DefaultFirebaseOptions in Dart.
+// When local google-services.json exists, retain native resource generation.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }
 
 val signingPropertiesFile = rootProject.file("key.properties")
