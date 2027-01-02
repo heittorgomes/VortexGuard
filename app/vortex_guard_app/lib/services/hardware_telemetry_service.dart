@@ -72,6 +72,9 @@ class HardwareTelemetry {
 }
 
 class HardwareTelemetryService {
+  /// Public Android builds must never connect to the shared MQTT circuit.
+  static const publicWeatherOnly = bool.fromEnvironment('VG_PUBLIC_WEATHER_ONLY');
+
   /// Sem configuração, usa a demonstração pública (`broker.hivemq.com:1883`),
   /// a mesma do gateway C. Para um broker privado com TLS, defina
   /// `VG_MQTT_HOST` (compilação ou ambiente) e passe usuário e senha em
@@ -125,7 +128,7 @@ class HardwareTelemetryService {
   }
 
   Future<bool> connect({String? username, String? password}) async {
-    if (kIsWeb) return false;
+    if (kIsWeb || publicWeatherOnly) return false;
     if (_client?.connectionStatus?.state == MqttConnectionState.connected) {
       return true;
     }
@@ -217,6 +220,7 @@ class HardwareTelemetryService {
     String payload, {
     MqttQos qos = MqttQos.atLeastOnce,
   }) {
+    if (publicWeatherOnly) return false;
     final client = _client;
     if (client == null ||
         client.connectionStatus?.state != MqttConnectionState.connected) {
