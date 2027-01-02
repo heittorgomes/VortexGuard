@@ -642,7 +642,9 @@ class _DashboardScreenState extends State<DashboardScreen>
     _hardwareTelemetrySubscription = _hardwareTelemetryService.telemetry.listen(
       _applyHardwareTelemetry,
     );
-    unawaited(_connectHardwareTelemetry());
+    if (!HardwareTelemetryService.publicWeatherOnly) {
+      unawaited(_connectHardwareTelemetry());
+    }
     _initializeDashboard();
   }
 
@@ -2529,10 +2531,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                       const SizedBox(height: 16),
                       _stagger(2, _build24HourMonitorCard()),
                       const SizedBox(height: 16),
-                      _stagger(3, _buildAdaptiveShieldCard()),
-                      const SizedBox(height: 16),
-                      _stagger(3, _buildCircuitSimulatorCard()),
-                      const SizedBox(height: 16),
+                      if (!HardwareTelemetryService.publicWeatherOnly) ...[
+                        _stagger(3, _buildAdaptiveShieldCard()),
+                        const SizedBox(height: 16),
+                        _stagger(3, _buildCircuitSimulatorCard()),
+                        const SizedBox(height: 16),
+                      ],
                       _stagger(4, _buildSafetyCapsule()),
                       const SizedBox(height: 16),
                       _stagger(5, _buildAtmosphericAnomalyCard()),
