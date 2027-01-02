@@ -2,7 +2,7 @@ name: vortex_guard_app
 description: "Sistema experimental de detecção e análise de tornados."
 publish_to: 'none'
 
-version: 1.0.1+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.13.5
